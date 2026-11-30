@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>2026-11-29 | 投資情報ウォッチ</title>
+<meta name="description" content="主要マーケットの値動きと、投資判断に関わるニュースを毎日まとめる">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232a78d6%22%2F%3E%3Cpath%20d%3D%22M6%2022l6-7%205%204%209-10%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f3; --surface: #ffffff; --surface-2: #f0efea; --line: #e2e0d8;
+  --ink: #16161a; --ink-2: #4d4c48; --muted: #7a7872;
+  --accent: #2a78d6; --accent-soft: #e5effb;
+  --up: #d23a2e; --down: #1f63c7;
+  --key: #b26b00; --key-soft: #fff4de;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111113; --surface: #1a1a1d; --surface-2: #232327; --line: #2f2f34;
+    --ink: #f2f2ef; --ink-2: #c3c2b7; --muted: #8d8c86;
+    --accent: #5a9bea; --accent-soft: #1b2a3d;
+    --up: #ff6b5e; --down: #6aa4ff;
+    --key: #f0b24a; --key-soft: #2e2415;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111113; --surface: #1a1a1d; --surface-2: #232327; --line: #2f2f34;
+  --ink: #f2f2ef; --ink-2: #c3c2b7; --muted: #8d8c86;
+  --accent: #5a9bea; --accent-soft: #1b2a3d;
+  --up: #ff6b5e; --down: #6aa4ff;
+  --key: #f0b24a; --key-soft: #2e2415;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  font-feature-settings: "palt";
+}
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+.muted { color: var(--muted); }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; padding-top: 18px; padding-bottom: 14px; }
+.top h1 { margin: 0; font-size: 22px; letter-spacing: .02em; }
+.top h1 a { text-decoration: none; }
+.top .sub { margin: 2px 0 0; color: var(--ink-2); font-size: 13px; }
+.top nav { display: flex; gap: 16px; font-size: 14px; }
+.top nav a { color: var(--ink-2); text-decoration: none; }
+.top nav a[aria-current] { color: var(--ink); font-weight: 700; }
+.updated { font-size: 12px; color: var(--muted); }
+
+section { margin: 28px 0; }
+section > h2 { font-size: 17px; margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+section > h2 > small { flex: 1 1 14em; }
+section > h2 small { font-weight: 400; font-size: 12px; color: var(--muted); }
+
+.mgroup + .mgroup { margin-top: 16px; }
+.glabel { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0 0 6px; letter-spacing: .08em; }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.mcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.mcard header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.mcard h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.mcard h3 small { color: var(--muted); font-weight: 400; }
+.mcard .asof { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.mcard .price { margin: 4px 0 0; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.unit { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.mcard .chg { margin: 0 0 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mcard .abs { color: var(--ink-2); font-weight: 400; font-size: 13px; margin-left: 4px; }
+.mcard.stale { border-style: dashed; }
+.mcard.failed .note { color: var(--muted); font-size: 13px; margin: 0; }
+.periods { display: grid; grid-template-columns: repeat(3, 1fr); margin: 8px 0 0; font-size: 12px; }
+.periods div { text-align: center; }
+.periods dt { color: var(--muted); }
+.periods dd { margin: 0; font-variant-numeric: tabular-nums; }
+.range { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.range-track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); }
+.range-mark { position: absolute; top: -3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); border: 2px solid var(--surface); }
+
+.spark { position: relative; height: 48px; }
+.spark-cell .spark { height: 32px; width: 120px; }
+.spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.spark .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke: var(--muted); }
+.spark .area { fill: var(--muted); opacity: .08; stroke: none; }
+.spark.up .line { stroke: var(--up); } .spark.up .area { fill: var(--up); }
+.spark.down .line { stroke: var(--down); } .spark.down .area { fill: var(--down); }
+.spark .cross { stroke: var(--ink-2); stroke-width: 1; opacity: 0; }
+.spark .dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; opacity: 0; }
+.spark.hover .cross, .spark.hover .dot { opacity: 1; }
+.spark .tip { position: absolute; bottom: -26px; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 11px; padding: 2px 7px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 2; font-variant-numeric: tabular-nums; }
+.spark.empty { font-size: 12px; color: var(--muted); display: flex; align-items: center; }
+
+.digest { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; }
+.digest ol { margin: 0; padding-left: 1.4em; }
+.digest li + li { margin-top: 6px; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+table.watch { width: 100%; border-collapse: collapse; font-size: 14px; }
+.watch th, .watch td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.watch thead th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+.watch th.num, .watch td.num { text-align: right; }
+.watch tbody tr:last-child > * { border-bottom: 0; }
+.wname { display: block; font-weight: 600; min-width: 7.5em; }
+.wcode { font-size: 12px; color: var(--muted); font-weight: 400; }
+.wnews { min-width: 220px; font-size: 13px; }
+.wnews a { color: var(--ink-2); }
+.stale-tag { margin-left: 6px; font-size: 11px; color: var(--muted); border: 1px dashed var(--line); padding: 0 4px; border-radius: 4px; }
+.linkish { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.side > * + * { margin-top: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.panel h3 { margin: 0 0 10px; font-size: 14px; }
+
+.filters { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 8px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 3px 12px; cursor: pointer; min-height: 32px; }
+.chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip.on .n { color: inherit; opacity: .7; }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+.row2 select, .row2 input[type=search] { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; min-height: 32px; }
+.row2 input[type=search] { flex: 1; min-width: 160px; }
+.count { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+.news { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 10px; }
+.news.key { border-left: 4px solid var(--key); }
+.nmeta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; color: var(--muted); }
+.cat { color: var(--ink-2); font-weight: 600; }
+.sent { font-weight: 600; }
+.sent-positive { color: var(--up); } .sent-negative { color: var(--down); } .sent-neutral { color: var(--muted); }
+.imp { color: var(--key); font-weight: 700; }
+.nmeta time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.news h3 { margin: 6px 0 6px; font-size: 16px; line-height: 1.5; }
+.news h3 a { text-decoration: none; }
+.news h3 a:hover { text-decoration: underline; }
+.summary { margin: 0; padding-left: 1.2em; color: var(--ink-2); font-size: 14px; }
+.impact { margin: 8px 0 0; font-size: 13px; background: var(--surface-2); border-radius: 6px; padding: 6px 10px; }
+.impact b { font-size: 11px; color: var(--muted); margin-right: 8px; }
+.news footer { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12px; }
+.pub { color: var(--ink-2); margin-right: 4px; }
+.tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; color: var(--ink-2); }
+.tag.watch { background: var(--accent-soft); border-color: transparent; color: var(--ink); }
+.tag.auto { border-style: dashed; color: var(--muted); }
+.empty-note { text-align: center; color: var(--muted); padding: 30px 0; }
+
+.bars { display: grid; gap: 6px; font-size: 12px; }
+.bar-row { display: grid; grid-template-columns: 7.5em 1fr 2em; gap: 8px; align-items: center; }
+.bar-lab { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { height: 10px; }
+.bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+.bar-n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+details.status summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+details.status ul { list-style: none; padding: 0; margin: 8px 0 0; font-size: 12px; }
+details.status li { padding: 2px 0; overflow-wrap: anywhere; }
+details.status li.ok span:first-child { color: var(--accent); }
+details.status li.ng span:first-child { color: var(--down); }
+
+.days { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.days a { display: flex; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+
+.foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 20px 0 40px; font-size: 12px; color: var(--muted); }
+.foot p { margin: 4px 0; }
+.disclaimer { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr; }
+  .side { order: -1; }
+}
+@media (max-width: 640px) {
+  .hide-sm { display: none; }
+  .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mcard { padding: 10px; }
+  .mcard .price { font-size: 19px; }
+  .mcard header { flex-direction: column; gap: 0; }
+  .range-lab { display: none; }
+  .periods { font-size: 11px; gap: 2px; letter-spacing: -.02em; }
+  .watch th, .watch td { padding: 8px; }
+  .wnews { min-width: 180px; }
+  .nmeta time { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .news, .mcard { transition: border-color .15s; }
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div>
+    <h1><a href="../index.html">投資情報ウォッチ</a></h1>
+    <p class="sub">主要マーケットの値動きと、投資判断に関わるニュースを毎日まとめる</p>
+  </div>
+  <div>
+    <nav aria-label="ページ">
+      <a href="../index.html">今日</a>
+      <a href="../archive.html" aria-current="page">過去のニュース</a>
+    </nav>
+    <div class="updated">最終更新 2026年11月30日(月) 12:42</div>
+  </div>
+</div></header>
+<main class="wrap">
+<section id="news">
+  <h2>2026-11-29 のニュース <small>56件</small></h2>
+  <div class="filters" role="group" aria-label="ニュースの絞り込み">
+  <div class="chips" data-group="cat">
+    <button type="button" class="chip on" data-value="">すべて <span class="n">56</span></button>
+    <button type="button" class="chip" data-value="macro" title="日銀・FRB・ECBの政策、金利見通し、物価、雇用、GDP、景気指標">金融政策・景気 <span class="n">1</span></button><button type="button" class="chip" data-value="jpstock" title="国内企業の決算・業績修正、TOB・M&amp;A、株主還元、新規上場、日本株の相場">日本株・企業 <span class="n">17</span></button><button type="button" class="chip" data-value="global" title="米国株・欧州・中国市場の相場、海外企業の決算、地政学が市場に与える影響">米国・海外市場 <span class="n">20</span></button><button type="button" class="chip" data-value="fx" title="円相場、介入、国債利回り、債券市場">為替・債券 <span class="n">2</span></button><button type="button" class="chip" data-value="commodity" title="原油・金などの商品、ビットコインなど暗号資産">商品・暗号資産 <span class="n">15</span></button><button type="button" class="chip" data-value="personal" title="新NISA・iDeCo・税制・金融庁の制度変更、投資信託、個人投資家の動向">資産形成・制度 <span class="n">1</span></button>
+  </div>
+  <div class="row2">
+    <label>向き <select data-group="sent">
+      <option value="">すべて</option><option value="positive">▲ 追い風</option><option value="negative">▼ 向かい風</option><option value="neutral">－ 中立</option>
+    </select></label>
+    <label>銘柄 <select data-group="ticker">
+      <option value="">すべて</option><option value="7203">トヨタ自動車</option><option value="6758">ソニーグループ</option><option value="8306">三菱UFJ FG</option><option value="NVDA">エヌビディア</option><option value="AAPL">アップル</option>
+    </select></label>
+    <label class="only-key"><input type="checkbox" data-group="key"> 注目のみ</label>
+    <input type="search" data-group="q" placeholder="キーワードで検索" aria-label="キーワードで検索">
+  </div>
+  <p class="count" aria-live="polite"></p>
+</div>
+  <div data-news>
+    <article class="news key" data-cat="global" data-sent="negative" data-tickers="AAPL" data-text="アップル、メモリ価格高騰で部品会社に圧力…samsung electro-mechanicsなど「単価引き下げ拒否」 アップルがメモリ価格高騰を背景に部品会社へ単価引き下げを求めていると報じられた サムスン電機などが単価引き下げを拒否しているという 部品コスト上昇がアップルの調達戦略やコストに影響する可能性 アップルの調達コストや利益率、サプライヤー企業の収益に影響しうる。 アップル samsung electro-mechanics メモリ半導体 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T13:55:00.000Z">11/29 22:55</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5HSzhFUmpxRDJGWVlNNExqVUN1eGU5bFNzeUVwdDBkaUNHWm5vSFBicmR0MVdtMzk2LTRONktUdndmRzFnMjFZZlIyZjBJRUs1Z3I3ZGZUNmlsVkU2M2dsb0gzcDRNbzRQbDdoRzRmRHdQdGR3?oc=5" target="_blank" rel="noopener">アップル、メモリ価格高騰で部品会社に圧力…Samsung Electro-Mechanicsなど「単価引き下げ拒否」</a></h3>
+  <ul class="summary"><li>アップルがメモリ価格高騰を背景に部品会社へ単価引き下げを求めていると報じられた</li><li>サムスン電機などが単価引き下げを拒否しているという</li><li>部品コスト上昇がアップルの調達戦略やコストに影響する可能性</li></ul>
+  <p class="impact"><b>影響</b>アップルの調達コストや利益率、サプライヤー企業の収益に影響しうる。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">アップル</span><span class="tag">Samsung Electro-Mechanics</span><span class="tag">メモリ半導体</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="neutral" data-tickers="NVDA" data-text="エヌビディア、同じ事業で価値の半分を失い、その後1兆ドルを取り戻した エヌビディアが同一事業で時価総額の半分を一時失ったと伝えられた その後1兆ドル相当の価値を取り戻したとされる 株価変動の激しさがウォッチ銘柄として注目される エヌビディア株のボラティリティが日本の半導体関連株にも波及しうる。 エヌビディア 半導体株 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T12:08:00.000Z">11/29 21:08</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE1yY3lQX3BXemVVaU9YTGwxMDlLR3NkZkF6SERWYm9rakJkbFNTVFRwMDR6eFZLU1NySHZIakdqUmRIMzJNVUNiRGJJOHI0NmtWdWhGaUFmaGxFZw?oc=5" target="_blank" rel="noopener">エヌビディア、同じ事業で価値の半分を失い、その後1兆ドルを取り戻した</a></h3>
+  <ul class="summary"><li>エヌビディアが同一事業で時価総額の半分を一時失ったと伝えられた</li><li>その後1兆ドル相当の価値を取り戻したとされる</li><li>株価変動の激しさがウォッチ銘柄として注目される</li></ul>
+  <p class="impact"><b>影響</b>エヌビディア株のボラティリティが日本の半導体関連株にも波及しうる。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">半導体株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="AAPL" data-text="openai countersues apple, saying it pushed suppliers to shun its jony ive devices. here’s what’s at stake openaiがアップルを反訴したと報じられた アップルがサプライヤーにjony ive関連デバイスを扱わせないよう圧力をかけたと主張 両社の対立の行方が今後注目される アップルの企業イメージやサプライチェーン戦略に対する懸念材料となり得る。 aapl openai tikr.com">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T12:00:00.000Z">11/29 21:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPSHdUSjB5UE1RUEg3OG9kQU9VMlJId0x0V1BwZ01lVEMxWm51QVJVTlMtYnJaV1QzamFtLTN6QUFuYXFoclJpZS1nMEhKNF9XQ05XbG1ZcVNzOTFoZmNzbGJEZHJ5RHVmUkpySGhIb0JrRnpDcnlmaG5JQmNwdkVUMFhNNGNMTV9kYndUVDdFNDg1NmZzTDV2WFBSaWF5MzFreUdSeElBX2RJcmt1WHpKa1BkQklVLUpSMHJjVTBhMGRKWVhhV1ZLOXZB?oc=5" target="_blank" rel="noopener">OpenAI Countersues Apple, Saying It Pushed Suppliers to Shun Its Jony Ive Devices. Here’s What’s at Stake</a></h3>
+  <ul class="summary"><li>OpenAIがアップルを反訴したと報じられた</li><li>アップルがサプライヤーにJony Ive関連デバイスを扱わせないよう圧力をかけたと主張</li><li>両社の対立の行方が今後注目される</li></ul>
+  <p class="impact"><b>影響</b>アップルの企業イメージやサプライチェーン戦略に対する懸念材料となり得る。</p>
+  <footer>
+    <span class="pub">TIKR.com</span>
+    <span class="tag watch">アップル</span><span class="tag">AAPL</span><span class="tag">OpenAI</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="neutral" data-tickers="NVDA" data-text="エヌビディア株、10月高値から依然38%安——ジェンスン・フアン氏復帰でウォール街の評価が分裂 エヌビディア株は10月高値から約38%下落した水準にある ジェンスン・フアンceoの復帰を受けウォール街の評価が割れている 強気・弱気双方の見方が併存する状況 エヌビディア株のボラティリティ拡大や半導体セクター全体の評価に影響しうる。 nvda 半導体セクター biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T11:25:00.000Z">11/29 20:25</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5MeXhua2pON1VWbU0xY3R4X2ZoVnREQmxqWEdSU0t2RE1pNGlJeGJyWEhrYWpfOUxrLWJWYXVDYWtxYUw5azB2SVB6YVZ1YUNLWS1QMHJ0eGhMd0RTbFdFY25vVEw4UTFVYnBVNG1pdW81bElH?oc=5" target="_blank" rel="noopener">エヌビディア株、10月高値から依然38%安——ジェンスン・フアン氏復帰でウォール街の評価が分裂</a></h3>
+  <ul class="summary"><li>エヌビディア株は10月高値から約38%下落した水準にある</li><li>ジェンスン・フアンCEOの復帰を受けウォール街の評価が割れている</li><li>強気・弱気双方の見方が併存する状況</li></ul>
+  <p class="impact"><b>影響</b>エヌビディア株のボラティリティ拡大や半導体セクター全体の評価に影響しうる。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">半導体セクター</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="jpstock" data-sent="negative" data-tickers="NVDA" data-text="野村證券、エヌビディア「rubin」今年の出荷予測を約2割下方修正、2027年の増加分はspacexが一手に支える 野村證券がエヌビディア「rubin」の今年出荷予測を約2割下方修正 2027年の増加分はspacexが一手に支えるとの分析 ai半導体需要の構造変化への懸念が意識される内容 nvda株価や半導体関連銘柄の需給見通しに影響。 nvda 半導体関連株 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T11:05:00.000Z">11/29 20:05</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE8yUHlreDNYR2w1U21kYjZ1amZGZ25xMUMwRWlxOGFVb09sLVR4eGZLaE9MZU5wWGFGYm1tZGhNU0lKSXlFcUp1M2pFeTJtTVlONkZPR2RRaE1kSnJyVkpzV244UjV4ZV9rMjctT2pydGJpMTNa?oc=5" target="_blank" rel="noopener">野村證券、エヌビディア「Rubin」今年の出荷予測を約2割下方修正、2027年の増加分はSpaceXが一手に支える</a></h3>
+  <ul class="summary"><li>野村證券がエヌビディア「Rubin」の今年出荷予測を約2割下方修正</li><li>2027年の増加分はSpaceXが一手に支えるとの分析</li><li>AI半導体需要の構造変化への懸念が意識される内容</li></ul>
+  <p class="impact"><b>影響</b>NVDA株価や半導体関連銘柄の需給見通しに影響。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">半導体関連株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="NVDA" data-text="米国株の個人投資家、11月に14億ドル純売り 押し目買いの担い手はエヌビディアとanthropicの2銘柄のみに 米国の個人投資家が11月に株式を14億ドル純売りした 押し目買いを続けたのはエヌビディアとanthropicの2銘柄のみだった 個人投資家の市場への強気姿勢に陰りが見られる 個人投資家の売り優勢は米国株全体の需給悪化要因となりうるが、nvdaへの資金集中は同銘柄の相対的底堅さを示す。 nvda 米国株 s&amp;p500 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T10:25:00.000Z">11/29 19:25</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBxWmxqSzYxdHhRS2NTN3dSaHZ1UXdiNFJRSjNRX0hRRDdtblBjbGp1Ukl2YjBKdU13ZFVZY3NnbnpWTUxfNWk1dmpCd2tIcVZZSk1DNTRxSzFDdVpRTXFENUpMOHYweEpiYUt0YUhTVVFrMVZE?oc=5" target="_blank" rel="noopener">米国株の個人投資家、11月に14億ドル純売り 押し目買いの担い手はエヌビディアとAnthropicの2銘柄のみに</a></h3>
+  <ul class="summary"><li>米国の個人投資家が11月に株式を14億ドル純売りした</li><li>押し目買いを続けたのはエヌビディアとAnthropicの2銘柄のみだった</li><li>個人投資家の市場への強気姿勢に陰りが見られる</li></ul>
+  <p class="impact"><b>影響</b>個人投資家の売り優勢は米国株全体の需給悪化要因となりうるが、NVDAへの資金集中は同銘柄の相対的底堅さを示す。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">米国株</span><span class="tag">S&amp;P500</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="jpstock" data-sent="neutral" data-tickers="NVDA" data-text="ジェンスン・ファン氏、今週米議会で証言へ：エヌビディア株への影響は？ ジェンスン・フアン氏が今週米議会で証言する予定と報じられた 証言内容がエヌビディア株に影響する可能性が指摘されている 市場は発言内容を注視している 証言内容次第でエヌビディア株や半導体関連株の値動きに影響する可能性がある。 nvda 半導体セクター tradingkey">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T10:14:00.000Z">11/29 19:14</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNRXhYTTJ4RXN2Q0M2aFZzTEw4b0VoRXlCdzhMMlNFZTM3TnhPanFxeElRWk9yWExleXVoUllKN2VYNl9sLVl6SEtmYUc2QWU2N3dNODM4VEw4S2xlUlRlVllnTktFRnFtZVQ2R2JhRTdLVU55ODVhTkJhN3Jtd0l0MTFqMXVlYVhoSnNzYXBlQnJLdjBBX250N1psOFN6M2RWYUxScW1ReWhSMThsV1VoMUcwcHJQdjlCNGdFRTd0dXBmUkdjT2pMLS12YzJEZw?oc=5" target="_blank" rel="noopener">ジェンスン・ファン氏、今週米議会で証言へ：エヌビディア株への影響は？</a></h3>
+  <ul class="summary"><li>ジェンスン・フアン氏が今週米議会で証言する予定と報じられた</li><li>証言内容がエヌビディア株に影響する可能性が指摘されている</li><li>市場は発言内容を注視している</li></ul>
+  <p class="impact"><b>影響</b>証言内容次第でエヌビディア株や半導体関連株の値動きに影響する可能性がある。</p>
+  <footer>
+    <span class="pub">TradingKey</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">半導体セクター</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="NVDA" data-text="エヌビディア混乱とアンソロピックの1.8兆ドルipoでai相場動揺、s&amp;p500が調整局面入り エヌビディアの混乱とアンソロピックの1.8兆ドル規模ipoでai相場が動揺 s&amp;p500が調整局面入りしたと報じられている ai関連株への過熱感と資金需給の歪みが背景にあるとみられる s&amp;p500・nvda等ai関連株のバリュエーションに影響。 s&amp;p500 nvda 米国株 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T09:25:00.000Z">11/29 18:25</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE1ENWpuTXJrbGpWMVhyTE9WWldkTEp6akJzRmRhVjlsTms5bnExb2psWkVrcWppTjd2SFBkRnBaT005MTRWTW1hNTl2Q3NYQ1UwSk8xY0FtOUlMRWg3aTU0VnhwVFlhRFBtQTRVLURSbUpWUFlJ?oc=5" target="_blank" rel="noopener">エヌビディア混乱とアンソロピックの1.8兆ドルIPOでAI相場動揺、S&amp;P500が調整局面入り</a></h3>
+  <ul class="summary"><li>エヌビディアの混乱とアンソロピックの1.8兆ドル規模IPOでAI相場が動揺</li><li>S&amp;P500が調整局面入りしたと報じられている</li><li>AI関連株への過熱感と資金需給の歪みが背景にあるとみられる</li></ul>
+  <p class="impact"><b>影響</b>S&amp;P500・NVDA等AI関連株のバリュエーションに影響。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス<span class="muted">・2経路</span></span>
+    <span class="tag watch">エヌビディア</span><span class="tag">S&amp;P500</span><span class="tag">NVDA</span><span class="tag">米国株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="" data-text="ｎｙ株反落、２７１ドル安 米早期利上げ観測強まる ny株式市場で主要株価指数が反落し271ドル安となった 米国の早期利上げ観測が強まったことが背景とされる 金利上昇懸念が株式市場の重荷になっている 米利上げ観測の強まりはハイテク株や日本株の重荷となり、ドル高・円安要因にもなりうる。 nyダウ 米国株 nvda aapl 山陽新聞">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T06:47:31.000Z">11/29 15:47</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1NX1JHVTJDOTBLMHpHdXFnNVNENUJzN2lfR2VOTF92NzFSOTNfb1pwajNxaEpsS3ZJb01IZzhNVV9oY1RGOVdfTDNXWmhVV05vNmJnYmVxOWhHcEVvT2NjZVZmZ2RUQ3BfU1ZUZDhOUQ?oc=5" target="_blank" rel="noopener">ＮＹ株反落、２７１ドル安 米早期利上げ観測強まる</a></h3>
+  <ul class="summary"><li>NY株式市場で主要株価指数が反落し271ドル安となった</li><li>米国の早期利上げ観測が強まったことが背景とされる</li><li>金利上昇懸念が株式市場の重荷になっている</li></ul>
+  <p class="impact"><b>影響</b>米利上げ観測の強まりはハイテク株や日本株の重荷となり、ドル高・円安要因にもなりうる。</p>
+  <footer>
+    <span class="pub">山陽新聞</span>
+    <span class="tag">NYダウ</span><span class="tag">米国株</span><span class="tag">NVDA</span><span class="tag">AAPL</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="jpstock" data-sent="negative" data-tickers="" data-text="日韓株が下落して取引終了、日経平均2%超安・kospi 1%安・キオクシアは7%超急落 日経平均が2%超下落、韓国kospiも1%安で取引を終えた。 半導体関連のキオクシアは7%超の急落となった。 半導体株安がアジア市場全体の重荷となった。 日経平均・半導体関連株、特にキオクシアなど半導体セクターに下押し圧力。 日経平均 キオクシア kospi tradingkey">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T03:15:11.000Z">11/29 12:15</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeDBiZWNjRzBBZVdWQWpFVURGUjk0THVIY1ZCV0J1VGtxVURsSjZnWWZFUGRySWpTd2p2TURQRl82SVMxT2FpcFZqVGV6aUJfNW9XVWVMNlNnMFNncjdhUjFucjlGSHNHeEJOTlZOMzZYRnlOdVZOV1hHNUNIVkV3N1paRjlBN3hSS3ZjZms0VFhLYlVJaVhiOHFYUW11ampiemNfcmRUWmhwSWZlaGZPeHh5clEtTl9mWkIzU2lCMUJFMDFoM2FvZDV2NWFzSGZfejkyMlNuWlk4UQ?oc=5" target="_blank" rel="noopener">日韓株が下落して取引終了、日経平均2%超安・KOSPI 1%安・キオクシアは7%超急落</a></h3>
+  <ul class="summary"><li>日経平均が2%超下落、韓国KOSPIも1%安で取引を終えた。</li><li>半導体関連のキオクシアは7%超の急落となった。</li><li>半導体株安がアジア市場全体の重荷となった。</li></ul>
+  <p class="impact"><b>影響</b>日経平均・半導体関連株、特にキオクシアなど半導体セクターに下押し圧力。</p>
+  <footer>
+    <span class="pub">TradingKey</span>
+    <span class="tag">日経平均</span><span class="tag">キオクシア</span><span class="tag">KOSPI</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="NVDA" data-text="エヌビディア騒動はまだ終わらない、ceo復帰後も残る2つの火種 エヌビディアを巡る騒動がceo復帰後も続いていると報じられた。 具体的な「2つの火種」の内容は本文からは確認できず。 同社の経営・ガバナンスを巡る不透明感が引き続き注目される。 エヌビディア株のセンチメントや関連ai株に影響する可能性。 nvda ai関連株 crypto times">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T03:06:46.000Z">11/29 12:06</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5sNThRUV9pTGxUcUFBXzdxaHBfMUw3aWJ1cDBZNVU4TGpiOXVibFhGV0JwZHZ6V09zQTllNTQzck9BZjhjbzBnQkh6endGMGJidlNrWldsMWhsTDU1ZGpSZmYzVGxWVG8?oc=5" target="_blank" rel="noopener">エヌビディア騒動はまだ終わらない、CEO復帰後も残る2つの火種</a></h3>
+  <ul class="summary"><li>エヌビディアを巡る騒動がCEO復帰後も続いていると報じられた。</li><li>具体的な「2つの火種」の内容は本文からは確認できず。</li><li>同社の経営・ガバナンスを巡る不透明感が引き続き注目される。</li></ul>
+  <p class="impact"><b>影響</b>エヌビディア株のセンチメントや関連AI株に影響する可能性。</p>
+  <footer>
+    <span class="pub">CRYPTO TIMES</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">AI関連株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="" data-text="フアン氏ceo復帰に暗雲、代償は市場にとどまらず - jensen huang’s return is off to a rough start エヌビディアのフアンceo復帰を巡り市場で懸念が広がっていると報じられた 詳細な数値や背景は本文未取得のため不明 同社株価の動向や経営体制への注目が続く可能性 エヌビディア株の投資家心理に影響する可能性がある。 nvda バロンズ・ダイジェスト">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T03:00:42.000Z">11/29 12:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9Nb1FHLVFiazI1RWtHWTJUampSWk9rbVVSVm5KdDg2N01sR2dmMnhyZS1aYUVqd1BZQ1Vqd0ZIRjJha2ZGZG54alBiVFRxZw?oc=5" target="_blank" rel="noopener">フアン氏CEO復帰に暗雲、代償は市場にとどまらず - Jensen Huang’s Return Is Off to a Rough Start</a></h3>
+  <ul class="summary"><li>エヌビディアのフアンCEO復帰を巡り市場で懸念が広がっていると報じられた</li><li>詳細な数値や背景は本文未取得のため不明</li><li>同社株価の動向や経営体制への注目が続く可能性</li></ul>
+  <p class="impact"><b>影響</b>エヌビディア株の投資家心理に影響する可能性がある。</p>
+  <footer>
+    <span class="pub">バロンズ・ダイジェスト</span>
+    <span class="tag">NVDA</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="negative" data-tickers="NVDA" data-text="禁輸のはずのnvidia(エヌビディア)最新aiサーバー。上海で22億円融資の担保に 禁輸対象のはずのエヌビディア製aiサーバーが上海で確認された。 約22億円の融資の担保として利用されていたと報じられた。 米国の対中輸出規制の実効性に疑問が生じる内容。 エヌビディアの対中輸出規制を巡る地政学リスクが再燃する可能性。 nvda 半導体株 crypto times">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T01:41:56.000Z">11/29 10:41</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE04cVhaZGNncHdtNGlNblY1NXBVaDVndnJJcUNIZjROb2FmaVhTbkFFZGpMREttTFlJNDFpamIzNWEyMkoxSjdlVGRLOUpsby0tcUtFRUhRZWZFSm42TEFGUEJjZElBMk5JTW8ySDhYT0hIdTVo?oc=5" target="_blank" rel="noopener">禁輸のはずのNVIDIA(エヌビディア)最新AIサーバー。上海で22億円融資の担保に</a></h3>
+  <ul class="summary"><li>禁輸対象のはずのエヌビディア製AIサーバーが上海で確認された。</li><li>約22億円の融資の担保として利用されていたと報じられた。</li><li>米国の対中輸出規制の実効性に疑問が生じる内容。</li></ul>
+  <p class="impact"><b>影響</b>エヌビディアの対中輸出規制を巡る地政学リスクが再燃する可能性。</p>
+  <footer>
+    <span class="pub">CRYPTO TIMES</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">半導体株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="jpstock" data-sent="negative" data-tickers="" data-text="日経平均が２営業日ぶり下落、終値は１６３３円安の５万７０１１円…ａｉ・半導体関連に売り（読売新聞オンライン） 日経平均が2営業日ぶりに反落し、終値は前日比1633円安の5万7011円だった ai・半導体関連株に売りが集中したことが下落要因とされる 前日までの上昇から一転、投資家心理の弱さが示された 半導体関連株の下落が日経平均全体の重荷となり、関連銘柄の値動きに影響する。 日経平均 半導体関連株 ソニーグループ yahoo!ニュース">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T00:06:00.000Z">11/29 09:06</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9Femc2Y3ZldTJhLUQ4VFBjRGxkYjRQQlo0S2p5bUloci1NLWdYZ2N6YXVGdzBDQkdrSHBXcURNOFNNTFhFU3AyeEJ6aWExSmFwbGVjdVVtdGVDY3VQWE0xZGhQN1dSSG43LVpmSEhUSjUtNVNvandNeEJ1T1dnNEE?oc=5" target="_blank" rel="noopener">日経平均が２営業日ぶり下落、終値は１６３３円安の５万７０１１円…ＡＩ・半導体関連に売り（読売新聞オンライン）</a></h3>
+  <ul class="summary"><li>日経平均が2営業日ぶりに反落し、終値は前日比1633円安の5万7011円だった</li><li>AI・半導体関連株に売りが集中したことが下落要因とされる</li><li>前日までの上昇から一転、投資家心理の弱さが示された</li></ul>
+  <p class="impact"><b>影響</b>半導体関連株の下落が日経平均全体の重荷となり、関連銘柄の値動きに影響する。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース</span>
+    <span class="tag">日経平均</span><span class="tag">半導体関連株</span><span class="tag">ソニーグループ</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="jpstock" data-sent="negative" data-tickers="" data-text="日経平均、午前の終値は１９３４円安の５万６７１０円…「ａｉ巡る不透明感が重し」見方も（読売新聞オンライン） 日経平均は午前終値で前日比1934円安の5万6710円と大幅下落 aiを巡る不透明感が重しとの見方が出ている ai関連の先行き懸念が強まれば株式市場の調整が続く可能性 ai関連株を中心に日本株全般が下落圧力を受ける可能性がある。 日経平均 ai関連株 yahoo!ニュース">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-29T00:05:00.000Z">11/29 09:05</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBCeEhSU3dfQnpMV1cwWk5QVzF3dnFOV2syLWxWcDdkRmpMQWxaMVY1cXJlYUZMQWVJYzg2TGtlZjR6YzJlRTd2YzlBM2hBU1FDWFRYZl8tc0JRY1g0NG1ydVVBcEhMbTBIc2liMWQ0dGlBRHN3VmhLd0N1el9HMmc?oc=5" target="_blank" rel="noopener">日経平均、午前の終値は１９３４円安の５万６７１０円…「ＡＩ巡る不透明感が重し」見方も（読売新聞オンライン）</a></h3>
+  <ul class="summary"><li>日経平均は午前終値で前日比1934円安の5万6710円と大幅下落</li><li>AIを巡る不透明感が重しとの見方が出ている</li><li>AI関連の先行き懸念が強まれば株式市場の調整が続く可能性</li></ul>
+  <p class="impact"><b>影響</b>AI関連株を中心に日本株全般が下落圧力を受ける可能性がある。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース</span>
+    <span class="tag">日経平均</span><span class="tag">AI関連株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="jpstock" data-sent="neutral" data-tickers="NVDA" data-text="【日本株週間見通し】ai・半導体関連株リバウンドの持続性はエヌビディアがカギ フアンceoの米議会での公聴会なども予定 日本株週間見通しでai・半導体関連株のリバウンド持続性が焦点とされた エヌビディアの動向がカギを握るとの見方が示された フアンceoの米議会公聴会出席も注目材料として挙げられている エヌビディアの動向次第で国内半導体関連株の値動きが左右される可能性がある。 エヌビディア 日本半導体関連株 日経平均 マネーポストweb">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-28T23:00:00.000Z">11/29 08:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiR0FVX3lxTE5tUjkzWFhWRHNod3RCb0h2Y3NWVDAycXUzVC1nUFpnbUdZMmx0OUIwX24zYTlkVlVQZ0FGTEliRGxqVUxXcmtZ?oc=5" target="_blank" rel="noopener">【日本株週間見通し】AI・半導体関連株リバウンドの持続性はエヌビディアがカギ フアンCEOの米議会での公聴会なども予定</a></h3>
+  <ul class="summary"><li>日本株週間見通しでAI・半導体関連株のリバウンド持続性が焦点とされた</li><li>エヌビディアの動向がカギを握るとの見方が示された</li><li>フアンCEOの米議会公聴会出席も注目材料として挙げられている</li></ul>
+  <p class="impact"><b>影響</b>エヌビディアの動向次第で国内半導体関連株の値動きが左右される可能性がある。</p>
+  <footer>
+    <span class="pub">マネーポストWEB</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">日本半導体関連株</span><span class="tag">日経平均</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="personal" data-sent="positive" data-tickers="8306" data-text="日銀会合は12月17〜18日、前回の利上げで三菱ufj銀行の普通預金は年0.50％に。1000万円なら利息は年3万9843円 次回日銀会合は12月17〜18日に開催予定。 前回9月の利上げでは三菱ufj銀行の普通預金金利が年0.40%から0.50%に上昇、改定まで45日かかった。 過去3回とも政策金利0.25ポイント上昇に対し普通預金金利は0.10ポイント上昇のパターン。 追加利上げが決まれば個人の預金金利上昇期待が高まり、三菱ufj fgの収益環境にもプラス材料。 三菱ufj fg 円 普通預金金利 yahoo!ニュース">
+  <div class="nmeta">
+    <span class="cat">資産形成・制度</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-28T22:05:33.000Z">11/29 07:05</time>
+  </div>
+  <h3><a href="https://news.yahoo.co.jp/articles/2f61703ee7d157c9bb1ca1a0a82ac1a60dcd466d" target="_blank" rel="noopener">日銀会合は12月17〜18日、前回の利上げで三菱UFJ銀行の普通預金は年0.50％に。1000万円なら利息は年3万9843円</a></h3>
+  <ul class="summary"><li>次回日銀会合は12月17〜18日に開催予定。</li><li>前回9月の利上げでは三菱UFJ銀行の普通預金金利が年0.40%から0.50%に上昇、改定まで45日かかった。</li><li>過去3回とも政策金利0.25ポイント上昇に対し普通預金金利は0.10ポイント上昇のパターン。</li></ul>
+  <p class="impact"><b>影響</b>追加利上げが決まれば個人の預金金利上昇期待が高まり、三菱UFJ FGの収益環境にもプラス材料。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース</span>
+    <span class="tag watch">三菱UFJ FG</span><span class="tag">円</span><span class="tag">普通預金金利</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="positive" data-tickers="" data-text="米国株が週間5.6%急騰、次は非農業部門雇用統計とジェンスン・フアン氏の議会証言に注目 米国株は週間で急反発、s&amp;p500が5.6%上昇しナスダックは6.68%高 半導体株が主導、フィラデルフィア半導体指数は4.69%急騰、エヌビディアは週間20%高 来週は米雇用統計とフアンceoの議会証言が焦点、vixはなお高水準で警戒感残る エヌビディア・半導体関連株や米国株指数全般の値動きに直結し、12月fomcの利上げ観測にも影響。 nvda フィラデルフィア半導体指数 s&amp;p500 ナスダック biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-28T21:35:00.000Z">11/29 06:35</time>
+  </div>
+  <h3><a href="https://finance.biggo.jp/news/5701d7a5-20c1-40b7-980d-5c2a49a3ab15" target="_blank" rel="noopener">米国株が週間5.6%急騰、次は非農業部門雇用統計とジェンスン・フアン氏の議会証言に注目</a></h3>
+  <ul class="summary"><li>米国株は週間で急反発、S&amp;P500が5.6%上昇しナスダックは6.68%高</li><li>半導体株が主導、フィラデルフィア半導体指数は4.69%急騰、エヌビディアは週間20%高</li><li>来週は米雇用統計とフアンCEOの議会証言が焦点、VIXはなお高水準で警戒感残る</li></ul>
+  <p class="impact"><b>影響</b>エヌビディア・半導体関連株や米国株指数全般の値動きに直結し、12月FOMCの利上げ観測にも影響。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス<span class="muted">・2経路</span></span>
+    <span class="tag">NVDA</span><span class="tag">フィラデルフィア半導体指数</span><span class="tag">S&amp;P500</span><span class="tag">ナスダック</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="neutral" data-tickers="NVDA" data-text="ソウル株、「ジェンスン・フアン週間」に備える－エヌビディアgtc、議会証言、輸出統計が集中 ソウル株式市場が「ジェンスン・フアン週間」を控えている エヌビディアのgtc開催、議会証言、輸出統計が集中する週 半導体関連の材料が相次ぎ市場の関心が高まる エヌビディア関連の発言や統計次第で半導体株・韓国株に大きな変動が生じる可能性。 エヌビディア 韓国株 半導体関連株 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-28T21:25:00.000Z">11/29 06:25</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5nY3FiUVpmYXdHdUgwbklqZWZUcm9ZczhNQnB3Um1OVmNzNGl6ZWZuOFNGcHREYkRMUW53MWhkUmFUTjU2a2c2U1JtTlcxa2JueS1LQktjbDZ0a0VSMFZtWGFGcjlsRExaRlNGNzNxa2Vja25f?oc=5" target="_blank" rel="noopener">ソウル株、「ジェンスン・フアン週間」に備える－エヌビディアGTC、議会証言、輸出統計が集中</a></h3>
+  <ul class="summary"><li>ソウル株式市場が「ジェンスン・フアン週間」を控えている</li><li>エヌビディアのGTC開催、議会証言、輸出統計が集中する週</li><li>半導体関連の材料が相次ぎ市場の関心が高まる</li></ul>
+  <p class="impact"><b>影響</b>エヌビディア関連の発言や統計次第で半導体株・韓国株に大きな変動が生じる可能性。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">韓国株</span><span class="tag">半導体関連株</span>
+    
+  </footer>
+</article>
+<article class="news key" data-cat="global" data-sent="positive" data-tickers="AAPL" data-text="アップル（aapl）のサービス売上高が過去最高を記録したことに対し、投資家はどのように反応しているか アップルのサービス部門売上高が過去最高を記録したと報じられた 投資家の反応について分析する記事とみられる 具体的な金額や成長率は本文取得できず不明 サービス事業の好調はアップルの業績評価や株価見通しにプラス材料となりうる。 アップル nasdaq simply wall st">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    <span class="imp">★ 注目</span>
+    <time datetime="2026-11-28T16:10:08.000Z">11/29 01:10</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVHQtQTl1c1BwemVTMThqOEI0eVN5ZnhaOFdubjNxSXNUZGdrMlBjeldIZFhiY2RQRGprUHJsenNiYmRES05HeF9BV29qZ0NxbVYydHhHQURUWU9fUG1pUzBHR1NKUmpDLTNkdkFLMml2M0Zud25vaVpxWDNKTDkwSlprV1Y5ZHUybExr0gGLAUFVX3lxTE1UdC1BOXVzUHB6ZVMxOGo4QjR5U3lmeFo4V25uM3FJc1RkZ2syUGN6V0hkWGJjZFBEamtQcmx6c2JiZERLTkd4X0FXb2pnQ3FtVjJ0eEdBRFRZT19QbWlTMEdHU0pSakMtM2R2QUsyaXYzRm53bm9pWnFYM0pMOTBKWmtXVjlkdTJsTGs?oc=5" target="_blank" rel="noopener">アップル（AAPL）のサービス売上高が過去最高を記録したことに対し、投資家はどのように反応しているか</a></h3>
+  <ul class="summary"><li>アップルのサービス部門売上高が過去最高を記録したと報じられた</li><li>投資家の反応について分析する記事とみられる</li><li>具体的な金額や成長率は本文取得できず不明</li></ul>
+  <p class="impact"><b>影響</b>サービス事業の好調はアップルの業績評価や株価見通しにプラス材料となりうる。</p>
+  <footer>
+    <span class="pub">Simply Wall St</span>
+    <span class="tag watch">アップル</span><span class="tag">NASDAQ</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="ビットコインの第5回半減期まであと500日、ただしカレンダーはあくまで推測に過ぎない ビットコインの次回半減期まで残り約500日と報道 半減期の正確な時期は予測であり確定ではない点を指摘 長期保有者やマイナーの間で今後の供給減少への関心が継続 半減期を見据えた長期的な需給観測がビットコイン価格の思惑材料となる可能性。 ビットコイン biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T14:55:00.000Z">11/29 23:55</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5sLXBqekRKR3UyYjBhc0NZbFNIUy1pVXpUSjJsbkt2LVM0cGVDNmZlS1ZHbjA1VHM3OHJhVmVHajlYdHljU09pMU9Zdk1kOVQ3OUU0eVhGYmlzc0FVQ05ONVJsTGQ2N3RNeHZwRGFqWU5OblAy?oc=5" target="_blank" rel="noopener">ビットコインの第5回半減期まであと500日、ただしカレンダーはあくまで推測に過ぎない</a></h3>
+  <ul class="summary"><li>ビットコインの次回半減期まで残り約500日と報道</li><li>半減期の正確な時期は予測であり確定ではない点を指摘</li><li>長期保有者やマイナーの間で今後の供給減少への関心が継続</li></ul>
+  <p class="impact"><b>影響</b>半減期を見据えた長期的な需給観測がビットコイン価格の思惑材料となる可能性。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">ビットコイン</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="aiがビットコインの暗号を破ったら？──売却と買い戻しのタイミングを予想する aiが暗号を破った場合の仮想シナリオを論じた記事 売却・買い戻しタイミングの予想という内容 具体的な数値や根拠は本文からは確認できず 暗号資産のセキュリティリスクに関する投資家心理への間接的影響が考えられる。 ビットコイン 暗号資産 coin otaku">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T13:10:11.000Z">11/29 22:10</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTFBYb3ljZ24wSjJBbE9pMHoydng2bXBQcVpJU0pCal9JSHhMSVktTXdMb2NnVGQwQjJ6d3EtMUI2ZnRUbkQ3Vmd3TUpR?oc=5" target="_blank" rel="noopener">AIがビットコインの暗号を破ったら？──売却と買い戻しのタイミングを予想する</a></h3>
+  <ul class="summary"><li>AIが暗号を破った場合の仮想シナリオを論じた記事</li><li>売却・買い戻しタイミングの予想という内容</li><li>具体的な数値や根拠は本文からは確認できず</li></ul>
+  <p class="impact"><b>影響</b>暗号資産のセキュリティリスクに関する投資家心理への間接的影響が考えられる。</p>
+  <footer>
+    <span class="pub">COIN OTAKU</span>
+    <span class="tag">ビットコイン</span><span class="tag">暗号資産</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="経済ニュース：米国の関税が市場に暗い影を落とす一方、金と原油は同時に反発。 米国の関税措置が市場心理に悪影響を与えているとの見出し 一方で金と原油は同時に反発したとされる 詳細不明だが商品市場でリスク回避的な動きがあった可能性 金・原油価格とリスク資産全般のセンチメントに影響。 金 原油 vietnam.vn">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T12:39:48.000Z">11/29 21:39</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYnJIU21KYW95c1hGNHBZdUdJSU9rTjN3dmhranJBbmFHcnN5RmpsLTNTYXNLMEk2V0E0MXlOMnd2YVVFakgzc1NCTUJYVE94aHNfblpIdFU4WFl6QXRtZlNxdmtsVHQwM2FscHl6eXQxOURqSmdwNGpYOEdrekw1OUFZcFBJdDBlSUZhZGhLWmc2SFNSV1FjVnRuTXV3V2lqWlBBQkZUSmU?oc=5" target="_blank" rel="noopener">経済ニュース：米国の関税が市場に暗い影を落とす一方、金と原油は同時に反発。</a></h3>
+  <ul class="summary"><li>米国の関税措置が市場心理に悪影響を与えているとの見出し</li><li>一方で金と原油は同時に反発したとされる</li><li>詳細不明だが商品市場でリスク回避的な動きがあった可能性</li></ul>
+  <p class="impact"><b>影響</b>金・原油価格とリスク資産全般のセンチメントに影響。</p>
+  <footer>
+    <span class="pub">Vietnam.vn</span>
+    <span class="tag">金</span><span class="tag">原油</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="positive" data-tickers="" data-text="aiのボラティリティが投資家を裕福にしている…｜new money ai関連株のボラティリティが投資家利益につながっているとの論評 見出しのみで具体的数値は不明 ai相場の値動きの大きさが話題の中心 ai関連株（nvdaなど）の値動きに対する投資家心理に影響しうる。 nvda ai関連株 米国株 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T12:35:55.000Z">11/29 21:35</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE8xSTNfZkZlemNXd1NMaFdyZGU4OVBZOVdrc3NaOGJqYVc4VjNCS0FmT1VEZGpzQXJEQTRMc3NRcWNMLW94WWZXb05FTVdGV0FhcU1LREdHVW12cWZqOEE?oc=5" target="_blank" rel="noopener">AIのボラティリティが投資家を裕福にしている…｜New Money</a></h3>
+  <ul class="summary"><li>AI関連株のボラティリティが投資家利益につながっているとの論評</li><li>見出しのみで具体的数値は不明</li><li>AI相場の値動きの大きさが話題の中心</li></ul>
+  <p class="impact"><b>影響</b>AI関連株（NVDAなど）の値動きに対する投資家心理に影響しうる。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">NVDA</span><span class="tag">AI関連株</span><span class="tag">米国株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="neutral" data-tickers="" data-text="シールエスキュー【laes】：株価・株式情報 シールエスキュー(laes)の株価情報ページの見出しのみ 具体的な株価や業績の記載はなし 詳細不明のため動向は不明 情報不足で市場への影響は判断できない。 laes yahoo!ファイナンス">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T12:11:57.000Z">11/29 21:11</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE95cm44Sk1LdUxvWTF1M2x2ekk2V1VjNkVGQlV5QWFJcHpHTFAxXzcwMzZuUnJCSkY1Q0x4YnM1QjVpTFVHbjJyS0w2ZXJoNjA?oc=5" target="_blank" rel="noopener">シールエスキュー【LAES】：株価・株式情報</a></h3>
+  <ul class="summary"><li>シールエスキュー(LAES)の株価情報ページの見出しのみ</li><li>具体的な株価や業績の記載はなし</li><li>詳細不明のため動向は不明</li></ul>
+  <p class="impact"><b>影響</b>情報不足で市場への影響は判断できない。</p>
+  <footer>
+    <span class="pub">Yahoo!ファイナンス</span>
+    <span class="tag">LAES</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="ビットコイン、5.77万〜6.14万ドルのレンジに膠着 市場はfrbの12月判断を注視 ビットコインが5.77万〜6.14万ドルのレンジで膠着状態となっている。 市場はfrbの12月の政策判断を注視している模様。 金利見通し次第で暗号資産価格が動く可能性がある。 ビットコイン価格、暗号資産関連銘柄の値動きに影響。 ビットコイン 暗号資産 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T12:05:00.000Z">11/29 21:05</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5uWDBZWHU1WjRRUUdSZmdwcVNlaUZNZnZPdnBPSlpOYmhUeTBXU18za0VYdDVSWkJoeC1KM1FfTDBOYVlxY1hINFJpUEdWanNkaWw3U2NUVHJ1OHgtV2E0UDVTN25FREY2dnM3RlhLcGJ5ck4z?oc=5" target="_blank" rel="noopener">ビットコイン、5.77万〜6.14万ドルのレンジに膠着 市場はFRBの12月判断を注視</a></h3>
+  <ul class="summary"><li>ビットコインが5.77万〜6.14万ドルのレンジで膠着状態となっている。</li><li>市場はFRBの12月の政策判断を注視している模様。</li><li>金利見通し次第で暗号資産価格が動く可能性がある。</li></ul>
+  <p class="impact"><b>影響</b>ビットコイン価格、暗号資産関連銘柄の値動きに影響。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">ビットコイン</span><span class="tag">暗号資産</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="positive" data-tickers="" data-text="2026年12月の「配当が毎年増える株」5選！花王は37期連続増配へ、利回りは？ 2026年12月に向け連続増配銘柄5選が紹介された 花王は37期連続増配となる見通しが示された 各銘柄の配当利回りが関心材料として挙げられている 連続増配銘柄として配当狙いの個人投資家の関心材料になる。 花王 高配当株 au webポータル">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T11:30:00.000Z">11/29 20:30</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1meDF0QXdXckZsZTB5TGJhMnFmaUNLRFlPTk5KZk5pUEJ1YllDWVZ1akliMUNpZG56SnU5UUYtOTFKX09QLXNPemZqRDBjUW9nR2lJVXdzd1BhekxxcWNkN2JSRk5nMXp3dV9MMm9n?oc=5" target="_blank" rel="noopener">2026年12月の「配当が毎年増える株」5選！花王は37期連続増配へ、利回りは？</a></h3>
+  <ul class="summary"><li>2026年12月に向け連続増配銘柄5選が紹介された</li><li>花王は37期連続増配となる見通しが示された</li><li>各銘柄の配当利回りが関心材料として挙げられている</li></ul>
+  <p class="impact"><b>影響</b>連続増配銘柄として配当狙いの個人投資家の関心材料になる。</p>
+  <footer>
+    <span class="pub">au Webポータル</span>
+    <span class="tag">花王</span><span class="tag">高配当株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="negative" data-tickers="" data-text="ビットコインキャッシュの価格変動：市場下落の中で3%の変動 ビットコインキャッシュの価格が市場下落の中で3%変動した 暗号資産市場全体が軟調な地合いにあるとみられる 個別銘柄の値動きも市場心理を反映 暗号資産市場全体の投資家心理の弱さを示す材料となる。 ビットコインキャッシュ 暗号資産市場 coinmarketcap">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-29T11:05:04.000Z">11/29 20:05</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFA3TGlCRUlyOHlBTUNncjRaRTdadFcybEFrclZVdGpBRGQweExXQzBfZTQwdXlwdkU0ZzNTaWgzODhIdHZPTzdVaXB3YWRxX3Nka19YazNPS1NpZDlvV1VxdkVTMTViZFpDQmV3SjcyMllmTjB1?oc=5" target="_blank" rel="noopener">ビットコインキャッシュの価格変動：市場下落の中で3%の変動</a></h3>
+  <ul class="summary"><li>ビットコインキャッシュの価格が市場下落の中で3%変動した</li><li>暗号資産市場全体が軟調な地合いにあるとみられる</li><li>個別銘柄の値動きも市場心理を反映</li></ul>
+  <p class="impact"><b>影響</b>暗号資産市場全体の投資家心理の弱さを示す材料となる。</p>
+  <footer>
+    <span class="pub">CoinMarketCap</span>
+    <span class="tag">ビットコインキャッシュ</span><span class="tag">暗号資産市場</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="positive" data-tickers="" data-text="株価指数先物 【週間展望】―ai・半導体関連のバリュエーション改善を意識した押し目狙いのロング対応(株探ニュース) 株価指数先物の週間展望が示された ai・半導体関連のバリュエーション改善を意識した押し目買い対応との見方 株探ニュースによる相場解説記事 ai・半導体関連株への押し目買い意欲を示す材料として相場の支えとなる可能性。 日経平均先物 半導体関連株 yahoo!ファイナンス">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T08:00:35.000Z">11/29 17:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPTUlmUzQ1ZWpBRG96djAtOExJOHZydkg2RkdYeUFvUy1PVTVkOFNpQUxZTVVHVnFlOGpGMGVwbE40Umk1UVBBRk1LMDBKU2JTdkM0Rm05OUd2TlQ3anZZcEo4b0tCSktTWHRwdzF6N2dlYV9xcTY3eWV4OUhYOVRKTEI0UlRTN1U?oc=5" target="_blank" rel="noopener">株価指数先物 【週間展望】―AI・半導体関連のバリュエーション改善を意識した押し目狙いのロング対応(株探ニュース)</a></h3>
+  <ul class="summary"><li>株価指数先物の週間展望が示された</li><li>AI・半導体関連のバリュエーション改善を意識した押し目買い対応との見方</li><li>株探ニュースによる相場解説記事</li></ul>
+  <p class="impact"><b>影響</b>AI・半導体関連株への押し目買い意欲を示す材料として相場の支えとなる可能性。</p>
+  <footer>
+    <span class="pub">Yahoo!ファイナンス</span>
+    <span class="tag">日経平均先物</span><span class="tag">半導体関連株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="positive" data-tickers="" data-text="傷だらけの半導体株に「底打ち説」浮上｜池田伸太郎 半導体株について「底打ち説」が浮上と報じられた 具体的な銘柄名や数値は本文からは確認できず 半導体セクター全体の先行き見通しが注目点 nvdaなど半導体関連銘柄の投資判断材料として注目される可能性。 nvda 半導体株 aapl note">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T07:32:44.000Z">11/29 16:32</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1PQm5MM3F3VWsyZmFpajAzQ0xqVnV3eXlDOFJIelp2cUp6LXB1T0F1VGcxLUhESXkzU0N6QzVLOTgzbDdGYkplcnBnWFIwTWlMZEE?oc=5" target="_blank" rel="noopener">傷だらけの半導体株に「底打ち説」浮上｜池田伸太郎</a></h3>
+  <ul class="summary"><li>半導体株について「底打ち説」が浮上と報じられた</li><li>具体的な銘柄名や数値は本文からは確認できず</li><li>半導体セクター全体の先行き見通しが注目点</li></ul>
+  <p class="impact"><b>影響</b>NVDAなど半導体関連銘柄の投資判断材料として注目される可能性。</p>
+  <footer>
+    <span class="pub">note</span>
+    <span class="tag">NVDA</span><span class="tag">半導体株</span><span class="tag">AAPL</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="目先のサポート付近でのもみ合いの中、ビットコインは横ばい ビットコインがサポート水準付近でもみ合い状態と報道 明確な方向感を欠く展開が続いている 目先のサポート・レジスタンスが次の焦点 短期的なビットコイン価格のレンジ推移の目安として参照される。 ビットコイン traders union">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T06:07:40.000Z">11/29 15:07</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOY0hoWFFsdkpJeGJ5Ykctb3MybWlMMmthajJVMFpCOVJZSjZkMFBMeGdhWDV5UGlhRFkyTkpNSnJRWGFfaWNobzd6YldncWNEQ2hGQkM4empiNEtyZVJIVHBfcnNEZ3A2X0xJN3RUWWVRU3l5cDd4TXpxbHZEdEprU0xMVGpvd0ltTHhQZmFEaW1PQUZqc1lxTERnMTVJbVFsanVBNWlqbw?oc=5" target="_blank" rel="noopener">目先のサポート付近でのもみ合いの中、ビットコインは横ばい</a></h3>
+  <ul class="summary"><li>ビットコインがサポート水準付近でもみ合い状態と報道</li><li>明確な方向感を欠く展開が続いている</li><li>目先のサポート・レジスタンスが次の焦点</li></ul>
+  <p class="impact"><b>影響</b>短期的なビットコイン価格のレンジ推移の目安として参照される。</p>
+  <footer>
+    <span class="pub">Traders Union</span>
+    <span class="tag">ビットコイン</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="positive" data-tickers="" data-text="【累進配当】三菱商事の年間配当金は5期で50円から110円に、今期は125円の予想。上限1兆円の自社株買いも 三菱商事の年間配当金は5期で50円から110円に増加したと報じられた 今期は125円の配当を予想し累進配当方針を継続 上限1兆円の自社株買いも実施予定 増配・大型自社株買いは株主還元強化として株価にプラス材料となる可能性。 三菱商事 yahoo!ニュース">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T06:05:33.000Z">11/29 15:05</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1iQ29BWDRteU9BR3BJWjVRV0hZdmFhakJfeDFFY1kzWE9iSEVDQjlyZHVsREVuSWpaRFJYU3dzbXVhY3pHU2t2YWg5bXctWS1sUUoyUm92Qi1vVmU4bmdNLXp0ODkxbHlJTXhjMzBGZnJtaDRockZTWm53eEN1aUU?oc=5" target="_blank" rel="noopener">【累進配当】三菱商事の年間配当金は5期で50円から110円に、今期は125円の予想。上限1兆円の自社株買いも</a></h3>
+  <ul class="summary"><li>三菱商事の年間配当金は5期で50円から110円に増加したと報じられた</li><li>今期は125円の配当を予想し累進配当方針を継続</li><li>上限1兆円の自社株買いも実施予定</li></ul>
+  <p class="impact"><b>影響</b>増配・大型自社株買いは株主還元強化として株価にプラス材料となる可能性。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース</span>
+    <span class="tag">三菱商事</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="来週の金価格：変動の激しい1週間を経て、専門家はどのような予測を立てるのか？ 来週の金価格見通しについて専門家予想が報じられた 直近1週間は変動が激しかったとされる 具体的な価格水準は本文からは確認できず 金価格の方向性に関する投資家の参考材料となる。 金 vietnam.vn">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T05:11:34.000Z">11/29 14:11</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxORjdxVEV1NDBBSHFrdTdOei1IYnlrVlpBdUVyejFPQTBRQlZvUVdwMWFMaUJCMndTOUNvZkZQWWthQzducTVLb1cwd24wblFPMTBtamtYSl9UbV9leXZ3UTM3LTg2b3RFb3dhVEpLMkhuVklqQ0F2QzlheDVvVXNwdWM1akt0UWQzRWF1Q0FVNVBxTXJXSHc?oc=5" target="_blank" rel="noopener">来週の金価格：変動の激しい1週間を経て、専門家はどのような予測を立てるのか？</a></h3>
+  <ul class="summary"><li>来週の金価格見通しについて専門家予想が報じられた</li><li>直近1週間は変動が激しかったとされる</li><li>具体的な価格水準は本文からは確認できず</li></ul>
+  <p class="impact"><b>影響</b>金価格の方向性に関する投資家の参考材料となる。</p>
+  <footer>
+    <span class="pub">Vietnam.vn</span>
+    <span class="tag">金</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="positive" data-tickers="" data-text="toto 半導体ビジネスで急成長 totoが半導体関連ビジネスで急成長していると報じられた 具体的な事業内容や数値は本文からは確認できず 新規事業領域としての成長性が注目点 toto株の事業多角化に対する評価材料となる可能性。 toto yahoo!ニュース 経済">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T04:59:58.000Z">11/29 13:59</time>
+  </div>
+  <h3><a href="https://news.yahoo.co.jp/pickup/6604401?source=rss" target="_blank" rel="noopener">TOTO 半導体ビジネスで急成長</a></h3>
+  <ul class="summary"><li>TOTOが半導体関連ビジネスで急成長していると報じられた</li><li>具体的な事業内容や数値は本文からは確認できず</li><li>新規事業領域としての成長性が注目点</li></ul>
+  <p class="impact"><b>影響</b>TOTO株の事業多角化に対する評価材料となる可能性。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース 経済</span>
+    <span class="tag">TOTO</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="positive" data-tickers="" data-text="米国株、s&amp;p500が調整局面から回復基調 バフェットの「ミスター・マーケット」原則が試される s&amp;p500が調整局面から回復基調にあると報じられた バフェット氏の「ミスター・マーケット」原則が試される局面との指摘 市場の心理的な転換点として注目されている 米国株市場全体のセンチメント改善が日本株を含む世界株式市場に波及する可能性。 s&amp;p500 米国株市場 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T04:55:00.000Z">11/29 13:55</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBpOGhWQ3pSenVMV2FzUkNJUnl3djBMZkE2RXQ5bGVIMnF6ZEliTE0xaVZVWTBzMHZ3V3NFTUh6ZDBHTlhjVXVydnZtRE1INjZDTDdNWlhfYmFSTmJrdkp4ZGxSWnJPbnRQWXBoSHNuT3JGdVVF?oc=5" target="_blank" rel="noopener">米国株、S&amp;P500が調整局面から回復基調 バフェットの「ミスター・マーケット」原則が試される</a></h3>
+  <ul class="summary"><li>S&amp;P500が調整局面から回復基調にあると報じられた</li><li>バフェット氏の「ミスター・マーケット」原則が試される局面との指摘</li><li>市場の心理的な転換点として注目されている</li></ul>
+  <p class="impact"><b>影響</b>米国株市場全体のセンチメント改善が日本株を含む世界株式市場に波及する可能性。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">S&amp;P500</span><span class="tag">米国株市場</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="neutral" data-tickers="7203" data-text="【グランパスサステナexpo】トヨタ自動車の工場で栽培したミニトマトのプレゼント 名古屋グランパスのサステナビリティ関連イベント情報。 トヨタ自動車の工場で栽培したミニトマトを配布する企画。 企業のcsr活動としての位置付けで、業績への直接影響はない。 トヨタの業績や株価への影響はほぼない、企業広報的な話題。 トヨタ自動車 名古屋グランパス公式サイト">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T04:26:58.000Z">11/29 13:26</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9Qb3VBUEg4WkxKX2tXdllzbTJtRzVlMzQ2SGtfaFJiYU9RelJ0Qy1yX2tmaTYwUVNQTW1BY3FlYlF4Z0pBM1NqeTZ0RTRYcG9CM1ZNd29udmFySDdtNDFVOUY0S3loY3ZHYllXVW1vSVM?oc=5" target="_blank" rel="noopener">【グランパスサステナEXPO】トヨタ自動車の工場で栽培したミニトマトのプレゼント</a></h3>
+  <ul class="summary"><li>名古屋グランパスのサステナビリティ関連イベント情報。</li><li>トヨタ自動車の工場で栽培したミニトマトを配布する企画。</li><li>企業のCSR活動としての位置付けで、業績への直接影響はない。</li></ul>
+  <p class="impact"><b>影響</b>トヨタの業績や株価への影響はほぼない、企業広報的な話題。</p>
+  <footer>
+    <span class="pub">名古屋グランパス公式サイト</span>
+    <span class="tag watch">トヨタ自動車</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="positive" data-tickers="" data-text="市場最新情報（11月29日）：原油価格、3週連続の下落に終止符 | newzmoney 原油価格が3週連続の下落に歯止めがかかったと報じられた。 詳細な価格水準や要因は本文からは確認できず。 需給や地政学要因の動向が今後の焦点となる可能性。 原油relatedの資産やエネルギー株のセンチメントに影響しうる。 原油 エネルギー株 vietnam.vn">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T04:12:24.000Z">11/29 13:12</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOV1RfcFJUMm9Dcm1NRDI0cVhNZ0hnc29oeGdNNDlCWXRPSVFjelZCYVIxYUFsQUtfOUtib1FwaE1Ka1plUkkta3lhbnlPZ0YwQ0dHRW9ocGQ2M0VmbjZUR28yREM4WlRXUGh6OWJJTklaalpQaFdULW4xMENEN0RuRWkyX0NxZFJEVUhPUG9DV2dXZUt5WkxQbWdBM0NCWDFPQTdSRGJR?oc=5" target="_blank" rel="noopener">市場最新情報（11月29日）：原油価格、3週連続の下落に終止符 | NewZMoney</a></h3>
+  <ul class="summary"><li>原油価格が3週連続の下落に歯止めがかかったと報じられた。</li><li>詳細な価格水準や要因は本文からは確認できず。</li><li>需給や地政学要因の動向が今後の焦点となる可能性。</li></ul>
+  <p class="impact"><b>影響</b>原油relatedの資産やエネルギー株のセンチメントに影響しうる。</p>
+  <footer>
+    <span class="pub">Vietnam.vn</span>
+    <span class="tag">原油</span><span class="tag">エネルギー株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="neutral" data-tickers="NVDA" data-text="逆行安のアンソロピック、エヌビディア主導でai株反発でも ai株が反発する中、アンソロピック関連銘柄は逆行安となった。 エヌビディア主導の反発が市場全体を押し上げたとされる。 ai関連企業間での株価の明暗が分かれている状況。 nvda株高が市場を牽引する一方、個別ai企業の選別が進む可能性。 nvda ai関連株 バロンズ・ダイジェスト">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T03:00:42.000Z">11/29 12:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9zWnU1OFUzWXRnTTdKZ01JQkk0Mi02RFR3QnZtS2xYVHJnOWE3bGN2eXh5MU1qTFoxaGpwOEM1WUdCS2VoTjVQNzREano5QQ?oc=5" target="_blank" rel="noopener">逆行安のアンソロピック、エヌビディア主導でAI株反発でも</a></h3>
+  <ul class="summary"><li>AI株が反発する中、アンソロピック関連銘柄は逆行安となった。</li><li>エヌビディア主導の反発が市場全体を押し上げたとされる。</li><li>AI関連企業間での株価の明暗が分かれている状況。</li></ul>
+  <p class="impact"><b>影響</b>NVDA株高が市場を牽引する一方、個別AI企業の選別が進む可能性。</p>
+  <footer>
+    <span class="pub">バロンズ・ダイジェスト</span>
+    <span class="tag watch">エヌビディア</span><span class="tag">NVDA</span><span class="tag">AI関連株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="fx" data-sent="neutral" data-tickers="" data-text="「強いドル」のトランプ政権がなぜ円買いに協力？円安を放置できないアメリカの事情（ダイヤモンド・オンライン） トランプ政権が「強いドル」を掲げつつ円買いに協力する構図が指摘された。 円安放置が難しいアメリカ側の事情が背景にあるとされる。 今後の為替介入や日米協調の行方が注目される。 ドル円相場の方向性や当局の為替スタンスに影響する可能性。 ドル円 米ドル yahoo!ニュース">
+  <div class="nmeta">
+    <span class="cat">為替・債券</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T02:00:34.000Z">11/29 11:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5uYlZLb2pQYThCSDNOWlpqRG13Q2E1akNQeWhrTC0xRTBzMU5OZktnQzNUNHpiQzQtZkk0WXRQVWRpeDZ5bFNNQUxFcUduYmFMRG9UMllaMkdBN1NSUkwxeFFSUDlZbjRQenZ4WTdFc3ZDc2c3Rlo1czdWV1l1eDQ?oc=5" target="_blank" rel="noopener">「強いドル」のトランプ政権がなぜ円買いに協力？円安を放置できないアメリカの事情（ダイヤモンド・オンライン）</a></h3>
+  <ul class="summary"><li>トランプ政権が「強いドル」を掲げつつ円買いに協力する構図が指摘された。</li><li>円安放置が難しいアメリカ側の事情が背景にあるとされる。</li><li>今後の為替介入や日米協調の行方が注目される。</li></ul>
+  <p class="impact"><b>影響</b>ドル円相場の方向性や当局の為替スタンスに影響する可能性。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース</span>
+    <span class="tag">ドル円</span><span class="tag">米ドル</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="neutral" data-tickers="7203" data-text="もしトヨタやファストリが、日本のすべての子どもに株式を贈ったら【編集長コラム】（nada news） トヨタやファーストリテイリングが子どもに株式を贈る仮定を扱うコラム記事 見出しのみで具体的な数値や企業の方針は不明 投資教育や資産形成の観点からの読み物とみられる トヨタ・ファストリの株価や事業への直接的な影響はないとみられる。 トヨタ自動車 ファーストリテイリング yahoo!ニュース">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T02:00:00.000Z">11/29 11:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFA1c1NhcGExZGpOZzFnNzlMVUZEMkl5WEpnbFdESVIzcnUwNXBoRnNZV3c0QWI3U1VoVF8weEpEWVh3c29jWU9sLXBzVXdxZjBNd0FkNDFlMURmR0hjTnJUdkhmVjNIQlphbjBYZllKX25PRHE4UU5nRzV4WUVSeHM?oc=5" target="_blank" rel="noopener">もしトヨタやファストリが、日本のすべての子どもに株式を贈ったら【編集長コラム】（NADA NEWS）</a></h3>
+  <ul class="summary"><li>トヨタやファーストリテイリングが子どもに株式を贈る仮定を扱うコラム記事</li><li>見出しのみで具体的な数値や企業の方針は不明</li><li>投資教育や資産形成の観点からの読み物とみられる</li></ul>
+  <p class="impact"><b>影響</b>トヨタ・ファストリの株価や事業への直接的な影響はないとみられる。</p>
+  <footer>
+    <span class="pub">Yahoo!ニュース</span>
+    <span class="tag watch">トヨタ自動車</span><span class="tag">ファーストリテイリング</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="neutral" data-tickers="" data-text="金価格は3,600ドル台を回復したばかりだが、来週も上昇を続けるのか、それとも反転して下落するのか？ 金価格が3,600ドル台を回復したと報じられた。 来週以降の上昇継続か反転下落かが焦点とされている。 方向感を巡る市場の見方が割れている状況。 金価格の先行き次第で安全資産への資金フローに影響。 金 vietnam.vn">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T01:30:44.000Z">11/29 10:30</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNeVp4ZEc0eDIyNVB0T0lqaF9CNUFkeHZ3VXBjalpSRDNlaXV6cDBLdVQwU0s3RVRQUkxwOHJiV2RMeVFvX2ZCRi14cGtkN3hYSmMyc05UNHlvM3NPZjlxLVEydkZET3hxMHAzNG93bnk2bUt3aDV5UDJaWHA3YmJRUlJVSjNXa2kzaVVRVGtlYmgzOTUtOXY3MlFuZmRscHZ5MFE?oc=5" target="_blank" rel="noopener">金価格は3,600ドル台を回復したばかりだが、来週も上昇を続けるのか、それとも反転して下落するのか？</a></h3>
+  <ul class="summary"><li>金価格が3,600ドル台を回復したと報じられた。</li><li>来週以降の上昇継続か反転下落かが焦点とされている。</li><li>方向感を巡る市場の見方が割れている状況。</li></ul>
+  <p class="impact"><b>影響</b>金価格の先行き次第で安全資産への資金フローに影響。</p>
+  <footer>
+    <span class="pub">Vietnam.vn</span>
+    <span class="tag">金</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="positive" data-tickers="" data-text="本日（11月29日）の原油価格：ブレント原油は1バレル95ドルを突破。opecプラスの決定を待つ状況。 ブレント原油が1バレル95ドルを突破したと報じられた opecプラスの会合・決定待ちの状況が背景にある 追加の供給調整判断が今後の価格動向を左右する可能性 原油高はエネルギーコスト上昇を通じインフレや関連株に影響しうる。 ブレント原油 wti原油 エネルギー関連株 vietnam.vn">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-29T01:10:47.000Z">11/29 10:10</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQOWJkMzZvU3IzeHVUUUJpV2g4TFZiNkswRFczQXljQk1uQW1iUUhiT1NnSkFnYUVaMXJLckdGM1dTNklSTkM5LXRUTTBQQ3lxejJfeTNiNkIxVlpFc3VDQ2c2bTFmaWlSN0ZtYy1FeTA0MXhWbDBRNDNfSGNXckM1MGV2RUUyNVM1bWltNTFKaEtwZXhqOFZ6VnNB?oc=5" target="_blank" rel="noopener">本日（11月29日）の原油価格：ブレント原油は1バレル95ドルを突破。OPECプラスの決定を待つ状況。</a></h3>
+  <ul class="summary"><li>ブレント原油が1バレル95ドルを突破したと報じられた</li><li>OPECプラスの会合・決定待ちの状況が背景にある</li><li>追加の供給調整判断が今後の価格動向を左右する可能性</li></ul>
+  <p class="impact"><b>影響</b>原油高はエネルギーコスト上昇を通じインフレや関連株に影響しうる。</p>
+  <footer>
+    <span class="pub">Vietnam.vn</span>
+    <span class="tag">ブレント原油</span><span class="tag">WTI原油</span><span class="tag">エネルギー関連株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="neutral" data-tickers="" data-text="米国株、次の弱気相場へのバフェット流助言 「話題性ではなく質の高い企業を保有せよ」 米国株が次の弱気相場に備える局面でバフェット流の助言が紹介された。 話題性ではなく質の高い企業を保有すべきとの内容。 投資家の銘柄選別姿勢に影響を与える可能性がある助言。 米国株市場での質重視の投資スタンスへの関心が高まる可能性。 米国株 s&amp;p500 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T00:55:00.000Z">11/29 09:55</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE1pbU9PcEV4TF90WXVnUk82MS1FOVJkeXFIVUNPSUF5UWxDc21NNVVla0hfazFjbHRYWmJ6ZTJZakUwbTRLS0RmMVFXTEhtelVrU2hwQ3g0ZExEQUhfNDd1aDYtRjhSNUFYTGdxRmkxR3hhR2po?oc=5" target="_blank" rel="noopener">米国株、次の弱気相場へのバフェット流助言 「話題性ではなく質の高い企業を保有せよ」</a></h3>
+  <ul class="summary"><li>米国株が次の弱気相場に備える局面でバフェット流の助言が紹介された。</li><li>話題性ではなく質の高い企業を保有すべきとの内容。</li><li>投資家の銘柄選別姿勢に影響を与える可能性がある助言。</li></ul>
+  <p class="impact"><b>影響</b>米国株市場での質重視の投資スタンスへの関心が高まる可能性。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス<span class="muted">・2経路</span></span>
+    <span class="tag">米国株</span><span class="tag">S&amp;P500</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="neutral" data-tickers="" data-text="政府のガソリン高騰対策 補助金８割 株主へ/石油元売り 国民に還元せず/原資は国民の税金 配当・自社株買い | しんぶん赤旗 ガソリン高騰対策の補助金の約8割が石油元売り株主に還元されているとの指摘 原資は税金だが国民への還元は乏しいとの批判 配当や自社株買いに資金が回っている点が問題視されている 石油元売り各社の株主還元姿勢や政策批判が今後の制度見直し議論に影響しうる。 石油元売り株 eneos 出光興産 日本共産党">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-29T00:48:10.000Z">11/29 09:48</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE45M1ZvN0ZtNDMwaDZSMzAyX0xXd08yZzNKbjJ6VW1CSlFHaXJOeFNMSjkwVHFMQktRV0VoSF9RdEhRaWRmWDFDOUNfamhvX2Q1S1psa2VaU3NZUXozR09PcDR6ZzNzLVZnUEsyRzlGaUhBWTFX?oc=5" target="_blank" rel="noopener">政府のガソリン高騰対策 補助金８割 株主へ/石油元売り 国民に還元せず/原資は国民の税金 配当・自社株買い | しんぶん赤旗</a></h3>
+  <ul class="summary"><li>ガソリン高騰対策の補助金の約8割が石油元売り株主に還元されているとの指摘</li><li>原資は税金だが国民への還元は乏しいとの批判</li><li>配当や自社株買いに資金が回っている点が問題視されている</li></ul>
+  <p class="impact"><b>影響</b>石油元売り各社の株主還元姿勢や政策批判が今後の制度見直し議論に影響しうる。</p>
+  <footer>
+    <span class="pub">日本共産党</span>
+    <span class="tag">石油元売り株</span><span class="tag">ENEOS</span><span class="tag">出光興産</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="negative" data-tickers="" data-text="ビットコイン、6万ドル割れ etf流出58億ドル、大口保有者の見方も分裂 ビットコインが6万ドルを割り込んだ etfから58億ドルの資金流出が確認された 大口保有者の間でも相場の見方が分かれている ビットコイン価格のさらなる下落や暗号資産関連銘柄への売り圧力につながる可能性。 ビットコイン 暗号資産etf biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T23:55:00.000Z">11/29 08:55</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE45NDVCRE9acVpldFBYbmhrc0R1Nlk1X1ZINTVjSEE3MkxRSkNEdm9qbE9JUUdUSF9iUDFaazVacHdDTHF0VWFtMUJMUXBqUzB3YTN1Y1RJNlBXNUI4QUpFaEdla0w5by1qemczbHZsREdKM2tp?oc=5" target="_blank" rel="noopener">ビットコイン、6万ドル割れ ETF流出58億ドル、大口保有者の見方も分裂</a></h3>
+  <ul class="summary"><li>ビットコインが6万ドルを割り込んだ</li><li>ETFから58億ドルの資金流出が確認された</li><li>大口保有者の間でも相場の見方が分かれている</li></ul>
+  <p class="impact"><b>影響</b>ビットコイン価格のさらなる下落や暗号資産関連銘柄への売り圧力につながる可能性。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">ビットコイン</span><span class="tag">暗号資産ETF</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="neutral" data-tickers="6758" data-text="信用残ランキング【買い残減少】 ソニーｆｇ、ｎｔｔ、ｓｂｇ(株探ニュース) 信用残ランキングでソニーfg、ntt、sbgなどの買い残が減少 株探ニュースによる信用取引動向の集計 個別銘柄の需給状況を示すデータ ソフトバンクグループなど対象銘柄の需給改善示唆、短期的な売り圧力低下の可能性。 ソフトバンクグループ ntt ソニーグループ yahoo!ファイナンス">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-28T23:00:37.000Z">11/29 08:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQUzZieTZnNjFBSTkzcG4tNGlVUnlQOGxHc29OZGRtbjRVTWVrN3V1NC13aURBRU1uOWY4RUpqamF1alJ5aW5TeDgwS2xhNDd3anhFS1ZHMGpMZWxpZDRMWmtFMlBVSnVnY2hjTkluaW5NeWxLeEV2VkJ1X3lyYndiOU5vaGo1ODg?oc=5" target="_blank" rel="noopener">信用残ランキング【買い残減少】 ソニーＦＧ、ＮＴＴ、ＳＢＧ(株探ニュース)</a></h3>
+  <ul class="summary"><li>信用残ランキングでソニーFG、NTT、SBGなどの買い残が減少</li><li>株探ニュースによる信用取引動向の集計</li><li>個別銘柄の需給状況を示すデータ</li></ul>
+  <p class="impact"><b>影響</b>ソフトバンクグループなど対象銘柄の需給改善示唆、短期的な売り圧力低下の可能性。</p>
+  <footer>
+    <span class="pub">Yahoo!ファイナンス<span class="muted">・2経路</span></span>
+    <span class="tag watch">ソニーグループ</span><span class="tag">ソフトバンクグループ</span><span class="tag">NTT</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="positive" data-tickers="" data-text="米国ペプシコ、54年連続増配が注目集める ナスダック停滞の2026年 米ペプシコが54年連続の増配を実施したと報じられた 2026年のナスダック市場が停滞する中で注目を集めている 安定配当銘柄として投資家の関心が高まっている ディフェンシブ銘柄への資金シフトが進む可能性があり、米国株市場の資金動向に影響。 ペプシコ ナスダック総合指数 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-28T22:35:00.000Z">11/29 07:35</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE1Tdlk2SFE0S1ZoTkJtV3pQNDdJSU9MdS12NEV4WmJZVFVaSm5odEFSdm9DTXh4SGhRMGlOeElYTU5JNWM0NkxoV3drY3hsVHpQVjJCMjlkRUI4X2F6NWdQcHpxdkJHS21OMkVod1QtcXE3clNR?oc=5" target="_blank" rel="noopener">米国ペプシコ、54年連続増配が注目集める ナスダック停滞の2026年</a></h3>
+  <ul class="summary"><li>米ペプシコが54年連続の増配を実施したと報じられた</li><li>2026年のナスダック市場が停滞する中で注目を集めている</li><li>安定配当銘柄として投資家の関心が高まっている</li></ul>
+  <p class="impact"><b>影響</b>ディフェンシブ銘柄への資金シフトが進む可能性があり、米国株市場の資金動向に影響。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">ペプシコ</span><span class="tag">ナスダック総合指数</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="global" data-sent="negative" data-tickers="AAPL" data-text="エイサーの419.99ドル「swift air 14」が280ドル値下げ、アップルの700ドル「macbook neo」を下回る エイサーのノートpc「swift air 14」が419.99ドルから280ドル値下げされた アップルの700ドル「macbook neo」の価格を下回る水準となった pc市場での価格競争が激化している様子がうかがえる 低価格帯pcの競争激化がアップル製品の価格戦略や販売動向に影響しうる。 アップル エイサー macbook biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">米国・海外市場</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T22:25:00.000Z">11/29 07:25</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFAzdGJ6QmFJXzgzYXpSZ1o4M0tOMUdYbUU0R1BSYWtESElWZlNoWjBpWm50N2ViSlFYdFZhbV9XQzNkMjB4MXl1SEFUZG9LRGtRRExoc1Z2ZDBGSEpVU0dfaEdYWjNVREZMWTJJNHpERE9fQVRM?oc=5" target="_blank" rel="noopener">エイサーの419.99ドル「Swift Air 14」が280ドル値下げ、アップルの700ドル「MacBook Neo」を下回る</a></h3>
+  <ul class="summary"><li>エイサーのノートPC「Swift Air 14」が419.99ドルから280ドル値下げされた</li><li>アップルの700ドル「MacBook Neo」の価格を下回る水準となった</li><li>PC市場での価格競争が激化している様子がうかがえる</li></ul>
+  <p class="impact"><b>影響</b>低価格帯PCの競争激化がアップル製品の価格戦略や販売動向に影響しうる。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag watch">アップル</span><span class="tag">エイサー</span><span class="tag">MacBook</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="macro" data-sent="negative" data-tickers="" data-text="ドイツ銀行、第8次給与委員会がインドのfy28歳出に360億ドルを上乗せする可能性を警告 ドイツ銀行がインドの第8次給与委員会に関する報告を発表したとされる fy28歳出に360億ドルが上乗せされる可能性が指摘された インドの財政懸念が市場で意識される可能性 インド関連資産や新興国債券市場への影響が注目される。 インド国債 新興国株 biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">金融政策・景気</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T22:05:00.000Z">11/29 07:05</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5vbzJEUVFwLXFGUUx5QkJBV3hiRi1YandfcDltNUROV2NiMW9rZDFEVWtIdXBybEVaUEZDY3g2MnRsTVVoX0dTX0g3UjYxUWNWb2pDZTJTdnlBcGlDcWVwUkowR3QwM0ZCXzdsbkN5dU1sb09Q?oc=5" target="_blank" rel="noopener">ドイツ銀行、第8次給与委員会がインドのFY28歳出に360億ドルを上乗せする可能性を警告</a></h3>
+  <ul class="summary"><li>ドイツ銀行がインドの第8次給与委員会に関する報告を発表したとされる</li><li>FY28歳出に360億ドルが上乗せされる可能性が指摘された</li><li>インドの財政懸念が市場で意識される可能性</li></ul>
+  <p class="impact"><b>影響</b>インド関連資産や新興国債券市場への影響が注目される。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">インド国債</span><span class="tag">新興国株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="fx" data-sent="neutral" data-tickers="" data-text="来週のドル円相場はどうなる？11/30週のイベント予定「植田日銀総裁発言・米雇用統計に注目！160円突破なるか？ai関連株の動向にも警戒」 2026年11月29日 来週のドル円は植田総裁発言や米雇用統計、ism景況指数が焦点に。 田村審議委員は数カ月ごと0.25％利上げの想定を示唆、緩和的環境を指摘。 米gdp改定値は上方修正され民間需要堅調、frb追加利上げ観測がドルを支援。 日米金融政策差の思惑がドル円の160円突破可否を左右する見通し。 ドル円 米国株 日本株 外為どっとコム">
+  <div class="nmeta">
+    <span class="cat">為替・債券</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-28T22:01:06.000Z">11/29 07:01</time>
+  </div>
+  <h3><a href="https://www.gaitame.com/media/entry/2026/11/29/070000" target="_blank" rel="noopener">来週のドル円相場はどうなる？11/30週のイベント予定「植田日銀総裁発言・米雇用統計に注目！160円突破なるか？AI関連株の動向にも警戒」 2026年11月29日</a></h3>
+  <ul class="summary"><li>来週のドル円は植田総裁発言や米雇用統計、ISM景況指数が焦点に。</li><li>田村審議委員は数カ月ごと0.25％利上げの想定を示唆、緩和的環境を指摘。</li><li>米GDP改定値は上方修正され民間需要堅調、FRB追加利上げ観測がドルを支援。</li></ul>
+  <p class="impact"><b>影響</b>日米金融政策差の思惑がドル円の160円突破可否を左右する見通し。</p>
+  <footer>
+    <span class="pub">外為どっとコム</span>
+    <span class="tag">ドル円</span><span class="tag">米国株</span><span class="tag">日本株</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="positive" data-tickers="" data-text="ビットコイン急落でも強気論 20万ドル説を支える材料 ビットコインが急落したものの強気な見方も根強いと報じられた 20万ドル説を支える材料が存在するとされる 暗号資産市場では下落局面でも強気論が交錯している ビットコインの強気論継続はリスク資産全般への資金流入期待を支える可能性。 ビットコイン 暗号資産 디지털투데이">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-positive">▲ 追い風</span>
+    
+    <time datetime="2026-11-28T21:25:00.000Z">11/29 06:25</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxNUUdWT0szencyZlFndlE2V1gzWC1qbFN2M1FDeHR4LUNmSmc3SnAwWktrWFp5MVo5Ykc0SlJwby1ubHlFWVh3cjdCSER6X194cUNHMHk0VGxaZVZ0LUd4X1dmWWRFV21YRF9lNHNFTFVRRXRzWXRlVUlWbE5ZWU1Ubmo4TWVPalBiMHJvaUE1NHdmUHBkWWc1ZzRVM0ZBYklhX0ZfUmxxR1ZnaDN3Smc?oc=5" target="_blank" rel="noopener">ビットコイン急落でも強気論 20万ドル説を支える材料</a></h3>
+  <ul class="summary"><li>ビットコインが急落したものの強気な見方も根強いと報じられた</li><li>20万ドル説を支える材料が存在するとされる</li><li>暗号資産市場では下落局面でも強気論が交錯している</li></ul>
+  <p class="impact"><b>影響</b>ビットコインの強気論継続はリスク資産全般への資金流入期待を支える可能性。</p>
+  <footer>
+    <span class="pub">디지털투데이</span>
+    <span class="tag">ビットコイン</span><span class="tag">暗号資産</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="negative" data-tickers="" data-text="2017年、ビットコイン価格が6万ドルを下回る中、大口保有者が約760 btcを移動 ビットコインが6万ドルを下回る水準まで下落 大口保有者が約760btcを移動したと報じられた 2017年との比較に言及する内容 大口保有者の動向が市場心理に影響し、ビットコイン価格のボラティリティ要因となる。 ビットコイン bitcoin news">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T21:23:16.000Z">11/29 06:23</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdm9LR2FvR0JWT05CZVROSzE5Sy1pWE1ycVlOcUVVS2tFRGpnOXYtTmtzTElkRkFmQ0tuRUtPemhKZlFiNTliaUJWaUNIX0pTdzFwZjhWTy1uWUhldTdRV0NJbmxnMmJzTkFMX0E1bC1hZ2pDa3d2SXVSRHpBZUJWeFg2UjhhM0Nhdzc4TkN1SGJCd05jNWNEdHZmWGEwNlhVOEtKeDMxVV84QXJzckllYmhFTHdzbXd5TmJDYjBpbzRjSE93UVl6UkRXX1d3R3d6aklfZVdB?oc=5" target="_blank" rel="noopener">2017年、ビットコイン価格が6万ドルを下回る中、大口保有者が約760 BTCを移動</a></h3>
+  <ul class="summary"><li>ビットコインが6万ドルを下回る水準まで下落</li><li>大口保有者が約760BTCを移動したと報じられた</li><li>2017年との比較に言及する内容</li></ul>
+  <p class="impact"><b>影響</b>大口保有者の動向が市場心理に影響し、ビットコイン価格のボラティリティ要因となる。</p>
+  <footer>
+    <span class="pub">Bitcoin News</span>
+    <span class="tag">ビットコイン</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="neutral" data-tickers="" data-text="日経平均株価が1日に4ケタ動く中､改めて考えてみる〈株式市場の真実〉…アルゴリズム取引とコバンザメ投資家の賭場で 日経平均の荒い値動きの背景にアルゴリズム取引の存在を指摘する記事。 1日で4ケタ円動く相場環境について解説している。 見出しのみで詳細内容は不明。 短期的な値動きの要因分析で個別銘柄への直接影響は限定的。 日経平均 東洋経済オンライン">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-neutral">－ 中立</span>
+    
+    <time datetime="2026-11-28T21:00:00.000Z">11/29 06:00</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YUzdqenpIa2JjbzlqWS1wVG5PY1RjMHIwdWlUbHljd2k3NFZZYzVrVjFpaU4xaThXRWMwUHE2ZG9WeUItdWY4NHo5VXpXRXpURnhGSVlTQW5IN2c?oc=5" target="_blank" rel="noopener">日経平均株価が1日に4ケタ動く中､改めて考えてみる〈株式市場の真実〉…アルゴリズム取引とコバンザメ投資家の賭場で</a></h3>
+  <ul class="summary"><li>日経平均の荒い値動きの背景にアルゴリズム取引の存在を指摘する記事。</li><li>1日で4ケタ円動く相場環境について解説している。</li><li>見出しのみで詳細内容は不明。</li></ul>
+  <p class="impact"><b>影響</b>短期的な値動きの要因分析で個別銘柄への直接影響は限定的。</p>
+  <footer>
+    <span class="pub">東洋経済オンライン</span>
+    <span class="tag">日経平均</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="jpstock" data-sent="negative" data-tickers="" data-text="バロックジャパンリミテッド（3548）配当38円＋優待で&quot;実質利回り17%&quot;、それでも株価は上場来安値。赤字でも配当を守る会社の「手元資金」はあと何年もつのか、本気で計算した｜日本個別株デューデリジェンスセンター バロックジャパン（3548）は配当38円据え置きで実質利回り約17%だが株価は上場来安値を更新。 郊外型ブランドazul by moussyの不振で今期は最終赤字見通し、手元現金は8月末約79億円。 配当原資の持続性に疑問符があり、借入・出資を踏まえた資金余力の精査が焦点。 同社株の配当持続性への懸念から株価の下値不安が意識される可能性。 バロックジャパンリミテッド(3548) note">
+  <div class="nmeta">
+    <span class="cat">日本株・企業</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T20:28:05.000Z">11/29 05:28</time>
+  </div>
+  <h3><a href="https://note.com/tatsuya_sabato/n/n272170435a95" target="_blank" rel="noopener">バロックジャパンリミテッド（3548）配当38円＋優待で&quot;実質利回り17%&quot;、それでも株価は上場来安値。赤字でも配当を守る会社の「手元資金」はあと何年もつのか、本気で計算した｜日本個別株デューデリジェンスセンター</a></h3>
+  <ul class="summary"><li>バロックジャパン（3548）は配当38円据え置きで実質利回り約17%だが株価は上場来安値を更新。</li><li>郊外型ブランドAZUL BY MOUSSYの不振で今期は最終赤字見通し、手元現金は8月末約79億円。</li><li>配当原資の持続性に疑問符があり、借入・出資を踏まえた資金余力の精査が焦点。</li></ul>
+  <p class="impact"><b>影響</b>同社株の配当持続性への懸念から株価の下値不安が意識される可能性。</p>
+  <footer>
+    <span class="pub">note</span>
+    <span class="tag">バロックジャパンリミテッド(3548)</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="negative" data-tickers="" data-text="ビットコイン価格、12月に正念場 アナリストが下落警鐘 ビットコイン価格について12月が正念場との見方が示された アナリストが下落リスクに警鐘を鳴らしているとされる 詳細な価格水準や根拠は本文未取得のため不明 ビットコイン相場の変動要因として投資家が注視する可能性。 ビットコイン bitcoin news">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T19:08:17.000Z">11/29 04:08</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOaUNNT09qZllwRDVGSnFndy10amJZbzMzMUlGQXlFOEllLUE0TEN2RWNCa1F4ZWh1QWpTWm9oUG5aVmJqbEY2Tk5LY0I5aG0yT3ZVcHpZOElsc1NEYWNobHBvZzNFTlpscHFrVy1Mb2NydFZGNXlJaE5lS1J4aG9Xd1o2WDhfOGkxMUZWUXdMZjA5aGZPeUc1UC14RmxTNG1pV056eF84T0ZuR0JBb2c?oc=5" target="_blank" rel="noopener">ビットコイン価格、12月に正念場 アナリストが下落警鐘</a></h3>
+  <ul class="summary"><li>ビットコイン価格について12月が正念場との見方が示された</li><li>アナリストが下落リスクに警鐘を鳴らしているとされる</li><li>詳細な価格水準や根拠は本文未取得のため不明</li></ul>
+  <p class="impact"><b>影響</b>ビットコイン相場の変動要因として投資家が注視する可能性。</p>
+  <footer>
+    <span class="pub">Bitcoin News</span>
+    <span class="tag">ビットコイン</span>
+    
+  </footer>
+</article>
+<article class="news" data-cat="commodity" data-sent="negative" data-tickers="" data-text="ビットコイン、最高値から53%安で膠着 ベテラン投資家ジェフ・パーク氏「キャリアで最も厳しいサイクル」 ビットコインが最高値から53%安の水準で膠着していると報じられた。 著名投資家が「キャリアで最も厳しいサイクル」と発言。 暗号資産市場の弱気地合いが続いている可能性。 ビットコインなど暗号資産価格の軟調地合いを示す材料。 ビットコイン biggo ファイナンス">
+  <div class="nmeta">
+    <span class="cat">商品・暗号資産</span>
+    <span class="sent sent-negative">▼ 向かい風</span>
+    
+    <time datetime="2026-11-28T16:35:00.000Z">11/29 01:35</time>
+  </div>
+  <h3><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE10ejdiNU01T0wxVjl0VFM0Q1JzZXVScTM5UDk2Yl9fM0JVX3RMUGxpRWV3MDhFdWR1OE8wR3dTa3RKYUVsYU9KVFFLa2RZZFJGREl0c3BwSFZtSldxSUFwQXJaY0ZseG9JS3h4eHNGRlRZU2Y3?oc=5" target="_blank" rel="noopener">ビットコイン、最高値から53%安で膠着 ベテラン投資家ジェフ・パーク氏「キャリアで最も厳しいサイクル」</a></h3>
+  <ul class="summary"><li>ビットコインが最高値から53%安の水準で膠着していると報じられた。</li><li>著名投資家が「キャリアで最も厳しいサイクル」と発言。</li><li>暗号資産市場の弱気地合いが続いている可能性。</li></ul>
+  <p class="impact"><b>影響</b>ビットコインなど暗号資産価格の軟調地合いを示す材料。</p>
+  <footer>
+    <span class="pub">BigGo ファイナンス</span>
+    <span class="tag">ビットコイン</span>
+    
+  </footer>
+</article>
+    <p class="empty-note" hidden>該当するニュースはありません</p>
+  </div>
+</section>
+<p><a href="../archive.html">← 日付の一覧へ</a></p>
+</main>
+<footer class="wrap foot">
+  <p class="disclaimer">このページは公開情報を自動で集めて要約したものです。投資の勧誘や売買の推奨を目的としたものではありません。価格は遅延しており、要約には誤りが含まれることがあります。投資判断は必ず原文と一次情報を確認のうえ、ご自身の責任で行ってください。</p>
+  <p>要約: Claude による要約 ／ 価格データ: Yahoo Finance（予備: Stooq）／ 情報源 26 / 26 件から取得</p>
+</footer>
+<script>
+(() => {
+  const fmt = (v, d) => v.toLocaleString('ja-JP', { minimumFractionDigits: d, maximumFractionDigits: d })
+  for (const el of document.querySelectorAll('.spark[data-pts]')) {
+    let pts
+    try { pts = JSON.parse(el.dataset.pts) } catch { continue }
+    const d = Number(el.dataset.digits || 2)
+    const svg = el.querySelector('svg')
+    const vb = svg.viewBox.baseVal
+    const vals = pts.map((p) => p[1])
+    const min = Math.min(...vals), max = Math.max(...vals), span = (max - min) || 1
+    const cross = el.querySelector('.cross'), dot = el.querySelector('.dot'), tip = el.querySelector('.tip')
+    const move = (clientX) => {
+      const r = svg.getBoundingClientRect()
+      const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width))
+      const i = Math.round(ratio * (pts.length - 1))
+      const x = (i / (pts.length - 1)) * vb.width
+      const y = 3 + (1 - (pts[i][1] - min) / span) * (vb.height - 6)
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x)
+      dot.setAttribute('cx', x); dot.setAttribute('cy', y)
+      tip.textContent = pts[i][0] + '  ' + fmt(pts[i][1], d)
+      tip.style.left = (i / (pts.length - 1)) * 100 + '%'
+      tip.hidden = false
+      el.classList.add('hover')
+    }
+    const leave = () => { tip.hidden = true; el.classList.remove('hover') }
+    el.addEventListener('pointermove', (e) => move(e.clientX))
+    el.addEventListener('pointerleave', leave)
+  }
+
+  const list = document.querySelector('[data-news]')
+  if (!list) return
+  const items = [...list.querySelectorAll('.news')]
+  const state = { cat: '', sent: '', ticker: '', key: false, q: '' }
+  const countEl = document.querySelector('.filters .count')
+  const empty = list.querySelector('.empty-note')
+  const apply = () => {
+    const q = state.q.trim().toLowerCase()
+    let shown = 0
+    for (const it of items) {
+      const ok = (!state.cat || it.dataset.cat === state.cat)
+        && (!state.sent || it.dataset.sent === state.sent)
+        && (!state.ticker || it.dataset.tickers.split(' ').includes(state.ticker))
+        && (!state.key || it.classList.contains('key'))
+        && (!q || it.dataset.text.includes(q))
+      it.hidden = !ok
+      if (ok) shown++
+    }
+    if (countEl) countEl.textContent = shown + ' / ' + items.length + ' 件を表示'
+    if (empty) empty.hidden = shown > 0
+  }
+  for (const chip of document.querySelectorAll('.chips[data-group=cat] .chip')) {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chips[data-group=cat] .chip').forEach((c) => c.classList.toggle('on', c === chip))
+      state.cat = chip.dataset.value
+      apply()
+    })
+  }
+  const sent = document.querySelector('select[data-group=sent]')
+  const ticker = document.querySelector('select[data-group=ticker]')
+  const key = document.querySelector('input[data-group=key]')
+  const q = document.querySelector('input[data-group=q]')
+  sent && sent.addEventListener('change', () => { state.sent = sent.value; apply() })
+  ticker && ticker.addEventListener('change', () => { state.ticker = ticker.value; apply() })
+  key && key.addEventListener('change', () => { state.key = key.checked; apply() })
+  q && q.addEventListener('input', () => { state.q = q.value; apply() })
+  for (const btn of document.querySelectorAll('[data-filter-ticker]')) {
+    btn.addEventListener('click', () => {
+      if (ticker) ticker.value = btn.dataset.filterTicker
+      state.ticker = btn.dataset.filterTicker
+      apply()
+      document.getElementById('news').scrollIntoView({ behavior: 'smooth' })
+    })
+  }
+  apply()
+})()
+</script>
+</body>
+</html>
