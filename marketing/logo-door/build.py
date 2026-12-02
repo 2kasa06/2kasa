@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Evea ロゴ提案書（扉モチーフ案・A4 3ページ）"""
+"""Evea ロゴ提案書（扉モチーフ案・A4 4ページ）"""
 import pathlib, base64
 HERE = pathlib.Path(__file__).resolve().parent
 def img(n): return "data:image/jpeg;base64," + base64.b64encode((HERE/"img"/f"{n}.jpg").read_bytes()).decode()
@@ -43,28 +43,44 @@ def row(t, name, theme, desc, pt):
 def page(k, title, sub, body, n):
     return (f'<div class="page"><header class="head"><div class="head__k">{k}</div><h1>{title}</h1>'
             f'<div class="head__s">{sub}</div></header>{body}'
-            f'<footer class="foot"><span>Total Beauty School Evea ／ ロゴのご提案</span><span>{n} / 3</span></footer></div>')
+            f'<footer class="foot"><span>Total Beauty School Evea ／ ロゴのご提案</span><span>{n} / 4</span></footer></div>')
 
 p1 = page("Logo Proposal", "ロゴのご提案 ― 扉のモチーフ",
-  "「新しい自分に出会う」という想いを、言葉ではなく<b>扉</b>のかたちに込めました。<br>6つの方向性をご用意しています。直感で「これが好き」と感じるものをお選びください。",
+  "「新しい自分に出会う」という想いを、言葉ではなく<b>扉</b>のかたちに込めました。<br>扉そのものを描いた6案と、その展開4案の、あわせて10案をご用意しています。直感で「これが好き」と感じるものをお選びください。",
   '<div class="rows">' + "".join(row(*i) for i in ITEMS[:3]) + '</div>', 1)
 p2 = page("Logo Proposal", "ロゴのご提案 ― 扉のモチーフ",
   "後半の3案です。",
   '<div class="rows">' + "".join(row(*i) for i in ITEMS[3:]) + '</div>', 2)
-p3 = page("Variations &amp; Next Steps", "展開例と、このあとの流れ",
-  "案Eをもとにした展開例です。同じ考え方のまま、印象を変えることができます。",
-  f'''<img class="sheet-img" src="{img("sheet")}" alt="">
-  <section class="sec"><div class="sec__t">展開例について</div>
-  <p>左上から、きらめきを添えたもの／頭文字の E を扉に見立てたもの／筆記体でやわらかく組んだもの／横長に組んだもの。
-  「形はこの案が好きだけれど、もう少し華やかに」「横長の看板にも使いたい」といったご希望に合わせて、どの案でも同じように展開できます。</p></section>
+VARS = [
+ ("G", "きらめく扉", "扉の先で、輝きに出会う",
+  "地平線に立つ扉の横に、小さな星をひとつ添えました。星は、扉をくぐった先で見つかる自分らしい輝き。案Eの静けさはそのままに、華やかさを少し足した形です。"),
+ ("H", "Eの扉", "名前そのものが、入口になる",
+  "頭文字の E の中に、開いた扉を重ねました。Evea という名前自体が、新しい自分への入口であることを表しています。二重のアーチで囲むことで、紋章のような格調が生まれます。"),
+ ("I", "軽やかな筆記体", "扉をくぐったあとの、私",
+  "扉そのものは描かず、アーチの名残りを一本の弧として残しました。流れるような筆記体は、変化のあとの軽やかな気持ち。もっとも優雅で、やわらかい印象の案です。"),
+ ("J", "名前の先の扉", "Evea の先に、扉がある",
+  "名前を読み進めた先に扉が現れる、横長の組み方です。看板やサイトのヘッダーなど、横に長い場所で収まりがよく、名前と扉がひと続きの物語として読めます。"),
+]
+cards = "".join(
+  f'<div class="vcard"><img src="{img(t)}" alt=""><div class="vcard__b"><span class="tag">案{t}</span>'
+  f'<div class="name">{n}</div><div class="theme"><span>{th}</span></div><div class="desc">{d}</div></div></div>'
+  for t, n, th, d in VARS)
+p3 = page("Logo Proposal", "ロゴのご提案 ― 展開の4案",
+  "案E「地平線の扉」の考え方をもとに、印象を変えた4つの案です。こちらも単独でお選びいただけます。",
+  f'<div class="vgrid">{cards}</div>', 3)
+p4 = page("Next Steps", "このあとの流れ",
+  "全10案の中から、気になるものをお知らせください。",
+  '''<section class="sec"><div class="sec__t">お選びいただくときに</div>
+  <p>ひとつに絞らなくても大丈夫です。「AとFで迷っている」「Gの星をCに付けたい」「マークはA、文字はIの筆記体で」といった
+  組み合わせのご希望にも対応できます。直感で「好き」と感じたものを、そのままお聞かせください。</p></section>
   <section class="sec"><div class="sec__t">このあとの流れ</div>
   <div class="steps">
-   <div class="step"><span>STEP 1</span><b>案をお選びいただく</b><p>気になる案を1〜2つお知らせください。「AのマークにEの文字」といった組み合わせも可能です。</p></div>
+   <div class="step"><span>STEP 1</span><b>案をお選びいただく</b><p>気になる案を1〜2つお知らせください。組み合わせのご希望もあわせてどうぞ。</p></div>
    <div class="step"><span>STEP 2</span><b>清書・調整</b><p>現在はイメージ画像の段階です。選ばれた案を、線と文字を整えた正式なデータとして描き起こします。</p></div>
    <div class="step"><span>STEP 3</span><b>データ納品</b><p>カラー・モノクロ・白抜きの3種類を、Web用と印刷用の形式でお渡しします。</p></div>
-  </div></section>''', 3)
+  </div></section>''', 4)
 
-body = p1 + p2 + p3
+body = p1 + p2 + p3 + p4
 (HERE/"body.html").write_text(body, encoding="utf-8")
 f = HERE/"fonts.css"
 (HERE/"logo.html").write_text(f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>Evea ロゴのご提案（扉）</title><style>{f.read_text(encoding="utf-8") if f.exists() else ""}</style><style>{(HERE/"style.css").read_text(encoding="utf-8")}</style></head><body>{body}</body></html>', encoding="utf-8")
