@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Evea ロゴ提案書（12案・A4 5ページ）"""
-import pathlib, base64
+import pathlib, base64, sys
+# 引数なし＝案の3ページだけ／ --full ＝コンセプトと比較表も含めた5ページ
+FULL = "--full" in sys.argv
+TOTAL = 5 if FULL else 3
 HERE = pathlib.Path(__file__).resolve().parent
 def img(n): return "data:image/jpeg;base64," + base64.b64encode((HERE/"img"/f"{n:02d}.jpg").read_bytes()).decode()
 
@@ -46,7 +49,7 @@ L = [
 def page(k, title, sub, body, n):
     return (f'<div class="page"><header class="head"><div class="head__k">{k}</div><h1>{title}</h1>'
             f'<div class="head__s">{sub}</div></header>{body}'
-            f'<footer class="foot"><span>Total Beauty School Evea ／ ロゴのご提案</span><span>{n} / 5</span></footer></div>')
+            f'<footer class="foot"><span>Total Beauty School Evea ／ ロゴのご提案</span><span>{n} / {TOTAL}</span></footer></div>')
 def card(x):
     n, g, name, th, d, pt = x[:6]
     return (f'<div class="vcard"><img src="{img(n)}" alt=""><div class="vcard__b">'
@@ -78,9 +81,9 @@ p1 = page("Logo Proposal", "ロゴのご提案 ― 12の方向性",
   </div></section>''', 1)
 pages = [page("Logo Proposal", f"ロゴのご提案 ― 案 {a:02d}〜{a+3:02d}", s,
               '<div class="vgrid">' + "".join(card(x) for x in L[a-1:a+3]) + '</div>', i)
-         for a, s, i in ((1, "扉をはっきり描いた基本の形と、その展開です。", 2),
-                         (5, "曲線を使って、やわらかさと動きを出した案です。", 3),
-                         (9, "扉と曲線を組み合わせた案です。", 4))]
+         for a, s, i in ((1, "扉をはっきり描いた基本の形と、その展開です。", 2 if FULL else 1),
+                         (5, "曲線を使って、やわらかさと動きを出した案です。", 3 if FULL else 2),
+                         (9, "扉と曲線を組み合わせた案です。", 4 if FULL else 3))]
 rows = "".join(f'<tr><td>{x[0]:02d}</td><td class="n">{x[2]}</td><td>{x[1]}</td>'
                f'<td class="c">{dots(x[6])}</td><td class="c">{dots(x[7])}</td><td class="c">{dots(x[8])}</td><td>{x[9]}</td></tr>' for x in L)
 p5 = page("Comparison &amp; Next Steps", "くらべて選ぶ",
@@ -100,7 +103,7 @@ p5 = page("Comparison &amp; Next Steps", "くらべて選ぶ",
    <div class="box"><span>STEP 3</span><b>データ納品</b><p>カラー・モノクロ・白抜きの3種類を、Web用と印刷用の形式でお渡しします。</p></div>
   </div></section>''', 5)
 
-body = p1 + "".join(pages) + p5
+body = (p1 + "".join(pages) + p5) if FULL else "".join(pages)
 (HERE/"body.html").write_text(body, encoding="utf-8")
 f = HERE/"fonts.css"
 (HERE/"logo.html").write_text(f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>Evea ロゴのご提案（12案）</title><style>{f.read_text(encoding="utf-8") if f.exists() else ""}</style><style>{(HERE/"style.css").read_text(encoding="utf-8")}</style></head><body>{body}</body></html>', encoding="utf-8")
