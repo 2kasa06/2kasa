@@ -288,12 +288,12 @@ function bp_customize_register( $wp_customize ) {
 		'bp_eyebrow'     => array( 'label' => 'トップの小見出し', 'default' => 'Total Beauty School Evea' ),
 		'bp_hero_title'  => array( 'label' => 'トップの大見出し', 'default' => "あなたらしい美しさを、\nもっと自由に。", 'type' => 'textarea', 'description' => '2行目は自動で色が変わります。改行で分けてください。' ),
 		'bp_hero_lead'   => array( 'label' => 'トップのメッセージ', 'default' => '人生のステージごとに変化する美しさ・自信・魅力に寄り添う、あなただけの美容プロデュースサービス。', 'type' => 'textarea' ),
-		'bp_stat1_num'   => array( 'label' => '実績① 数値', 'default' => '1,200+' ),
-		'bp_stat1_label' => array( 'label' => '実績① ラベル', 'default' => '累計お客様数' ),
-		'bp_stat2_num'   => array( 'label' => '実績② 数値', 'default' => '98%' ),
-		'bp_stat2_label' => array( 'label' => '実績② ラベル', 'default' => '満足度' ),
-		'bp_stat3_num'   => array( 'label' => '実績③ 数値', 'default' => '10年+' ),
-		'bp_stat3_label' => array( 'label' => '実績③ ラベル', 'default' => '実績' ),
+		'bp_stat1_num'   => array( 'label' => '実績① 数値（空欄なら非表示）', 'default' => '' ),
+		'bp_stat1_label' => array( 'label' => '実績① ラベル', 'default' => '' ),
+		'bp_stat2_num'   => array( 'label' => '実績② 数値（空欄なら非表示）', 'default' => '' ),
+		'bp_stat2_label' => array( 'label' => '実績② ラベル', 'default' => '' ),
+		'bp_stat3_num'   => array( 'label' => '実績③ 数値（空欄なら非表示）', 'default' => '' ),
+		'bp_stat3_label' => array( 'label' => '実績③ ラベル', 'default' => '' ),
 		'bp_brand_head'  => array( 'label' => 'ブランドメッセージ見出し', 'default' => "美容サロンではなく、\n「人生をアップデートするブランド」", 'type' => 'textarea', 'description' => '2行目は自動で色が変わります。改行で分けてください。' ),
 		'bp_brand_body'  => array( 'label' => 'ブランドメッセージ本文', 'default' => "自分に本当に似合うものを知り、自分自身をアップデートする体験。\n外見だけでなく、内側から湧き出る自信と魅力を育みます。", 'type' => 'textarea' ),
 		'bp_ornament'    => array( 'label' => 'ブランドメッセージの飾り文字', 'default' => 'Your Story Begins Here' ),
@@ -487,10 +487,10 @@ function bp_seed_demo_content() {
 	}
 
 	$faqs = array(
-		array( '初めてでも大丈夫ですか？', 'はい、もちろんです。美容に詳しくない方や、何から始めればいいかわからない方こそ、ぜひご相談ください。無料カウンセリングで丁寧にお話を伺います。' ),
+		array( '初めてでも大丈夫ですか？', 'はい、もちろんです。美容に詳しくない方や、何から始めればいいかわからない方こそ、ぜひご相談ください。カウンセリングで丁寧にお話を伺います。' ),
 		array( '診断の所要時間はどのくらいですか？', 'パーソナルカラー診断・骨格診断は各90〜120分程度です。トータルプロデュースコースは複数回に分けて行うことが多く、お客様のご希望に合わせてスケジュールを組みます。' ),
 		array( 'オンラインでの対応は可能ですか？', 'カウンセリングや一部の相談はオンラインでも対応しております。ただし、パーソナルカラー診断・骨格診断は対面での実施を推奨しております。' ),
-		array( '料金はどのくらいかかりますか？', 'サービス内容によって異なります。パーソナルカラー診断単体は¥15,000〜、トータルプロデュースコースは¥50,000〜となっております。詳しくはお問い合わせください。' ),
+		array( '料金はどのくらいかかりますか？', 'サービス内容によって異なります。トータルプロデュースコースは¥33,000（税込）です。詳しくはお問い合わせください。' ),
 		array( '男性でも利用できますか？', '現在は女性のお客様を対象としたサービスを提供しております。将来的には男性向けサービスも検討しております。' ),
 		array( 'プレゼントとして利用できますか？', 'はい、ギフト券のご用意もございます。大切な方への特別なプレゼントとしてもご利用いただけます。' ),
 	);

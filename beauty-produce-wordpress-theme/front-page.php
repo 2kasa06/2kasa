@@ -15,11 +15,15 @@ $bp_title = bp_split_lines( bp_option( 'bp_hero_title', "あなたらしい美�
 $bp_hero  = bp_option( 'bp_hero_image' );
 $bp_hero  = $bp_hero ? $bp_hero : bp_asset_image( 'hero-illustration.webp' );
 
-$bp_stats = array(
-	array( bp_option( 'bp_stat1_num', '1,200+' ), bp_option( 'bp_stat1_label', '累計お客様数' ) ),
-	array( bp_option( 'bp_stat2_num', '98%' ), bp_option( 'bp_stat2_label', '満足度' ) ),
-	array( bp_option( 'bp_stat3_num', '10年+' ), bp_option( 'bp_stat3_label', '実績' ) ),
-);
+// 実績の数値は、カスタマイザーで入力されたものだけを表示する。
+// 空欄なら項目ごと出さない（根拠のない数値を初期表示しないため）。
+$bp_stats = array();
+foreach ( array( 1, 2, 3 ) as $bp_i ) {
+	$bp_num = trim( (string) get_theme_mod( 'bp_stat' . $bp_i . '_num', '' ) );
+	if ( '' !== $bp_num ) {
+		$bp_stats[] = array( $bp_num, trim( (string) get_theme_mod( 'bp_stat' . $bp_i . '_label', '' ) ) );
+	}
+}
 ?>
 
 <section class="bp-hero">
@@ -54,20 +58,22 @@ $bp_stats = array(
 
 			<div class="bp-btn-row reveal-left" style="transition-delay:360ms;">
 				<a class="btn-primary" href="<?php echo esc_url( bp_reserve_link() ); ?>">
-					無料カウンセリングを予約する
+					カウンセリングを予約する
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
 				</a>
 				<a class="btn-outline" href="#age-select">あなたのステージを選ぶ</a>
 			</div>
 
-			<dl class="bp-stats reveal-left" style="transition-delay:480ms;">
-				<?php foreach ( $bp_stats as $bp_stat ) : ?>
-					<div>
-						<dt><?php echo esc_html( $bp_stat[0] ); ?></dt>
-						<dd><?php echo esc_html( $bp_stat[1] ); ?></dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
+			<?php if ( $bp_stats ) : ?>
+				<dl class="bp-stats reveal-left" style="transition-delay:480ms;">
+					<?php foreach ( $bp_stats as $bp_stat ) : ?>
+						<div>
+							<dt><?php echo esc_html( $bp_stat[0] ); ?></dt>
+							<dd><?php echo esc_html( $bp_stat[1] ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
 		</div>
 	</div>
 

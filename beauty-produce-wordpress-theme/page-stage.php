@@ -66,7 +66,7 @@ while ( have_posts() ) :
 
 				<div class="bp-btn-row reveal-left" style="transition-delay:440ms;">
 					<a class="btn-primary" href="<?php echo esc_url( bp_reserve_link() ); ?>">
-						無料カウンセリングを予約する
+						カウンセリングを予約する
 						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
 					</a>
 				</div>

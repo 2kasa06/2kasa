@@ -25,7 +25,7 @@ $bp_services = get_posts(
 		<div class="bp-head reveal">
 			<span class="section-label">Reservation</span>
 			<h2 class="section-title">ご予約・お問い合わせ</h2>
-			<p class="section-subtitle">まずは無料カウンセリングから。<br />あなたの物語を、一緒に始めましょう。</p>
+			<p class="section-subtitle">まずはカウンセリングから。<br />あなたの物語を、一緒に始めましょう。</p>
 		</div>
 
 		<?php bp_contact_notice(); ?>
@@ -54,7 +54,7 @@ $bp_services = get_posts(
 				<span>ご希望のサービス</span>
 				<select id="bp-service" name="bp_service">
 					<option value="">選択してください</option>
-					<option value="無料カウンセリング">無料カウンセリング</option>
+					<option value="カウンセリング">カウンセリング</option>
 					<?php foreach ( $bp_services as $bp_service ) : ?>
 						<option value="<?php echo esc_attr( get_the_title( $bp_service ) ); ?>"><?php echo esc_html( get_the_title( $bp_service ) ); ?></option>
 					<?php endforeach; ?>
@@ -77,7 +77,7 @@ $bp_services = get_posts(
 					送信する
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
 				</button>
-				<p class="bp-form__note">※ 無料カウンセリングは完全予約制です</p>
+				<p class="bp-form__note">※ カウンセリングは完全予約制です</p>
 			</div>
 		</form>
 	</div>
