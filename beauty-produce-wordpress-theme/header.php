@@ -35,11 +35,17 @@ $bp_nav_items[] = array( 'お客様の声', home_url( '/#testimonials' ) );
 	<div class="container">
 		<nav aria-label="メインメニュー">
 			<a class="bp-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<?php if ( has_custom_logo() ) : ?>
-					<?php the_custom_logo(); ?>
-				<?php else : ?>
-					<img src="<?php echo esc_url( bp_asset_image( 'logo-mark.webp' ) ); ?>" alt="TotalBeautySchool Evea" width="36" height="36" />
-				<?php endif; ?>
+				<?php
+				// the_custom_logo() は自前の <a> を出力し、リンクの入れ子になってしまうため画像だけを取り出す。
+				$bp_logo_id = get_theme_mod( 'custom_logo' );
+				if ( $bp_logo_id ) {
+					echo wp_get_attachment_image( $bp_logo_id, 'medium', false, array( 'alt' => 'TotalBeautySchool Evea' ) );
+				} else {
+					?>
+					<img src="<?php echo esc_url( bp_asset_image( 'logo-mark.webp' ) ); ?>" alt="TotalBeautySchool Evea" width="48" height="48" />
+					<?php
+				}
+				?>
 				<span>
 					<b><?php echo esc_html( bp_option( 'bp_brand_name', 'Evea' ) ); ?></b>
 					<i><?php echo esc_html( bp_option( 'bp_brand_sub', 'TOTAL BEAUTY SCHOOL' ) ); ?></i>

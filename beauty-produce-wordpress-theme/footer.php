@@ -31,7 +31,7 @@ $bp_menu_links = array(
 		<div class="bp-footer__inner">
 			<div>
 				<a class="bp-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<img src="<?php echo esc_url( bp_asset_image( 'logo-mark.webp' ) ); ?>" alt="TotalBeautySchool Evea" width="44" height="44" />
+					<img src="<?php echo esc_url( bp_asset_image( 'logo-mark.webp' ) ); ?>" alt="TotalBeautySchool Evea" width="60" height="60" />
 					<span>
 						<b><?php echo esc_html( bp_option( 'bp_brand_name', 'Beauty' ) ); ?></b>
 						<i><?php echo esc_html( bp_option( 'bp_brand_sub', 'Produce' ) ); ?></i>

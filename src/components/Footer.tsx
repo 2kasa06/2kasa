@@ -39,7 +39,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5 mb-5">
-              <img src={LOGO_URL} alt="TotalBeautySchool Evea" className="w-11 h-11 object-contain" />
+              <img src={LOGO_URL} alt="TotalBeautySchool Evea" className="w-[3.75rem] h-[3.75rem] object-contain" />
               <span className="flex flex-col leading-none gap-1.5">
                 <span
                   className="text-2xl"

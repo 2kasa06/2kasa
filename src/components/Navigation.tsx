@@ -51,7 +51,7 @@ export default function Navigation() {
               <img
                 src={LOGO_URL}
                 alt="TotalBeautySchool Evea ロゴ"
-                className="w-9 h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                className="w-12 h-12 object-contain transition-transform duration-300 group-hover:scale-105"
               />
               <div className="flex flex-col leading-none gap-1">
                 <span

@@ -756,3 +756,16 @@ function bp_pagination() {
 	}
 	echo '</nav>';
 }
+
+/**
+ * サイトアイコン（ブラウザのタブに出る小さな絵）。
+ * 管理画面で「サイトアイコン」を設定していない場合に、テーマ同梱のロゴを使う。
+ */
+function bp_default_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf( '<link rel="icon" type="image/png" href="%s" />' . "\n", esc_url( bp_asset_image( 'favicon.png' ) ) );
+	printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( bp_asset_image( 'favicon.png' ) ) );
+}
+add_action( 'wp_head', 'bp_default_favicon' );
