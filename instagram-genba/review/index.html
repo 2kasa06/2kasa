@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヒーくん動画チェック表</title>
+<meta name="claude:search" content="建築現場の豆知識リール全24本を確認するためのチェック表。各回の動画を別タブで再生し、セリフと聞き比べて、OKか要修正かと気になった点を記録する。回ごとに全員の結果が一覧で並ぶ、紺と白を基調にした実務向けのレビューシート。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* layout: 上に進み具合の帯、その下に24回分の行が縦に並ぶ。1行=左にセリフ、右に記入欄 */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#17243a; --muted:#5d6878; --line:#d6dae0;
+  --navy:#1e3c68; --navy-ink:#ffffff; --beak:#c97a12;
+  --ok:#1f7a4d; --ok-bg:#e3f3ea; --ng:#b3361f; --ng-bg:#fbe7e2;
+  --font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161f; --surface:#1a2230; --ink:#e8ecf2; --muted:#9aa6b6; --line:#313c4d;
+    --navy:#8fb2e6; --navy-ink:#0f1722; --beak:#f0b04a;
+    --ok:#6fd3a0; --ok-bg:#173326; --ng:#ff9a85; --ng-bg:#3a1d17; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161f; --surface:#1a2230; --ink:#e8ecf2; --muted:#9aa6b6; --line:#313c4d;
+  --navy:#8fb2e6; --navy-ink:#0f1722; --beak:#f0b04a;
+  --ok:#6fd3a0; --ok-bg:#173326; --ng:#ff9a85; --ng-bg:#3a1d17; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 80px;display:flex;flex-direction:column;gap:24px}
+h1{font-size:28px;font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:18px;font-weight:700;margin:0;line-height:1.4;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted);max-width:44em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.intro{display:flex;flex-direction:column;gap:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;border-left:3px solid var(--navy);padding:2px 0 2px 12px;font-size:15px}
+.how li::before{content:counter(s);font-weight:900;color:var(--navy);margin-right:8px;font-variant-numeric:tabular-nums}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.who label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;flex:1 1 220px}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--beak);outline-offset:2px}
+.note{font-size:14px;color:var(--muted)}
+.note.warn{color:var(--ng);font-weight:700}
+.progress{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-weight:700}
+.progress b{font-size:22px;font-variant-numeric:tabular-nums}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;width:100%}
+.dots a{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding:6px 0;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.dots a.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.dots a.ng{background:var(--ng-bg);color:var(--ng);border-color:var(--ng)}
+.list{display:flex;flex-direction:column;gap:16px}
+.ep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;scroll-margin-top:12px}
+.ep header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.num{font-weight:900;color:var(--navy);font-size:15px;font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--muted)}
+.tag.co{border-color:var(--beak);color:var(--beak)}
+.script{display:flex;flex-direction:column;gap:8px;min-width:0}
+.script ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.script li{font-size:15px}
+.play{align-self:flex-start;display:inline-block;background:var(--navy);color:var(--navy-ink);font-weight:700;text-decoration:none;border-radius:8px;padding:10px 18px}
+.form{display:flex;flex-direction:column;gap:10px;min-width:0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700;background:var(--bg);color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--beak);outline-offset:2px}
+.chip input:checked+span{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.chip.ok input:checked+span{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.chip.ng input:checked+span{background:var(--ng);border-color:var(--ng);color:var(--surface)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 20px;background:var(--navy);color:var(--navy-ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.saved{font-size:14px;color:var(--muted)}
+.others{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.others:empty{display:none}
+.rv{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.ng{background:var(--ng-bg);color:var(--ng)}
+.rv .c{flex:1 1 100%;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:720px){.ep{grid-template-columns:minmax(0,1fr)}.dots{grid-template-columns:repeat(8,1fr)}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro">
+    <h1>ヒーくん動画チェック表</h1>
+    <p class="lead">Instagramに出す「建築現場の豆知識」全24本の確認用です。1本25秒。動画を再生して、下のセリフと聞き比べ、気になった点を記録してください。</p>
+    <ol class="how">
+      <li>名前を入れる</li>
+      <li>「動画を再生」で別タブに開く</li>
+      <li>OKか要修正を選び、気になった点を書く</li>
+      <li>「保存する」を押す</li>
+    </ol>
+    <div class="panel who">
+      <label for="reviewer">あなたの名前
+        <input type="text" id="reviewer" autocomplete="name" placeholder="例：山田" maxlength="30">
+      </label>
+      <p class="note" id="dbnote">保存先に接続しています。</p>
+    </div>
+    <p class="note">動画のリンクは社外に共有しないでください。保存した内容は、名前つきでこのページを開ける全員に見えます。</p>
+  </section>
+
+  <section class="panel" aria-label="進み具合">
+    <div class="progress">
+      <span>あなたの確認 <b id="mine">0</b> / 24本</span>
+      <span>要修正の声がある回 <b id="ngcount">0</b>本</span>
+    </div>
+    <div class="dots" id="dots" style="margin-top:12px"></div>
+  </section>
+
+  <section class="list" id="list"></section>
+</div>
+
+<script>
+const BASE='https://d8j0ntlcm91z4.cloudfront.net/user_3IRhoOvKPvxGELS6Dz3ZqphjgPS/hf_20261217_';
+const INTRO='ヒーくんの現場豆知識！';
+const OUT={A:'フォローして、現場をのぞいてみてください。',B:'くわしくは、プロフィールのリンクから。',C:'フォローして、現場をみてください。'};
+const EP=[
+{n:1,d:'1/11（月）',s:'なぜ？',t:'タワークレーンはどうやって高くなる？',q:'ビルのてっぺんのクレーン、どうやって上げたと思います？',a:'実は、自分で登るんです。建物が高くなるたびに、自分の柱を継ぎ足して、上へ上へ。',o:'C',f:'083330_97aa92bf-73d1-4fb6-ab7a-213030e1aa6a',x:'発音を直した作り直し版'},
+{n:2,d:'1/13（水）',s:'ことば',t:'現場ことば辞典「ネコ」',q:'現場で、ネコ持ってきて、と言われたら、どうします？',a:'猫を探しちゃだめですよ。正解はこれ、一輪車。猫が通るような狭い足場でも通れるから、という説が有名です。',o:'A',f:'064918_0f5ee194-3e15-4796-8ffc-e1c97297c71f'},
+{n:3,d:'1/15（金）',s:'リアル',t:'施工管理ってどんな仕事？',q:'現場監督って、どんな仕事だと思います？',a:'役割は、現場の指揮者。工程、品質、安全、お金。この4つを管理して、たくさんの職人さんが動く現場をまとめます。',o:'A',f:'064917_030bc1a8-a061-47ce-9d95-8db3477ea70a'},
+{n:4,d:'1/18（月）',s:'なぜ？',t:'生コン車のドラムはなぜ回り続ける？',q:'生コン車のドラム、なぜずっと回っていると思います？',a:'止めると、中の砂利と水が分かれてしまうからです。しかも工場で練ってから現場で下ろすまで、原則1時間半以内なんです。',o:'A',f:'064918_2f236f06-d963-4e70-ad14-df26eb265ca1'},
+{n:5,d:'1/20（水）',s:'ことば',t:'現場ことば辞典「ウマ」',q:'現場には、ウマがいるって知ってました？',a:'4本脚の作業台のことです。材料を載せたり、上に乗って作業したり。背中に物を載せる。たしかに馬ですよね。',o:'A',f:'064919_0c9eb58c-e9b4-47e6-80a5-2924a18ad926'},
+{n:6,d:'1/22（金）',s:'リアル',t:'現場監督の1日',co:1,q:'西中洲樋口建設の現場監督は、どんな1日だと思います？',a:'朝8時、現場に直行して朝礼。現場を回って品質と安全をチェックし、職人さんと段取りを打ち合わせ。定時は夕方5時。現場からそのまま帰れる、直行直帰です。',o:'B',f:'074554_b93cb57c-f4fe-46a9-a9d2-41ec4fc42a70'},
+{n:7,d:'1/25（月）',s:'なぜ？',t:'現場を囲う白い壁「仮囲い」の役割',q:'工事現場を囲うこの壁、名前を知ってますか？',a:'仮囲い（かりがこい）、といいます。人が入らないように、ほこりが外へ飛ばないように。一定規模以上の工事では、高さ1.8メートル以上と決まっています。',o:'A',f:'064918_73c8f44c-e1d0-4843-9f23-c8df2c46549a'},
+{n:8,d:'1/27（水）',s:'ことば',t:'現場ことば辞典「トンボ」',q:'現場で、トンボ取って、と言われたら？',a:'虫ではありません。流したばかりのコンクリートを平らにならす、Tの字の道具です。形がトンボに似ているんです。',o:'A',f:'064919_99924436-03eb-425f-88ce-139a6e9631b7'},
+{n:9,d:'1/29（金）',s:'リアル',t:'ビル1棟に関わる職人たち',q:'マンション1棟に、何種類の職人さんが関わると思います？',a:'足場の鳶（とび）、鉄筋、型枠大工、左官、電気、内装。数十の専門職がバトンをつないで、1つの建物ができるんです。',o:'A',f:'064917_4354d8a5-d330-4457-aa07-220769ca405e'},
+{n:10,d:'2/1（月）',s:'なぜ？',t:'なぜコンクリートに鉄筋を入れる？',q:'コンクリートに鉄筋を入れる理由、知ってます？',a:'コンクリートは押す力に強く、引っ張る力に弱い。鉄筋は引っ張りに強い。お互いの弱点を補い合っているんです。',o:'A',f:'064917_bea5a614-3771-42cb-992d-cb9ffe63537a'},
+{n:11,d:'2/3（水）',s:'ことば',t:'現場ことば辞典「ばか棒」',q:'現場に、ばか棒、という道具があるんです。',a:'決まった長さに印をつけた棒のこと。当てるだけで、誰でも同じ寸法が取れます。名前はひどいけど、賢い道具です。',o:'A',f:'064920_ada53cd5-d231-41a3-896c-f20cb2db3d51'},
+{n:12,d:'2/5（金）',s:'リアル',t:'鳶職のすごさ',q:'現場は鳶に始まり、鳶に終わる、って知ってました？',a:'最初に足場を組むのも、高い場所で鉄骨を組むのも、最後に足場をばらすのも、鳶職人。本当にかっこいいんです。',o:'A',f:'064918_d36e3a54-8bae-4980-9d13-477a4ba484f4'},
+{n:13,d:'2/8（月）',s:'なぜ？',t:'建物を覆うシートは何のため？',q:'工事中の建物は、なぜシートで覆われていると思います？',a:'隠すためじゃありません。物が外に落ちるのを防ぎ、ほこりや音を抑えるため。ご近所の暮らしを守る1枚です。',o:'A',f:'064917_76645fa3-196e-4f24-b2ba-999f4fdd4150'},
+{n:14,d:'2/10（水）',s:'ことば',t:'現場ことば辞典「あそび」',q:'現場で、あそびを取って、と言われても、休憩じゃないんです。',a:'部材と部材のあいだの、わずかなゆとりのこと。建物は温度や揺れで少し動くので、ぴったりすぎると壊れてしまいます。',o:'A',f:'064918_756e537a-c37e-422f-9bca-8ea6d0decc19'},
+{n:15,d:'2/12（金）',s:'リアル',t:'働きながら取れる資格',co:1,q:'働きながら国家資格が取れるって、知ってました？',a:'現場監督の資格、施工管理技士。西中洲樋口建設では、二次試験の専門学校の費用を、会社が全額負担します。資格手当もあるんです。',o:'B',f:'074554_d510686c-ad91-4df1-aca8-468da5812706'},
+{n:16,d:'2/15（月）',s:'なぜ？',t:'ヘルメットの色や線の意味',q:'現場のヘルメット、色や線が違うのに気づきました？',a:'多くの会社では、役職や職種がひと目でわかるように決めています。線の数で責任者を示す現場もあるんですよ。',o:'A',f:'065030_70b6e9f9-fac8-4bc4-963f-df955adeb39a'},
+{n:17,d:'2/17（水）',s:'ことば',t:'現場ことば辞典「養生」',q:'現場でよく聞く、養生（ようじょう）。意味は2つあります。',a:'仕上がった床や壁をシートで守ること。そして、コンクリートが固まるまで水分を保つこと。どちらも大事に守る、という意味です。',o:'A',f:'065028_26e4689b-6162-43af-b920-d26e97da83de'},
+{n:18,d:'2/19（金）',s:'リアル',t:'現場のデジタル化',q:'今の現場は、けっこうハイテクなんです。',a:'ドローンで上から撮影し、図面はタブレットで確認。建てる前に3Dモデルで建物を組み立てて、問題を先に見つけます。',o:'A',f:'065028_710b3acd-aa1e-48e0-87fc-575db6d41cc1'},
+{n:19,d:'2/22（月）',s:'なぜ？',t:'朝礼とラジオ体操はなぜやる？',q:'現場の朝は、なぜラジオ体操から始まると思います？',a:'体をほぐして、けがを防ぐためです。朝礼では、今日の危ない場所を全員で確認。この数分が、みんなを無事に家へ帰します。',o:'A',f:'065029_ffc118b0-c0d6-4c16-a083-2d4f1246541a'},
+{n:20,d:'2/24（水）',s:'ことば',t:'現場ことば辞典「墨出し」',q:'墨出し（すみだし）、という作業、知ってますか？',a:'図面の線を、実際の床や壁に書き写す作業です。昔は墨と糸、今はレーザーも使います。この線が、すべての基準になります。',o:'A',f:'065030_105d6ad8-c189-4f49-b586-4ba96974858d'},
+{n:21,d:'2/26（金）',s:'リアル',t:'休みと働き方のいま',co:1,q:'建設業は休めない、と思っていませんか？',a:'西中洲樋口建設は、土日と祝日が休みの週休2日制。現場でも週休2日です。子どもが生まれたら、1歳までおむつを会社が支給する制度もあるんです。',o:'B',f:'074554_919ae0fe-4a6f-4e5d-9d0c-45ccfcb56837'},
+{n:22,d:'3/1（月）',s:'なぜ？',t:'コンクリートは「乾いて」固まるわけではない',q:'コンクリートは乾いて固まる、と思っていませんか？',a:'実は、セメントと水の化学反応で固まるんです。だから固まるまでは、水をまいて乾かさないようにします。',o:'A',f:'065029_f70defd6-218b-4e2d-b8bc-5a36790e1ba7'},
+{n:23,d:'3/3（水）',s:'ことば',t:'現場ことば辞典「はつり」',q:'はつり、という仕事、知ってますか？',a:'コンクリートを削ったり、壊したりする作業です。どこまで削って、どこを残すか。力まかせに見えて、とても繊細な仕事です。',o:'A',f:'065031_585e2534-82ec-4187-b420-db13f6592823'},
+{n:24,d:'3/5（金）',s:'リアル',t:'地図に残る仕事のやりがい',co:1,q:'この仕事のいちばんの魅力、何だと思います？',a:'作ったものが、街に残ることです。学校や団地、福岡の暮らしを支える建物を、1969年から作り続けてきました。一緒に、地図に残る仕事をしませんか。',o:'B',f:'074557_f334a050-a5ee-44a6-a906-5f80ec7c3f6f'}
+];
+const TAGS=['発音・読み方','声の雰囲気','ヒーくんの見た目','ロゴ','映像と説明のずれ','内容が事実と違う','変な文字が出る','その他'];
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+// この端末の確認者ID（名前を変えても同じ人として上書きできるようにする）
+let rid='';
+try{rid=localStorage.getItem('hiikun-rid')||'';if(!rid){rid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('hiikun-rid',rid)}$('reviewer').value=localStorage.getItem('hiikun-name')||''}catch(e){rid=Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+
+const reviews=new Map(); // docId -> data
+let db=null,canWrite=true;
+
+function chip(name,id,value,label,type,cls){
+  const l=el('label','chip'+(cls?' '+cls:''));const i=el('input');i.type=type;i.name=name;i.id=id;i.value=value;
+  l.append(i,el('span',null,label));return l;
+}
+function build(){
+  const list=$('list'),dots=$('dots');
+  for(const e of EP){
+    const a=el('a',null,String(e.n));a.href='#ep-'+e.n;a.id='dot-'+e.n;a.setAttribute('aria-label','第'+e.n+'回へ');dots.append(a);
+    const art=el('article','panel ep');art.id='ep-'+e.n;
+    const h=el('header');h.append(el('span','num','第'+e.n+'回'),el('h2',null,e.t),el('span','meta',e.d+'・'+e.s));
+    if(e.co)h.append(el('span','tag co','自社の内容'));
+    if(e.x)h.append(el('span','tag',e.x));
+    const sc=el('div','script');const pl=el('a','play','動画を再生（別タブ）');pl.href=BASE+e.f+'.mp4';pl.target='_blank';pl.rel='noopener';
+    const ol=el('ol');for(const line of [INTRO,e.q,e.a,OUT[e.o]])ol.append(el('li',null,line));
+    sc.append(pl,el('p','note','セリフ（聞き比べ用）'),ol);
+    const f=el('div','form');
+    const fs=el('fieldset');fs.append(el('legend',null,'判定'),chip('st-'+e.n,'ok-'+e.n,'ok','OK','radio','ok'),chip('st-'+e.n,'ng-'+e.n,'ng','要修正','radio','ng'));
+    const ft=el('fieldset');ft.append(el('legend',null,'気になった点（いくつでも）'));
+    TAGS.forEach((t,i)=>ft.append(chip('tg-'+e.n,'tg-'+e.n+'-'+i,t,t,'checkbox')));
+    const lb=el('label',null,'コメント');lb.htmlFor='cm-'+e.n;lb.style.cssText='font-size:14px;font-weight:700';
+    const ta=el('textarea');ta.id='cm-'+e.n;ta.maxLength=600;ta.placeholder='例：最後の「ください」が「けださい」に聞こえる';
+    const row=el('div','row');const b=el('button',null,'保存する');b.type='button';b.id='sv-'+e.n;b.addEventListener('click',()=>save(e.n));
+    const s=el('span','saved');s.id='ms-'+e.n;s.setAttribute('role','status');row.append(b,s);
+    f.append(fs,ft,lb,ta,row);
+    const o=el('div','others');o.id='ot-'+e.n;
+    art.append(h,sc,f,o);list.append(art);
+  }
+}
+build();
+
+function mineOf(n){return reviews.get('e'+n+'_'+rid)}
+let filled=new Set();
+function paint(){
+  let mine=0,ng=0;
+  for(const e of EP){
+    const rows=[...reviews.values()].filter(r=>r&&r.ep===e.n).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+    const me=mineOf(e.n);if(me)mine++;
+    const hasNg=rows.some(r=>r.status==='ng');if(hasNg)ng++;
+    $('dot-'+e.n).className=hasNg?'ng':(rows.length?'ok':'');
+    // 自分の保存済み内容は最初の1回だけ記入欄に戻す（入力中の欄は触らない）
+    if(me&&!filled.has(e.n)){filled.add(e.n);
+      if(me.status==='ok')$('ok-'+e.n).checked=true;if(me.status==='ng')$('ng-'+e.n).checked=true;
+      TAGS.forEach((t,i)=>{$('tg-'+e.n+'-'+i).checked=Array.isArray(me.tags)&&me.tags.includes(t)});
+      if(document.activeElement!==$('cm-'+e.n)&&!$('cm-'+e.n).value)$('cm-'+e.n).value=typeof me.comment==='string'?me.comment:'';
+      $('ms-'+e.n).textContent='保存済みです';
+    }
+    const o=$('ot-'+e.n);o.replaceChildren();
+    for(const r of rows){
+      const d=el('div','rv');
+      d.append(el('span','pill '+(r.status==='ng'?'ng':'ok'),r.status==='ng'?'要修正':'OK'),el('strong',null,String(r.name||'名前なし').slice(0,30)));
+      if(Array.isArray(r.tags)&&r.tags.length)d.append(el('span',null,r.tags.map(String).join('、').slice(0,200)));
+      if(r.comment)d.append(el('span','c',String(r.comment).slice(0,600)));
+      o.append(d);
+    }
+  }
+  $('mine').textContent=mine;$('ngcount').textContent=ng;
+}
+
+async function save(n){
+  const name=$('reviewer').value.trim(),ms=$('ms-'+n),b=$('sv-'+n);
+  if(!name){ms.textContent='先に、上の欄に名前を入れてください。';$('reviewer').focus();return}
+  const status=$('ok-'+n).checked?'ok':($('ng-'+n).checked?'ng':'');
+  if(!status){ms.textContent='OKか要修正を選んでください。';return}
+  if(!db){ms.textContent='保存先につながっていません。少し待ってからもう一度押してください。';return}
+  const tags=TAGS.filter((t,i)=>$('tg-'+n+'-'+i).checked);
+  const data={ep:n,rid,name:name.slice(0,30),status,tags,comment:$('cm-'+n).value.trim().slice(0,600),at:new Date().toISOString()};
+  b.disabled=true;ms.textContent='保存しています。';
+  try{await db.doc('reviews/e'+n+'_'+rid).set(data);filled.add(n);ms.textContent='保存しました。';try{localStorage.setItem('hiikun-name',name)}catch(e){}}
+  catch(err){
+    if(err&&err.code==='invalid_argument'){ms.textContent='このページへの書き込み権限がありません。共有した人に「投稿できる権限」を頼んでください。'}
+    else{ms.textContent='保存できませんでした。通信を確かめて、もう一度押してください。'}
+  }
+  b.disabled=false;
+}
+
+(async()=>{
+  const note=$('dbnote');
+  const use=window.claude&&window.claude.use;
+  if(!use){note.textContent='このページでは保存機能を使えません。動画の確認だけできます。';note.className='note warn';return}
+  const slow=setTimeout(()=>{note.textContent='保存先の応答が遅れています。動画の確認は先に進められます。'},10000);
+  db=await window.claude.use('db');
+  if(!db){clearTimeout(slow);note.textContent='保存機能を使えません。サインインしているか確かめてください。';note.className='note warn';return}
+  db.collection('reviews').onSnapshot(snap=>{
+    reviews.clear();for(const d of snap.docs){const v=d.data();if(v)reviews.set(d.id,v)}
+    if(!snap.metadata.fromCache){clearTimeout(slow);note.textContent='保存先につながりました。回ごとに「保存する」を押すと記録されます。'}
+    paint();
+  },err=>{clearTimeout(slow);note.textContent='保存先を読み込めませんでした。ページを開き直してください。';note.className='note warn'});
+})();
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',EP.flatMap(ep=>{
+  const rows=[...reviews.values()].filter(r=>r&&r.ep===ep.n);
+  return (rows.length?rows:[null]).map(r=>({'回':'第'+ep.n+'回','テーマ':ep.t,'投稿日':ep.d,'動画':BASE+ep.f+'.mp4','確認者':r?String(r.name||''):'','判定':r?(r.status==='ng'?'要修正':'OK'):'未確認','気になった点':r&&Array.isArray(r.tags)?r.tags.join('、'):'','コメント':r?String(r.comment||''):''}));
+})));
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
