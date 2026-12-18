@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>現場見学ガイドブック | 令和7年度 市営城浜住宅新築工事 | 西中洲樋口建設</title>
+<style>
+/* 配色: 建設・採用。深い紺 + ハザード黄1色。角丸0。 */
+:root{
+  --navy:#070E18;      /* 夜の現場 */
+  --navy-2:#0D1826;
+  --steel:#18283B;     /* 鉄骨 */
+  --line:rgba(214,226,238,.20);
+  --ink:#E4EBF2;       /* 本文 */
+  --mute:#9AAABC;
+  --hazard:#E8A317;    /* 安全標識の黄 */
+  --paper:#F1ECDF;     /* 書き込み用の紙 */
+  --sumi:#1A2330;
+  --f-head:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+  --f-body:"Noto Sans JP",sans-serif;
+  --f-en:"Oswald","Zen Kaku Gothic New",sans-serif;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#02060B;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--f-body);color:var(--ink);font-size:9.4pt;line-height:1.9;letter-spacing:.035em;
+  font-feature-settings:"palt";word-break:auto-phrase;line-break:strict}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--navy);margin:0 auto;
+  break-after:page;page-break-after:always}
+.page:last-child{break-after:auto;page-break-after:auto}
+@media screen{.page{margin:8mm auto;box-shadow:0 0 0 1px rgba(255,255,255,.08)}}
+.pad{position:absolute;inset:16mm 16mm 17mm 16mm}
+h1,h2,h3{font-family:var(--f-head);font-weight:900;letter-spacing:.01em;line-height:1.22}
+h2{font-size:30pt}
+h2 b{color:var(--hazard);font-weight:900}
+.en{font-family:var(--f-en);font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.num{font-family:var(--f-en);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1}
+.lead{font-size:10pt;line-height:2;color:var(--ink);max-width:128mm}
+.mute{color:var(--mute)}
+.small{font-size:7.2pt;line-height:1.7;color:var(--mute);letter-spacing:.03em}
+.stripe{background:repeating-linear-gradient(-45deg,var(--hazard) 0 3.2mm,var(--navy) 3.2mm 6.4mm)}
+.photo{position:absolute;overflow:hidden;background:linear-gradient(160deg,#1c3147,#0a1420)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{content:"";position:absolute;inset:0}
+.folio{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--f-en);font-size:6.6pt;letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+.folio b{font-weight:600;color:var(--ink);font-size:8pt;letter-spacing:.08em}
+.icon{display:block}
+.icon svg{width:100%;height:100%;display:block;fill:currentColor}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) .2mm,transparent .2mm),linear-gradient(90deg,var(--line) .2mm,transparent .2mm);
+  background-size:10mm 10mm;opacity:.28}
+
+/* ---------- 1. 表紙 ---------- */
+.cover .photo{inset:0}
+.cover .photo::after{background:linear-gradient(180deg,rgba(7,14,24,.55) 0%,rgba(7,14,24,0) 26%,rgba(7,14,24,0) 44%,rgba(7,14,24,.86) 74%,var(--navy) 100%)}
+.cover .top{position:absolute;left:16mm;right:16mm;top:15mm;display:flex;justify-content:space-between;align-items:flex-start}
+.cover .top .en{font-size:8.5pt;color:#fff}
+.cover .top .en span{display:block;color:var(--hazard);font-size:19pt;letter-spacing:.1em;font-weight:600;line-height:1.25;margin-top:1.5mm}
+.cover .tate{writing-mode:vertical-rl;font-family:var(--f-head);font-weight:700;font-size:9pt;letter-spacing:.34em;color:#fff;
+  border-left:.3mm solid var(--hazard);padding-left:3mm}
+.cover .bottom{position:absolute;left:16mm;right:16mm;bottom:27mm}
+.cover h1{font-size:47pt;line-height:1.2;color:#fff;letter-spacing:0}
+.cover h1 b{color:var(--hazard)}
+.cover .work{margin-top:8mm;display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:end;border-top:.3mm solid var(--line);padding-top:5mm}
+.cover .work p{font-family:var(--f-head);font-weight:700;font-size:12.5pt;line-height:1.6;color:#fff}
+.cover .work .co{text-align:right;font-family:var(--f-head);font-weight:900;font-size:11pt;color:#fff;line-height:1.5}
+.cover .work .co small{display:block;font-family:var(--f-en);font-weight:500;font-size:6.4pt;letter-spacing:.2em;color:var(--mute)}
+.cover .band{position:absolute;left:0;right:0;bottom:0;height:13mm}
+.cover .note{position:absolute;right:16mm;bottom:15.5mm}
+
+/* ---------- 2. ようこそ ---------- */
+.welcome h2{font-size:34pt}
+.welcome .lead{margin-top:6mm;max-width:112mm}
+.pass{position:absolute;right:0;top:2mm;width:62mm;background:var(--paper);color:var(--sumi);transform:rotate(2deg);
+  box-shadow:2.4mm 2.4mm 0 #000}
+.pass .stripe{height:7mm;background:repeating-linear-gradient(-45deg,var(--hazard) 0 2.4mm,var(--sumi) 2.4mm 4.8mm)}
+.pass .in{padding:4mm 5mm 5mm}
+.pass .hole{width:11mm;height:3mm;border:.3mm solid var(--sumi);margin:0 auto 3.5mm;background:var(--navy)}
+.pass .en{font-size:6.2pt;color:#5b6675}
+.pass h3{font-size:14pt;margin:.5mm 0 3mm}
+.pass dl div{border-bottom:.3mm solid var(--sumi);padding:2.4mm 0 8mm}
+.pass dt{font-family:var(--f-en);font-size:5.8pt;letter-spacing:.14em;color:#5b6675;line-height:1.2}
+.flow{position:absolute;left:0;right:0;top:102mm}
+.flow h3,.rule h3{font-size:13pt;display:flex;align-items:baseline;gap:3mm;margin-bottom:5mm}
+.flow h3 .en,.rule h3 .en{font-size:6.6pt;color:var(--hazard)}
+.flow ol{list-style:none;display:grid;grid-template-columns:1.35fr 2fr 1.2fr .9fr;border-top:.5mm solid var(--hazard)}
+.flow li{padding:5mm 4mm 3mm 0;border-right:.2mm solid var(--line);margin-right:4mm}
+.flow li:last-child{border:0;margin:0}
+.flow .num{font-size:30pt;color:#fff}
+.flow .num small{font-family:var(--f-body);font-size:7.5pt;font-weight:500;margin-left:1mm;color:var(--mute)}
+.flow strong{display:block;font-family:var(--f-head);font-weight:900;font-size:11pt;margin-top:2mm;color:#fff;line-height:1.4}
+.flow li p{font-size:8pt;line-height:1.75;color:var(--mute);margin-top:1.5mm}
+.rule{position:absolute;left:0;right:0;bottom:12mm}
+.rule ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}
+.rule li{display:grid;grid-template-columns:12mm 1fr;gap:4mm;align-items:center;padding:5.5mm 0;border-top:.2mm solid var(--line)}
+.rule .icon{width:12mm;height:12mm;background:var(--hazard);color:var(--navy);padding:2.2mm}
+.rule strong{display:block;font-family:var(--f-head);font-weight:900;font-size:10.5pt;color:#fff;line-height:1.45}
+.rule li p{font-size:8pt;line-height:1.7;color:var(--mute)}
+
+/* ---------- 3. 数字で見る ---------- */
+.data .lead{margin-top:5mm}
+.figs{position:absolute;left:0;top:58mm;width:112mm;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.fig{padding:5mm 0 6mm;border-top:.2mm solid var(--line)}
+.fig.wide{grid-column:1/3;border-top:.5mm solid var(--hazard)}
+.fig dt{font-size:8pt;color:var(--mute);line-height:1.5}
+.fig dd{margin-top:2mm;color:#fff}
+.fig .num{font-size:44pt}
+.fig.wide .num{font-size:74pt;color:var(--hazard)}
+.fig .unit{font-family:var(--f-head);font-weight:900;font-size:13pt;margin-left:1.5mm}
+.fig.wide .unit{font-size:20pt}
+.fig p{font-size:7.8pt;color:var(--mute);line-height:1.7;margin-top:1.5mm;padding-right:5mm}
+.tower{position:absolute;right:0;top:58mm;width:52mm}
+.tower .cap{display:flex;justify-content:space-between;font-family:var(--f-en);font-size:6.4pt;letter-spacing:.16em;color:var(--mute);margin-bottom:2mm}
+.tower ol{list-style:none;display:grid;gap:1.1mm;border-left:.3mm solid var(--hazard);padding-left:3mm;position:relative}
+.tower li{height:7.3mm;background:var(--steel);border:.2mm solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 2.5mm;
+  font-family:var(--f-en);font-size:7.4pt;color:var(--ink);letter-spacing:.08em}
+.tower li i{font-style:normal;font-family:var(--f-body);font-size:6.4pt;color:var(--mute);letter-spacing:.02em}
+.tower li.g{background:var(--hazard);color:var(--navy);border-color:var(--hazard);font-weight:600}
+.tower li.g i{color:var(--navy);font-weight:700}
+.tower .ground{height:.5mm;background:var(--ink);margin:1.2mm -3mm 0 0}
+.tower p{margin-top:3mm}
+.units{position:absolute;left:0;right:0;bottom:40mm}
+.units h3{font-size:11.5pt;margin-bottom:3.5mm}
+.units .bar{display:flex;height:11mm;gap:.8mm}
+.units .bar span{display:flex;align-items:center;padding-left:2.5mm;font-family:var(--f-en);font-weight:600;font-size:11pt;color:var(--navy);background:#C9D6E3;min-width:0}
+.units .bar span:nth-child(2){background:#A9BCCF}.units .bar span:nth-child(3){background:#8AA2B9}
+.units .bar span:nth-child(4){background:#6E88A2}.units .bar span:nth-child(5){background:var(--hazard)}
+.units .key{display:flex;gap:.8mm;margin-top:1.5mm;font-size:7.4pt;color:var(--mute);line-height:1.5}
+.spec{position:absolute;left:0;right:0;bottom:4mm;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8mm;border-top:.2mm solid var(--line);padding-top:4mm}
+.spec dt{font-family:var(--f-en);font-size:6.2pt;letter-spacing:.18em;color:var(--hazard)}
+.spec dd{font-size:8.4pt;line-height:1.7;color:var(--ink)}
+
+/* ---------- 4. できるまで ---------- */
+.build .photo{left:0;right:0;top:0;height:92mm}
+.build .photo::after{background:linear-gradient(180deg,rgba(7,14,24,.1) 40%,var(--navy) 100%)}
+.build .head{position:absolute;left:16mm;right:16mm;top:64mm}
+.build .head p{margin-top:4mm;max-width:120mm;font-size:9.6pt}
+.steps{position:absolute;left:16mm;right:16mm;top:132mm;list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:1.2mm}
+.steps li{position:relative;padding-top:13mm}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:9mm;background:var(--steel);clip-path:polygon(0 0,calc(100% - 3mm) 0,100% 50%,calc(100% - 3mm) 100%,0 100%,3mm 50%)}
+.steps li:first-child::before{clip-path:polygon(0 0,calc(100% - 3mm) 0,100% 50%,calc(100% - 3mm) 100%,0 100%)}
+.steps li.now::before{background:var(--hazard)}
+.steps li .n{position:absolute;top:0;left:5mm;height:9mm;display:flex;align-items:center;font-family:var(--f-en);font-weight:600;font-size:9pt;color:var(--ink)}
+.steps li.now .n{color:var(--navy)}
+.steps strong{display:block;font-family:var(--f-head);font-weight:900;font-size:9.6pt;color:#fff;line-height:1.4}
+.steps p{font-size:7.2pt;line-height:1.65;color:var(--mute);margin-top:1.5mm;padding-right:1.5mm}
+.ends{position:absolute;left:16mm;right:16mm;top:124.5mm;display:flex;justify-content:space-between;font-family:var(--f-en);font-size:6.6pt;letter-spacing:.16em;color:var(--mute)}
+.loop{position:absolute;left:16mm;right:16mm;top:192mm;display:grid;grid-template-columns:1fr 58mm;gap:9mm}
+.loop .box{border:.5mm solid var(--hazard);padding:7mm 6mm 8mm}
+.loop h3{font-size:14pt;color:#fff}
+.loop h3 b{color:var(--hazard)}
+.loop .cyc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:5mm;list-style:none}
+.loop .cyc li{border-left:.2mm solid var(--line);padding:0 3mm}
+.loop .cyc li:first-child{border:0;padding-left:0}
+.loop .cyc .icon{width:9mm;height:9mm;color:var(--hazard)}
+.loop .cyc strong{display:block;font-family:var(--f-head);font-weight:900;font-size:9.4pt;color:#fff;margin-top:1.5mm;line-height:1.4}
+.loop .cyc p{font-size:7.2pt;line-height:1.6;color:var(--mute);margin-top:1mm}
+.memo{background:var(--paper);color:var(--sumi);padding:5mm;transform:rotate(-1.5deg);box-shadow:2.4mm 2.4mm 0 #000;align-self:start}
+.memo .en{font-size:6pt;color:#5b6675}
+.memo h4{font-family:var(--f-head);font-weight:900;font-size:11.5pt;line-height:1.45;margin-top:1mm}
+.memo .ans{display:flex;align-items:flex-end;gap:2mm;margin-top:5mm;font-family:var(--f-head);font-weight:900;font-size:15pt}
+.memo .ans i{display:block;width:22mm;height:15mm;border:.4mm solid var(--sumi)}
+.memo p{font-size:7.2pt;line-height:1.6;margin-top:3mm;color:#444f5d}
+
+/* ---------- 5. 現場で探そう ---------- */
+.hunt .lead{margin-top:4mm}
+.bingo{position:absolute;left:0;right:0;top:52mm;display:grid;grid-template-columns:repeat(3,1fr);border-top:.5mm solid var(--hazard);border-left:.2mm solid var(--line);list-style:none}
+.bingo li{border-right:.2mm solid var(--line);border-bottom:.2mm solid var(--line);padding:5mm 4mm 5mm;min-height:36mm;position:relative}
+.bingo li:nth-child(5){background:var(--steel)}
+.bingo .chk{position:absolute;right:3.5mm;top:3.5mm;width:6.5mm;height:6.5mm;border:.4mm solid var(--hazard);background:var(--navy)}
+.bingo .icon{width:8.5mm;height:8.5mm;color:var(--hazard)}
+.bingo strong{display:block;font-family:var(--f-head);font-weight:900;font-size:10.4pt;color:#fff;margin-top:1.5mm;line-height:1.4}
+.bingo p{font-size:7.4pt;line-height:1.65;color:var(--mute);margin-top:.8mm}
+.dict{position:absolute;left:0;top:174mm;width:104mm}
+.dict h3,.q h3{font-size:12.5pt;margin-bottom:3mm;display:flex;gap:3mm;align-items:baseline}
+.dict h3 .en,.q h3 .en{font-size:6.4pt;color:var(--hazard)}
+.dict dl{display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}
+.dict dl div{padding:2.6mm 0;border-top:.2mm solid var(--line)}
+.dict dt{font-family:var(--f-head);font-weight:900;font-size:10.5pt;color:#fff;line-height:1.4}
+.dict dt small{font-family:var(--f-body);font-weight:500;font-size:6.8pt;color:var(--hazard);margin-left:2mm;letter-spacing:.06em}
+.dict dd{font-size:7.5pt;line-height:1.65;color:var(--mute)}
+.q{position:absolute;right:0;top:171mm;width:66mm;background:var(--paper);color:var(--sumi);padding:5mm 5mm 6mm;transform:rotate(1.2deg);box-shadow:2.4mm 2.4mm 0 #000}
+.q h3{color:var(--sumi);margin-bottom:1mm}
+.q h3 .en{color:#5b6675}
+.q p{font-size:7.4pt;line-height:1.65;color:#444f5d}
+.q i{display:block;height:9.4mm;border-bottom:.25mm solid #8d97a3}
+
+/* ---------- 6. 業界のいま ---------- */
+.now .photo.a{right:0;top:0;width:96mm;height:118mm}
+.now .photo.b{left:16mm;bottom:25mm;width:74mm;height:58mm}
+.now .head{position:absolute;left:16mm;top:20mm;width:92mm}
+.now .head h2{font-size:31pt}
+.now .head p{margin-top:5mm;font-size:9.6pt;width:84mm}
+.facts{position:absolute;left:16mm;right:16mm;top:132mm;display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.fact{border-top:.5mm solid var(--hazard);padding-top:4mm}
+.fact .k{font-family:var(--f-head);font-weight:900;font-size:10pt;color:var(--hazard)}
+.fact .big{display:flex;align-items:baseline;gap:2mm;margin-top:1mm;color:#fff}
+.fact .big .num{font-size:40pt}
+.fact .big span{font-family:var(--f-head);font-weight:900;font-size:12pt;line-height:1.35}
+.fact p{font-size:8.6pt;line-height:1.8;color:var(--ink);margin-top:2mm}
+.tech{position:absolute;right:16mm;bottom:25mm;width:95mm}
+.tech h3{font-size:13pt;margin-bottom:2mm}
+.tech ul{list-style:none}
+.tech li{display:grid;grid-template-columns:8mm 1fr;gap:3.5mm;padding:2.6mm 0;border-top:.2mm solid var(--line);align-items:start}
+.tech .icon{width:8mm;height:8mm;color:var(--hazard);margin-top:.6mm}
+.tech strong{font-family:var(--f-head);font-weight:900;font-size:9.6pt;color:#fff;display:block;line-height:1.45}
+.tech p{font-size:7.5pt;line-height:1.65;color:var(--mute)}
+.src{position:absolute;left:16mm;right:16mm;bottom:14.5mm}
+
+/* ---------- 7. 仕事と進路 ---------- */
+.career .lead{margin-top:4mm}
+.roles{position:absolute;left:0;right:0;top:55mm;display:grid;grid-template-columns:1.25fr 1fr;gap:8mm}
+.kantoku{background:var(--hazard);color:var(--navy);padding:6mm}
+.kantoku .en{font-size:6.4pt;color:var(--navy)}
+.kantoku h3{font-size:17pt;margin-top:.5mm}
+.kantoku>p{font-size:8.4pt;line-height:1.8;margin-top:2mm;font-weight:500}
+.kantoku ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.2mm;margin-top:4mm}
+.kantoku li{background:var(--navy);color:#fff;padding:2.6mm 3mm}
+.kantoku li strong{font-family:var(--f-head);font-weight:900;font-size:10pt;color:var(--hazard);display:block;line-height:1.35}
+.kantoku li span{font-size:7.2pt;line-height:1.55;display:block;color:var(--ink)}
+.others{list-style:none}
+.others li{padding:2.7mm 0;border-top:.2mm solid var(--line)}
+.others li:last-child{border-bottom:.2mm solid var(--line)}
+.others strong{font-family:var(--f-head);font-weight:900;font-size:10.4pt;color:#fff;display:block;line-height:1.4}
+.others p{font-size:7.5pt;line-height:1.65;color:var(--mute)}
+.road{position:absolute;left:0;right:0;top:154mm}
+.road h3{font-size:16pt}
+.road h3 b{color:var(--hazard)}
+.road>p:not(.small){font-size:8.4pt;margin-top:1.5mm;color:var(--ink);max-width:140mm}
+.road ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-top:6mm;align-items:end}
+.road li{background:var(--steel);border-top:.6mm solid var(--line);padding:4mm 3.5mm 4.5mm}
+.road li:nth-child(1){min-height:40mm;border-top-color:var(--hazard)}
+.road li:nth-child(2){min-height:50mm}.road li:nth-child(3){min-height:60mm}.road li:nth-child(4){min-height:70mm}
+.road .age{font-family:var(--f-en);font-weight:600;font-size:17pt;color:var(--hazard);line-height:1.1;letter-spacing:0}
+.road .age small{font-family:var(--f-body);font-weight:700;font-size:7.4pt;margin-left:1mm;color:var(--ink)}
+.road strong{display:block;font-family:var(--f-head);font-weight:900;font-size:9.6pt;color:#fff;line-height:1.45;margin-top:2mm}
+.road li p{font-size:7.3pt;line-height:1.65;color:var(--mute);margin-top:1.2mm}
+.road .small{margin-top:3mm}
+
+/* ---------- 8. 会社 ---------- */
+.co .photo{left:0;right:0;top:0;height:104mm}
+.co .photo::after{background:linear-gradient(180deg,rgba(7,14,24,.05) 35%,var(--navy) 100%)}
+.co .head{position:absolute;left:16mm;right:16mm;top:70mm}
+.co .head .en{font-size:7pt;color:var(--hazard)}
+.co .head h2{font-size:35pt;color:#fff;margin-top:1mm}
+.co .body{position:absolute;left:16mm;right:16mm;top:126mm;display:grid;grid-template-columns:1fr 62mm;gap:10mm}
+.co .body>div>p{font-size:9.2pt;line-height:1.95}
+.env{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 7mm;margin-top:5mm}
+.env li{padding:3.2mm 0;border-top:.2mm solid var(--line)}
+.env strong{display:block;font-family:var(--f-head);font-weight:900;font-size:10.6pt;color:#fff;line-height:1.4}
+.env strong .num{font-size:14pt;color:var(--hazard);margin-right:.5mm}
+.env p{font-size:7.4pt;line-height:1.6;color:var(--mute)}
+.want{margin-top:6mm;border:.5mm solid var(--hazard);padding:4mm 5mm 4.5mm}
+.want h3{font-size:10.5pt;color:var(--hazard)}
+.want ul{list-style:none;margin-top:1.5mm}
+.want li{font-family:var(--f-head);font-weight:700;font-size:9.2pt;color:#fff;line-height:1.85}
+.qr{background:var(--paper);color:var(--sumi);padding:5mm;box-shadow:2.4mm 2.4mm 0 #000;transform:rotate(1.5deg)}
+.qr .en{font-size:6pt;color:#5b6675}
+.qr h3{font-size:12.5pt;line-height:1.4;margin-top:.5mm}
+.qr .code{width:36mm;height:36mm;margin:3.5mm 0 3mm}
+.qr .code svg{width:100%;height:100%;display:block}
+.qr p{font-size:7.2pt;line-height:1.6;color:#444f5d}
+.qr .url{font-family:var(--f-en);font-weight:600;font-size:8.6pt;letter-spacing:.04em;color:var(--sumi);margin-top:1mm}
+.sns{margin-top:6mm;font-size:7.4pt;line-height:1.85;color:var(--mute)}
+.sns b{font-family:var(--f-en);font-weight:500;letter-spacing:.14em;color:var(--hazard);font-size:6.2pt;display:inline-block;width:19mm}
+.co .foot{position:absolute;left:16mm;right:16mm;bottom:21mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:.2mm solid var(--line);padding-top:4mm}
+.co .foot strong{font-family:var(--f-head);font-weight:900;font-size:14pt;color:#fff;line-height:1.4;display:block}
+.co .foot p{font-size:7.6pt;color:var(--mute);line-height:1.7}
+.co .band{position:absolute;left:0;right:0;bottom:0;height:13mm}
+</style>
+</head>
+<body>
+
+<!-- 1. 表紙 -->
+<section class="page cover">
+  <div class="photo"><img src="images/cover.jpg" alt="足場に囲まれた建設中の鉄筋コンクリート造の集合住宅とタワークレーン"></div>
+  <div class="top">
+    <p class="en">Site Visit<span>GUIDE BOOK</span></p>
+    <p class="tate">現場見学ガイドブック</p>
+  </div>
+  <div class="bottom">
+    <h1>地図に残る仕事を、<br><b>見に行こう。</b></h1>
+    <div class="work">
+      <p>令和7年度<br>市営城浜住宅新築工事</p>
+      <p class="co"><small>NISHINAKASU HIGUCHI KENSETSU</small>株式会社 西中洲樋口建設</p>
+    </div>
+  </div>
+  <p class="small note">写真はイメージです</p>
+  <div class="band stripe"></div>
+</section>
+
+<!-- 2. ようこそ -->
+<section class="page welcome">
+  <div class="grid-bg"></div>
+  <div class="pad">
+    <h2>ようこそ、<br><b>本物の現場</b>へ。</h2>
+    <p class="lead">今日見るのは、完成した建物ではありません。176世帯の暮らしが始まる前の、つくっている途中の姿です。教科書の図が、目の前で動いています。気になったことは、その場で聞いてください。</p>
+
+    <aside class="pass">
+      <div class="stripe"></div>
+      <div class="in">
+        <div class="hole"></div>
+        <p class="en">Site Visitor Pass</p>
+        <h3>現場見学 入場証</h3>
+        <dl>
+          <div><dt>NAME ／ 名前</dt></div>
+          <div><dt>SCHOOL ／ 学校</dt></div>
+          <div><dt>DATE ／ 見学日</dt></div>
+        </dl>
+      </div>
+    </aside>
+
+    <div class="flow">
+      <h3>今日の流れ <span class="en">Schedule</span></h3>
+      <ol>
+        <li><p class="num">15<small>分</small></p><strong>工事と会社の説明</strong><p>どんな建物を、誰がつくっているか。</p></li>
+        <li><p class="num">60<small>分</small></p><strong>現場見学</strong><p>スタッフと一緒に現場を歩きます。5ページのチェックリストを持って回ってください。</p></li>
+        <li><p class="num">20<small>分</small></p><strong>質問タイム</strong><p>仕事、進路、給料の話。何でも。</p></li>
+        <li><p class="num">5<small>分</small></p><strong>まとめ</strong><p>ふり返りと挨拶。</p></li>
+      </ol>
+      <p class="small" style="margin-top:3mm">時間は目安です。当日の工事の状況により変わります。</p>
+    </div>
+
+    <div class="rule">
+      <h3>安全の約束 <span class="en">Safety First</span></h3>
+      <ul>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,148.4V136a100.41,100.41,0,0,0-64-93.3V40a20,20,0,0,0-20-20H112A20,20,0,0,0,92,40v2.7A100.41,100.41,0,0,0,28,136v12.4A20,20,0,0,0,12,168v24a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V168A20,20,0,0,0,228,148.4ZM204,136v12H164V69.07A76.35,76.35,0,0,1,204,136ZM140,44V148H116V44ZM92,69.07V148H52V136A76.35,76.35,0,0,1,92,69.07ZM220,188H36V172H220Z"/></svg></span><div><strong>ヘルメットのあごひもを締める</strong><p>かぶるだけでは守れません。指1本が入る程度に。</p></div></li>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M212,180H156a12,12,0,0,0-12,12v12a40,40,0,0,0,80,0V192A12,12,0,0,0,212,180Zm-28,40a16,16,0,0,1-16-16h32A16,16,0,0,1,184,220Zm-84-64H44a12,12,0,0,0-12,12v12a40,40,0,0,0,80,0V168A12,12,0,0,0,100,156ZM72,196a16,16,0,0,1-16-16H88A16,16,0,0,1,72,196ZM72,12c-14.06,0-27.7,12.33-37.41,33.83-12.45,27.57-16.78,67.52,3.14,90.11a12,12,0,0,0,9,4.06H97.25a12,12,0,0,0,9-4.06c19.92-22.59,15.59-62.54,3.14-90.11C99.68,24.33,86,12,72,12ZM91.07,116H52.9c-6.71-12.13-7.67-35.45,3.56-60.3C63.16,40.85,70.28,36,72,36s8.82,4.85,15.53,19.7C98.73,80.55,97.77,103.87,91.07,116Zm67.68,48h50.54a12,12,0,0,0,9-4.06c19.92-22.59,15.59-62.54,3.14-90.11C211.72,48.33,198.08,36,184,36s-27.7,12.33-37.41,33.83c-12.45,27.57-16.78,67.52,3.14,90.11A12,12,0,0,0,158.75,164Zm9.74-84.3C175.2,64.85,182.32,60,184,60s8.82,4.85,15.52,19.7c11.23,24.85,10.27,48.17,3.56,60.3H164.93C158.23,127.87,157.27,104.55,168.49,79.7Z"/></svg></span><div><strong>列から離れない</strong><p>案内スタッフより前に出ない。立入禁止の先へ行かない。</p></div></li>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M188,84a32,32,0,0,0-8,1V60a32,32,0,0,0-43.21-30A32,32,0,0,0,76,44v1A32,32,0,0,0,36,76v76a92,92,0,0,0,184,0V116A32,32,0,0,0,188,84Zm8,68a68,68,0,0,1-136,0V76a8,8,0,0,1,16,0v40a12,12,0,0,0,24,0V44a8,8,0,0,1,16,0v64a12,12,0,0,0,24,0V60a8,8,0,0,1,16,0v65.4A52.09,52.09,0,0,0,116,176a12,12,0,0,0,24,0,28,28,0,0,1,28-28,12,12,0,0,0,12-12V116a8,8,0,0,1,16,0Z"/></svg></span><div><strong>資材と機械に触れない</strong><p>足元と頭上を見る。ポケットから手を出して歩く。</p></div></li>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,52H182.42L170,33.34A12,12,0,0,0,160,28H96a12,12,0,0,0-10,5.34L73.57,52H48A28,28,0,0,0,20,80V192a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V80A28,28,0,0,0,208,52Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V80a4,4,0,0,1,4-4H80a12,12,0,0,0,10-5.34L102.42,52h51.15L166,70.66A12,12,0,0,0,176,76h32a4,4,0,0,1,4,4ZM128,84a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,84Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,156Z"/></svg></span><div><strong>撮影はスタッフに確認</strong><p>撮ってよい場所を当日お伝えします。</p></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>Site Visit Guide Book</span><b>02</b></div>
+</section>
+
+<!-- 3. 数字で見る -->
+<section class="page data">
+  <div class="pad">
+    <h2>この現場を、<br><b>数字</b>で見る。</h2>
+    <p class="lead">福岡市が発注した市営住宅の建て替え工事です。古くなった団地を、鉄筋コンクリート造の11階建てにつくり直しています。</p>
+
+    <dl class="figs">
+      <div class="fig wide"><dt>ここで暮らす世帯の数</dt><dd><span class="num">176</span><span class="unit">戸</span></dd></div>
+      <div class="fig"><dt>高さ</dt><dd><span class="num">11</span><span class="unit">階建て</span></dd><p>鉄筋コンクリート造（RC造）</p></div>
+      <div class="fig"><dt>延床面積</dt><dd><span class="num">9,819</span><span class="unit">㎡</span></dd><p>全フロアの床を足した広さ。正確には9,819.58㎡</p></div>
+      <div class="fig"><dt>契約金額</dt><dd><span class="unit" style="margin:0 1mm 0 0">約</span><span class="num">24</span><span class="unit">億円</span></dd><p>資材や賃金の上昇を受け、2026年に増額変更</p></div>
+      <div class="fig"><dt>完成予定</dt><dd><span class="num">2027.11</span></dd><p>工期は2027年11月6日まで</p></div>
+    </dl>
+
+    <div class="tower">
+      <div class="cap"><span>SECTION</span><span>RC / 11F</span></div>
+      <ol>
+        <li>11F</li><li>10F</li><li>9F</li><li>8F</li><li>7F</li><li>6F</li><li>5F</li><li>4F</li><li>3F</li><li>2F</li>
+        <li class="g">1F<i>車いす住戸を中心に配置</i></li>
+      </ol>
+      <div class="ground"></div>
+      <p class="small">階数を示した模式図です。実際の形や寸法とは異なります。</p>
+    </div>
+
+    <div class="units">
+      <h3>住戸の内訳 計176戸</h3>
+      <div class="bar"><span style="flex:70">70</span><span style="flex:40">40</span><span style="flex:40">40</span><span style="flex:10">10</span><span style="flex:16">16</span></div>
+      <div class="key"><span style="flex:70">2DK-1</span><span style="flex:40">2DK-2</span><span style="flex:40">3DK</span><span style="flex:10">4DK</span><span style="flex:16">車いす住戸</span></div>
+    </div>
+
+    <dl class="spec">
+      <div><dt>CLIENT ／ 発注者</dt><dd>福岡市</dd></div>
+      <div><dt>SITE ／ 場所</dt><dd>福岡市東区城浜団地</dd></div>
+      <div><dt>BUILDER ／ 施工</dt><dd>西中洲樋口・博栄・東部建設工事共同企業体<br>（代表 西中洲樋口建設）</dd></div>
+    </dl>
+  </div>
+  <div class="folio"><span>Project Data</span><b>03</b></div>
+</section>
+
+<!-- 4. できるまで -->
+<section class="page build">
+  <div class="photo"><img src="images/pour.jpg" alt="床の鉄筋の上にコンクリートを流し込む作業"></div>
+  <div class="head">
+    <h2>1フロアずつ、<br><b>積み上げる。</b></h2>
+    <p>11階建ては、一気には建ちません。地面の下から順番に、同じ作業をくり返して上がっていきます。</p>
+  </div>
+  <div class="ends"><span>START ／ 着工</span><span>2027.11 ／ 完成予定</span></div>
+  <ol class="steps">
+    <li><span class="n">1</span><strong>準備・仮設</strong><p>囲いを立て、事務所や電気、水を用意する。</p></li>
+    <li><span class="n">2</span><strong>杭・基礎</strong><p>建物の重さを地盤に伝える土台をつくる。</p></li>
+    <li class="now"><span class="n">3</span><strong>躯体</strong><p>柱、梁、床、壁。建物の骨組みを1階ずつ。</p></li>
+    <li><span class="n">4</span><strong>防水・外装</strong><p>雨を止め、外壁を仕上げる。</p></li>
+    <li><span class="n">5</span><strong>内装・設備</strong><p>電気、水道、キッチン、床や壁紙。</p></li>
+    <li><span class="n">6</span><strong>外構</strong><p>駐車場108台、自転車置場、集会所。</p></li>
+    <li><span class="n">7</span><strong>検査・引渡し</strong><p>図面どおりか確かめ、福岡市へ渡す。</p></li>
+  </ol>
+  <div class="loop">
+    <div class="box">
+      <h3>躯体工事は、この4つを<b>11回</b>くり返す。</h3>
+      <ol class="cyc">
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,44H40A20,20,0,0,0,20,64V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V64A20,20,0,0,0,216,44ZM108,140V116h40v24Zm40,24v24H108V164ZM44,116H84v24H44Zm64-24V68h40V92Zm64,24h40v24H172Zm40-24H172V68h40ZM84,68V92H44V68ZM44,164H84v24H44Zm128,24V164h40v24Z"/></svg></span><strong>鉄筋を組む</strong><p>コンクリートの中の骨。</p></li>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,44H32A12,12,0,0,0,20,56V200a12,12,0,0,0,12,12H224a12,12,0,0,0,12-12V56A12,12,0,0,0,224,44ZM92,140V116h72v24Zm-48,0V116H68v24Zm144-24h24v24H188Zm24-24H140V68h72ZM116,68V92H44V68ZM44,164h72v24H44Zm96,24V164h72v24Z"/></svg></span><strong>型枠を建てる</strong><p>流し込むための型。</p></li>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M134.88,6.17a12,12,0,0,0-13.76,0,259,259,0,0,0-42.18,39C50.85,77.43,36,111.62,36,144a92,92,0,0,0,184,0C220,66.64,138.36,8.6,134.88,6.17ZM128,212a68.07,68.07,0,0,1-68-68c0-33.31,20-63.37,36.7-82.71A249.35,249.35,0,0,1,128,31.11a249.35,249.35,0,0,1,31.3,30.18C176,80.63,196,110.69,196,144A68.07,68.07,0,0,1,128,212Zm49.62-52.4a52,52,0,0,1-34,34,12.2,12.2,0,0,1-3.6.55,12,12,0,0,1-3.6-23.45,28,28,0,0,0,18.32-18.32,12,12,0,0,1,22.9,7.2Z"/></svg></span><strong>コンクリートを打つ</strong><p>ポンプ車で一気に流す。</p></li>
+        <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,111.51l-96-96a12,12,0,0,0-17,0l-96,96A12,12,0,0,0,32,132H68v4a12,12,0,0,0,12,12h96a12,12,0,0,0,12-12v-4h36a12,12,0,0,0,8.49-20.49ZM176,108a12,12,0,0,0-12,12v4H92v-4a12,12,0,0,0-12-12H61l67-67,67,67Zm12,108a12,12,0,0,1-12,12H80a12,12,0,0,1,0-24h96A12,12,0,0,1,188,216Zm0-40a12,12,0,0,1-12,12H80a12,12,0,0,1,0-24h96A12,12,0,0,1,188,176Z"/></svg></span><strong>固まったら上の階へ</strong><p>型枠を外して次へ。</p></li>
+      </ol>
+    </div>
+    <aside class="memo">
+      <p class="en">Count it</p>
+      <h4>いま、何階まで上がっている？</h4>
+      <div class="ans"><i></i>階</div>
+      <p>外から数えて書いてみよう。完成したとき、今日の階数を思い出せます。</p>
+    </aside>
+  </div>
+  <p class="small" style="position:absolute;left:16mm;bottom:15mm">写真はイメージです。工程は一般的な鉄筋コンクリート造の流れを示しています。</p>
+  <div class="folio"><span>How a Building Rises</span><b>04</b></div>
+</section>
+
+<!-- 5. 現場で探そう -->
+<section class="page hunt">
+  <div class="pad">
+    <h2>現場で、<b>いくつ</b>見つかる？</h2>
+    <p class="lead">歩きながら探して、見つけたら右上の四角にチェック。工事の進み具合によっては、今日は見られないものもあります。</p>
+    <ul class="bingo">
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,76H111.42L90.73,34.63A12,12,0,0,0,80,28H48A12,12,0,0,0,36,40V76H24a12,12,0,0,0,0,24H36V204H24a12,12,0,0,0,0,24H128a12,12,0,0,0,0-24H116V100h88v80H192v-4a12,12,0,0,0-24,0v8a20,20,0,0,0,20,20h20a20,20,0,0,0,20-20V100h12a12,12,0,0,0,0-24ZM60,52H72.58l12,24H60Zm0,152V164H92v40Zm32-64H60V100H92Z"/></svg></span><strong>タワークレーン</strong><p>鉄筋や型枠を上の階へ吊り上げる。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M219.27,211.9,168.77,73l7.63-21H184a12,12,0,0,0,0-24H88a12,12,0,0,0-1.11,23.94l-58.16,160a12,12,0,0,0,7.17,15.37A11.83,11.83,0,0,0,40,228a12,12,0,0,0,11.28-7.9L60,196H98.5l-5.78,15.9a12,12,0,0,0,7.18,15.37,11.79,11.79,0,0,0,4.1.73,12,12,0,0,0,11.28-7.9L132.77,172h46.46l17.49,48.1A12,12,0,0,0,208,228a11.83,11.83,0,0,0,4.1-.73A12,12,0,0,0,219.27,211.9ZM124.69,124H86.22L95,100h38.46Zm17.45-48H103.68l8.73-24h38.46ZM68.77,172l8.73-24H116l-8.73,24Zm72.73-24L156,108.11,170.5,148Z"/></svg></span><strong>足場</strong><p>建物を囲む作業用の通路。とび職人が組む。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,44H40A20,20,0,0,0,20,64V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V64A20,20,0,0,0,216,44ZM108,140V116h40v24Zm40,24v24H108V164ZM44,116H84v24H44Zm64-24V68h40V92Zm64,24h40v24H172Zm40-24H172V68h40ZM84,68V92H44V68ZM44,164H84v24H44Zm128,24V164h40v24Z"/></svg></span><strong>鉄筋</strong><p>太さと間隔は、図面で1本ずつ決まっている。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,44H32A12,12,0,0,0,20,56V200a12,12,0,0,0,12,12H224a12,12,0,0,0,12-12V56A12,12,0,0,0,224,44ZM92,140V116h72v24Zm-48,0V116H68v24Zm144-24h24v24H188Zm24-24H140V68h72ZM116,68V92H44V68ZM44,164h72v24H44Zm96,24V164h72v24Z"/></svg></span><strong>型枠</strong><p>コンクリートを流し込む木の型。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,148.4V136a100.41,100.41,0,0,0-64-93.3V40a20,20,0,0,0-20-20H112A20,20,0,0,0,92,40v2.7A100.41,100.41,0,0,0,28,136v12.4A20,20,0,0,0,12,168v24a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V168A20,20,0,0,0,228,148.4ZM204,136v12H164V69.07A76.35,76.35,0,0,1,204,136ZM140,44V148H116V44ZM92,69.07V148H52V136A76.35,76.35,0,0,1,92,69.07ZM220,188H36V172H220Z"/></svg></span><strong>現場監督</strong><p>工事全体を指揮する人。どこにいるか探そう。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M255.14,115.54l-14-35A19.89,19.89,0,0,0,222.58,68H196V64a12,12,0,0,0-12-12H32A20,20,0,0,0,12,72V184a20,20,0,0,0,20,20H46.06a36,36,0,0,0,67.88,0h44.12a36,36,0,0,0,67.88,0H236a20,20,0,0,0,20-20V120A21.7,21.7,0,0,0,255.14,115.54ZM196,92h23.88l6.4,16H196ZM80,204a12,12,0,1,1,12-12A12,12,0,0,1,80,204Zm92-41.92A36.32,36.32,0,0,0,158.06,180H113.94a36,36,0,0,0-67.88,0H36V140H172ZM172,116H36V76H172Zm20,88a12,12,0,1,1,12-12A12,12,0,0,1,192,204Zm40-24h-6.06A36.09,36.09,0,0,0,196,156.23V132h36Z"/></svg></span><strong>ポンプ車・ミキサー車</strong><p>生コンクリートを運び、上の階まで送る。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240.26,186.1,152.81,34.23h0a28.74,28.74,0,0,0-49.62,0L15.74,186.1a27.45,27.45,0,0,0,0,27.71A28.31,28.31,0,0,0,40.55,228h174.9a28.31,28.31,0,0,0,24.79-14.19A27.45,27.45,0,0,0,240.26,186.1Zm-20.8,15.7a4.46,4.46,0,0,1-4,2.2H40.55a4.46,4.46,0,0,1-4-2.2,3.56,3.56,0,0,1,0-3.73L124,46.2a4.77,4.77,0,0,1,8,0l87.44,151.87A3.56,3.56,0,0,1,219.46,201.8ZM116,136V104a12,12,0,0,1,24,0v32a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,176Z"/></svg></span><strong>安全掲示板</strong><p>今日の作業と危険なポイントが書いてある。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,116h-4.72A100.21,100.21,0,0,0,140,28.72V24a12,12,0,0,0-24,0v4.72A100.21,100.21,0,0,0,28.72,116H24a12,12,0,0,0,0,24h4.72A100.21,100.21,0,0,0,116,227.28V232a12,12,0,0,0,24,0v-4.72A100.21,100.21,0,0,0,227.28,140H232a12,12,0,0,0,0-24Zm-92,87v-3a12,12,0,0,0-24,0v3a76.15,76.15,0,0,1-63-63h3a12,12,0,0,0,0-24H53a76.15,76.15,0,0,1,63-63v3a12,12,0,0,0,24,0V53a76.15,76.15,0,0,1,63,63h-3a12,12,0,0,0,0,24h3A76.15,76.15,0,0,1,140,203ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z"/></svg></span><strong>墨（すみ）</strong><p>床や壁に引かれた基準の線。</p></li>
+      <li><span class="chk"></span><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,20H64A28,28,0,0,0,36,48V208a28,28,0,0,0,28,28H192a28,28,0,0,0,28-28V48A28,28,0,0,0,192,20ZM60,84H196v88H60Zm4-40H192a4,4,0,0,1,4,4V60H60V48A4,4,0,0,1,64,44ZM192,212H64a4,4,0,0,1-4-4V196H196v12A4,4,0,0,1,192,212Z"/></svg></span><strong>タブレット</strong><p>図面や写真を現場で確認する道具。</p></li>
+    </ul>
+
+    <div class="dict">
+      <h3>現場ことば <span class="en">Site Words</span></h3>
+      <dl>
+        <div><dt>躯体<small>くたい</small></dt><dd>柱、梁、床、壁。建物を支える骨組み。</dd></div>
+        <div><dt>配筋<small>はいきん</small></dt><dd>図面どおりに鉄筋を並べて組むこと。</dd></div>
+        <div><dt>打設<small>だせつ</small></dt><dd>型枠にコンクリートを流し込むこと。</dd></div>
+        <div><dt>養生<small>ようじょう</small></dt><dd>固まるまで守ること。傷つかないよう覆うこと。</dd></div>
+        <div><dt>墨出し<small>すみだし</small></dt><dd>柱や壁の位置を、床に実寸で書くこと。</dd></div>
+        <div><dt>KY活動<small>ケーワイ</small></dt><dd>危険予知。作業の前に危ない点を話し合う。</dd></div>
+      </dl>
+    </div>
+
+    <aside class="q">
+      <h3>聞きたいこと <span class="en">Memo</span></h3>
+      <p>質問タイムの前に書いておこう。</p>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </aside>
+  </div>
+  <div class="folio"><span>Site Checklist</span><b>05</b></div>
+</section>
+
+<!-- 6. 業界のいま -->
+<section class="page now">
+  <div class="photo a"><img src="images/drone.jpg" alt="建設現場でドローンを操縦する技術者"></div>
+  <div class="head">
+    <h2>建設は、<br><b>変わっている</b><br>途中だ。</h2>
+    <p>きつい、休めない。そう言われた業界は、いま人も道具も働き方も入れ替わっています。これから入る世代が、主役になる時期です。</p>
+  </div>
+  <div class="facts">
+    <div class="fact">
+      <p class="k">人</p>
+      <div class="big"><span>約</span><span class="num">1</span><span>割しかいない、<br>29歳以下。</span></div>
+      <p>建設業で働く人の約3人に1人が55歳以上。若い技術者はどの会社でも足りていません。早く任され、早く育つ理由です。</p>
+    </div>
+    <div class="fact">
+      <p class="k">働き方</p>
+      <div class="big"><span class="num">2024</span><span>年4月、<br>残業に上限。</span></div>
+      <p>建設業にも時間外労働の上限規制が適用されました。週休2日で進める現場が、公共工事を中心に広がっています。</p>
+    </div>
+  </div>
+  <div class="photo b"><img src="images/manager.jpg" alt="タブレットを持つ若い現場監督"></div>
+  <div class="tech">
+    <h3>道具も変わった。</h3>
+    <ul>
+      <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M42.06,109.94a48,48,0,1,1,67.88-67.88A12,12,0,0,1,93,59,24,24,0,1,0,59,93a12,12,0,1,1-17,17ZM163,59A24,24,0,1,1,197,93a12,12,0,1,0,17,17,48,48,0,1,0-67.88-67.88,12,12,0,0,0,17,17Zm33.94,87a12,12,0,0,0,0,17A24,24,0,1,1,163,197a12,12,0,0,0-17,17,48,48,0,1,0,67.88-67.88A12,12,0,0,0,197,146.06ZM93,197A24,24,0,1,1,59,163a12,12,0,0,0-17-17,48,48,0,1,0,67.88,67.88,12,12,0,1,0-17-17Zm71-88V147l24.49,24.48a12,12,0,0,1-17,17L147,164H109L84.49,188.49a12,12,0,0,1-17-17L92,147V109L67.51,84.49a12,12,0,0,1,17-17L109,92H147l24.48-24.49a12,12,0,0,1,17,17Zm-48,31h24V116H116Z"/></svg></span><div><strong>ドローン</strong><p>上空から現場を撮影し、進み具合の記録や測量に使う。</p></div></li>
+      <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M192,20H64A28,28,0,0,0,36,48V208a28,28,0,0,0,28,28H192a28,28,0,0,0,28-28V48A28,28,0,0,0,192,20ZM60,84H196v88H60Zm4-40H192a4,4,0,0,1,4,4V60H60V48A4,4,0,0,1,64,44ZM192,212H64a4,4,0,0,1-4-4V196H196v12A4,4,0,0,1,192,212Z"/></svg></span><div><strong>タブレット</strong><p>図面、写真、検査記録を現場で確認。紙の束を持ち歩かない。</p></div></li>
+      <li><span class="icon"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,128,115.4,56,76ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l72-39.4v76.65Z"/></svg></span><div><strong>BIM（ビム）</strong><p>建物を3Dモデルでつくり、ぶつかる所を建てる前に見つける。</p></div></li>
+    </ul>
+  </div>
+  <p class="small src">年齢構成は総務省「労働力調査」をもとにした国土交通省の公表資料による。写真はイメージです。</p>
+  <div class="folio"><span>Industry Now</span><b>06</b></div>
+</section>
+
+<!-- 7. 仕事と進路 -->
+<section class="page career">
+  <div class="grid-bg"></div>
+  <div class="pad">
+    <h2>現場を動かすのは、<br><b>どんな人？</b></h2>
+    <p class="lead">ひとつの建物に、何十もの職種が関わります。今日会った人が、どれに当たるか考えてみてください。</p>
+
+    <div class="roles">
+      <div class="kantoku">
+        <p class="en">Site Manager</p>
+        <h3>施工管理（現場監督）</h3>
+        <p>自分の手で鉄筋は組みません。人と資材と時間を動かし、図面を本物の建物にする仕事です。西中洲樋口建設の技術職はここ。</p>
+        <ul>
+          <li><strong>品質</strong><span>図面どおりにできているか</span></li>
+          <li><strong>工程</strong><span>予定どおりに進んでいるか</span></li>
+          <li><strong>安全</strong><span>誰もケガをしないか</span></li>
+          <li><strong>原価</strong><span>予算の中に収まっているか</span></li>
+        </ul>
+      </div>
+      <ul class="others">
+        <li><strong>職人（技能者）</strong><p>とび、鉄筋、型枠大工、左官、内装。自分の技術で形にする。</p></li>
+        <li><strong>設計</strong><p>間取り、構造、設備を考え、図面を描く。</p></li>
+        <li><strong>設備・電気</strong><p>水、空気、電気。建物を使えるようにする。</p></li>
+        <li><strong>積算・事務</strong><p>工事にいくらかかるかを計算し、現場を支える。</p></li>
+      </ul>
+    </div>
+
+    <div class="road">
+      <h3>国家資格は、<b>17歳</b>から挑戦できる。</h3>
+      <p>施工管理技士は、現場を任されるための国家資格です。最初の一歩は高校在学中に踏み出せます。</p>
+      <ol>
+        <li><p class="age">17<small>歳から</small></p><strong>2級 第一次検定</strong><p>合格すると「2級建築施工管理技士補」。</p></li>
+        <li><p class="age">19<small>歳から</small></p><strong>1級 第一次検定</strong><p>合格すると「1級建築施工管理技士補」。</p></li>
+        <li><p class="age">+<small>実務経験</small></p><strong>2級 建築施工管理技士</strong><p>現場で経験を積み、第二次検定に合格。</p></li>
+        <li><p class="age">+<small>実務経験</small></p><strong>1級 建築施工管理技士</strong><p>今日のような大きな現場の責任者を任される。</p></li>
+      </ol>
+      <p class="small">年齢は受検する年度末時点。受検資格や必要な実務経験の年数は変わることがあります。最新の受検案内を確認してください。</p>
+    </div>
+  </div>
+  <div class="folio"><span>Jobs and Career</span><b>07</b></div>
+</section>
+
+<!-- 8. 会社 -->
+<section class="page co">
+  <div class="photo"><img src="images/team.jpg" alt="建設中の建物の屋上に並ぶ若い技術者たち"></div>
+  <div class="head">
+    <p class="en">Nishinakasu Higuchi Kensetsu</p>
+    <h2>本物の技術が、<br>君をプロにする。</h2>
+  </div>
+  <div class="body">
+    <div>
+      <p>西中洲樋口建設は、1969年に福岡で創業した建設会社です。学校、公共施設、今日の市営住宅。福岡の人が毎日使う建物を、公共工事を中心につくり続けています。</p>
+      <ul class="env">
+        <li><strong><span class="num">8:00-17:00</span></strong><p>勤務時間。休憩60分。</p></li>
+        <li><strong>週休2日、土日祝休み</strong><p>会社カレンダーによる。夏季、年末年始休暇あり。</p></li>
+        <li><strong>県外への転勤なし</strong><p>現場は主に福岡市内と近郊。直行直帰が基本。</p></li>
+        <li><strong>月1回の若手勉強会</strong><p>現場の疑問を、ベテランに直接聞ける。</p></li>
+        <li><strong>入社後に講習を受講</strong><p>ドローン講習、フルハーネス講習など。その後に現場へ。</p></li>
+        <li><strong>資格手当あり</strong><p>作業着、PC、社用携帯は会社から貸与。</p></li>
+      </ul>
+      <div class="want">
+        <h3>こんな人を待っています</h3>
+        <ul>
+          <li>素直に学び、成長する意欲のある人</li>
+          <li>誠実で、チームワークを大切にできる人</li>
+          <li>福岡の街づくりに、前向きに関わりたい人</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <aside class="qr">
+        <p class="en">Recruit Site</p>
+        <h3>先輩の話を、<br>読んでみる。</h3>
+        <div class="code"><svg role="img" aria-label="採用サイトのQRコード" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#1A2330" d="M0 0.5h7m5 0h4m3 0h2m1 0h7M0 1.5h1m5 0h1m3 0h2m1 0h4m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h4m2 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h6m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h2m6 0h1m1 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m4 0h1m1 0h1m2 0h1M0 8.5h1m1 0h5m3 0h2m4 0h2m4 0h5M0 9.5h1m2 0h1m4 0h1m2 0h5m3 0h6m3 0h1M2 10.5h1m2 0h3m1 0h1m1 0h6m3 0h1m2 0h2M1 11.5h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1M0 12.5h1m1 0h2m1 0h2m4 0h2m1 0h2m1 0h2m6 0h2M0 13.5h4m3 0h1m2 0h3m2 0h6m1 0h3m3 0h1M0 14.5h1m1 0h1m2 0h2m1 0h2m1 0h2m4 0h1m6 0h3M1 15.5h2m4 0h1m2 0h3m1 0h1m1 0h1m1 0h2m7 0h1M5 16.5h4m7 0h2m2 0h1m4 0h2M0 17.5h2m3 0h1m1 0h1m1 0h3m1 0h3m2 0h7m1 0h1m1 0h1M0 18.5h1m1 0h2m1 0h2m2 0h1m1 0h8m1 0h2m1 0h2m1 0h1M0 19.5h1m2 0h3m2 0h6m1 0h1m4 0h1m1 0h2m3 0h1M0 20.5h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h6m1 0h3M8 21.5h1m1 0h2m3 0h4m1 0h1m3 0h5M0 22.5h7m3 0h1m6 0h1m1 0h2m1 0h1m1 0h3M0 23.5h1m5 0h1m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m3 0h1m2 0h2M0 24.5h1m1 0h3m1 0h1m1 0h3m6 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h3m5 0h2M0 26.5h1m1 0h3m1 0h1m1 0h1m3 0h5m3 0h3m1 0h4M0 27.5h1m5 0h1m2 0h3m4 0h1m3 0h3m2 0h1m1 0h1M0 28.5h7m1 0h1m1 0h1m2 0h1m3 0h3m1 0h1m1 0h1m2 0h1"/></svg>
+</div>
+        <p>社員インタビュー、募集要項はこちら。</p>
+        <p class="url">n-higuchi-recruit.com</p>
+      </aside>
+      <p class="sns"><b>INSTAGRAM</b>@nisinakasu<br><b>X</b>@n_higuchi1969<br><b>YOUTUBE</b>@nhct_1969</p>
+    </div>
+  </div>
+  <div class="foot">
+    <div><strong>株式会社 西中洲樋口建設</strong><p>福岡市中央区西中洲12番13号</p></div>
+    <p>今日はありがとうございました。<br>2027年11月、完成した姿も見に来てください。</p>
+  </div>
+  <div class="band stripe"></div>
+</section>
+
+</body>
+</html>
