@@ -10,8 +10,10 @@
 使い方:
     python3 scripts/split_line_stamps.py <入力画像> <出力ディレクトリ> [--grid 8x5] [--emoji]
 
-    --grid  格子の列数x行数（省略時は 4x4）
-    --emoji 絵文字サイズ(180x180)で書き出す。ファイル名も3桁の連番になる
+    --grid    格子の列数x行数（省略時は 4x4）
+    --emoji   絵文字サイズ(180x180)で書き出す。ファイル名も3桁の連番になる
+    --uniform 隙間を探さず等分で区切る。コマが縁まで詰まっているシート用
+    --cut-at-grid 隣のコマと地続きになった絵を、丸ごと渡さずに区切りで分ける
 """
 import sys
 from pathlib import Path
@@ -30,6 +32,8 @@ GAP_RATIOS = (0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.18)
 MIN_GAP_RATIO = 0.03   # コマ1つ分の何割以上の幅があれば区切りとみなすか
 MIN_SPAN, MAX_SPAN = 0.6, 1.6  # コマ1つ分に対して許すコマ幅の範囲
 REASSIGN_FACTOR = 2    # 隣のキャラクターがこの倍率より近いときだけ持ち主を移す
+STRADDLE_SHARE = 0.25  # 2番目のコマの取り分がこの割合を超える成分は区切りで分ける
+STRADDLE_MIN = 2000    # ただし2番目の取り分がこの画素数に満たなければ分けない
 
 
 def thin_runs(occupancy, threshold):
@@ -184,20 +188,30 @@ def box_gap(a, b):
     return np.hypot(dx, dy)
 
 
-def grid_cells(mask, cols, rows):
+def even_cuts(length, divisions):
+    """等分した区切り位置。コマが縁まで詰まっていて隙間を探せないとき用。"""
+    return [round(length * i / divisions) for i in range(1, divisions)]
+
+
+def grid_cells(mask, cols, rows, uniform=False):
     """各コマの矩形 (行の範囲, 列の範囲) を並べて返す。
 
     列の区切りは行ごとに検出する。1枚絵によっては行ごとに横位置が
     少しずつずれていて、全体で投影すると区切りが埋まってしまうため。
     """
+    height, width = mask.shape
+    if uniform:
+        return [(row, col)
+                for row in bounds(even_cuts(height, rows), height)
+                for col in bounds(even_cuts(width, cols), width)]
     cells = []
-    for row in bounds(grid_cuts(mask, 1, rows), mask.shape[0]):
+    for row in bounds(grid_cuts(mask, 1, rows), height):
         band = mask[row[0]:row[1]]
-        cells.extend((row, col) for col in bounds(grid_cuts(band, 0, cols), mask.shape[1]))
+        cells.extend((row, col) for col in bounds(grid_cuts(band, 0, cols), width))
     return cells
 
 
-def owners(mask, cells):
+def owners(mask, cells, split_straddling=False):
     """各画素が「どのセルのものか」を表す配列を返す。
 
     基本はコマの矩形どおりに割り当てる。ただしコマの間に置かれた音符や
@@ -241,7 +255,16 @@ def owners(mask, cells):
         if box_gap(boxes[label], boxes[bodies[nearest]]) * REASSIGN_FACTOR < own:
             owner_of_label[label] = nearest
 
-    return np.where(mask, owner_of_label[labels], -1)
+    owner = np.where(mask, owner_of_label[labels], -1)
+    if split_straddling:
+        # 取り残した背景などで隣のコマと地続きになった成分は、
+        # 丸ごと渡さずに区切り位置で分ける
+        ranked = np.sort(sizes, axis=1)
+        straddling = ((ranked[:, -2] >= ranked[:, -1] * STRADDLE_SHARE)
+                      & (ranked[:, -2] >= STRADDLE_MIN))
+        at_cell = straddling[labels] & mask & (cell_of_pixel >= 0)
+        owner = np.where(at_cell, cell_of_pixel, owner)
+    return owner
 
 
 def bounds(cuts, length):
@@ -283,13 +306,15 @@ def centered(image, size):
     return canvas
 
 
-def split(src_path, out_dir, grid, emoji):
+def split(src_path, out_dir, grid, emoji, uniform=False, cut_at_grid=False):
     cols, rows = grid
     image = Image.open(src_path).convert("RGBA")
     mask = np.array(image)[:, :, 3] > ALPHA_THRESHOLD
 
-    cells = grid_cells(mask, cols, rows)
-    owner = owners(mask, cells)
+    cells = grid_cells(mask, cols, rows, uniform)
+    owner = owners(mask, cells, cut_at_grid)
+    if any(not (owner == i).any() for i in range(len(cells))):
+        owner = owners(mask, cells, split_straddling=True)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     results = []
@@ -315,11 +340,15 @@ def split(src_path, out_dir, grid, emoji):
 
 
 def parse_args(argv):
-    grid, emoji, positional = (4, 4), False, []
+    grid, emoji, uniform, cut_at_grid, positional = (4, 4), False, False, False, []
     it = iter(argv)
     for arg in it:
         if arg == "--emoji":
             emoji = True
+        elif arg == "--uniform":
+            uniform = True
+        elif arg == "--cut-at-grid":
+            cut_at_grid = True
         elif arg == "--grid":
             cols, _, rows = next(it, "").partition("x")
             if not (cols.isdigit() and rows.isdigit()):
@@ -329,12 +358,12 @@ def parse_args(argv):
             positional.append(arg)
     if len(positional) != 2:
         raise SystemExit(__doc__)
-    return Path(positional[0]), Path(positional[1]), grid, emoji
+    return Path(positional[0]), Path(positional[1]), grid, emoji, uniform, cut_at_grid
 
 
 def main():
-    src, out_dir, grid, emoji = parse_args(sys.argv[1:])
-    for path, size in split(src, out_dir, grid, emoji):
+    src, out_dir, grid, emoji, uniform, cut_at_grid = parse_args(sys.argv[1:])
+    for path, size in split(src, out_dir, grid, emoji, uniform, cut_at_grid):
         print(f"{path}\t{size[0]}x{size[1]}")
 
 

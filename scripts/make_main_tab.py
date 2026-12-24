@@ -16,6 +16,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from split_line_stamps import label_components
+
 MAIN_SIZE = (240, 240)
 TAB_SIZE = (96, 74)
 MAIN_MARGIN = 10
@@ -25,6 +28,7 @@ MIN_GAP = 1          # 文字とイラストを分ける帯の最小の高さ(px
 SPARSE_RATIO = 0.05  # 幅のこの割合以下しか埋まっていない行は「帯」とみなす
 SEARCH_RATIO = 0.45  # 上から何割の範囲で帯を探すか
 FALLBACK_RATIO = 0.15  # 空の帯で見つからないときに使うゆるい閾値
+WHOLE_RATIO = 0.9    # 一番大きなかたまりがこの割合を超えるなら絵全体が一続き
 
 
 def band_cut(density, width, ratio):
@@ -45,12 +49,31 @@ def band_cut(density, width, ratio):
     return cut
 
 
+def largest_part(image):
+    """一番大きなかたまり（＝イラスト本体）の高さに切り詰める。
+
+    セリフとイラストの間に帯がなくても、両者が離れていれば別のかたまりに
+    なる。かたまりが1つしかない（セリフが絵に繋がっている）絵では、
+    切りようがないので全体を返す。
+    """
+    mask = np.array(image)[:, :, 3] > ALPHA_THRESHOLD
+    labels = label_components(mask)
+    counts = np.bincount(labels.ravel())
+    counts[0] = 0
+    biggest = int(counts.argmax())
+    if counts[biggest] > mask.sum() * WHOLE_RATIO:
+        return image
+    rows = np.flatnonzero((labels == biggest).any(axis=1))
+    return image.crop((0, int(rows[0]), image.width, int(rows[-1]) + 1))
+
+
 def illustration(image):
     """セリフを除いたイラスト部分を返す（境目が見つからなければ全体）。
 
     セリフとイラストの間には、装飾（ハートや効果線）がわずかに掛かるだけの
     薄い行が並ぶ。まず完全に近い空白で探し、装飾が濃く掛かっていて
-    見つからない場合はゆるい閾値でもう一度探す。
+    見つからない場合はゆるい閾値でもう一度探し、それでも駄目なら
+    かたまりの大きさで分ける。
     """
     density = (np.array(image)[:, :, 3] > ALPHA_THRESHOLD).sum(axis=1)
     band = density[: int(len(density) * SEARCH_RATIO)]
@@ -58,7 +81,9 @@ def illustration(image):
     cut = band_cut(band, image.width, SPARSE_RATIO)
     if cut is None:
         cut = band_cut(band, image.width, FALLBACK_RATIO)
-    return image.crop((0, cut, image.width, image.height)) if cut else image
+    if cut:
+        return image.crop((0, cut, image.width, image.height))
+    return largest_part(image)
 
 
 def contain(image, size, margin):
