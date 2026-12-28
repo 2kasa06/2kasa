@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヒーくんSNS投稿まとめ</title>
+<meta name="claude:search" content="会社のマスコット、ふくろうのヒーくんのSNS投稿をまとめたページ。投稿ごとに画像や動画と、Instagram用・X用の文章が並び、ボタンで文章をコピーできる。紺と白を基調にした実務向けの一覧。投稿素材集、キャプション置き場。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* layout: 上に目次の帯、その下に投稿が縦に並ぶ。1投稿=左に画像・動画、右にコピーできる文章 */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#17243a; --muted:#5d6878; --line:#d6dae0;
+  --navy:#1e3c68; --navy-ink:#ffffff; --beak:#c97a12;
+  --ok:#1f7a4d; --ok-bg:#e3f3ea; --wait:#7a5a12; --wait-bg:#fbf1d6;
+  --font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161f; --surface:#1a2230; --ink:#e8ecf2; --muted:#9aa6b6; --line:#313c4d;
+    --navy:#8fb2e6; --navy-ink:#0f1722; --beak:#f0b04a;
+    --ok:#6fd3a0; --ok-bg:#173326; --wait:#f0cf7a; --wait-bg:#3a3017; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161f; --surface:#1a2230; --ink:#e8ecf2; --muted:#9aa6b6; --line:#313c4d;
+  --navy:#8fb2e6; --navy-ink:#0f1722; --beak:#f0b04a;
+  --ok:#6fd3a0; --ok-bg:#173326; --wait:#f0cf7a; --wait-bg:#3a3017; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 80px;display:flex;flex-direction:column;gap:24px}
+h1{font-size:28px;font-weight:900;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:21px;font-weight:900;margin:0;line-height:1.4;text-wrap:balance}
+h3{font-size:15px;font-weight:700;margin:0;line-height:1.4}
+p{margin:0}
+.lead{color:var(--muted);max-width:40em}
+.head{display:flex;flex-direction:column;gap:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.toc a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.toc a:hover{border-color:var(--navy)}
+.no{font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:12px}
+.post-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pill{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.done{color:var(--ok);background:var(--ok-bg)}
+.pill.wait{color:var(--wait);background:var(--wait-bg)}
+.memo{color:var(--muted);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.media{display:flex;flex-direction:column;gap:12px;min-width:0}
+.media figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.media img{max-width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+.media figcaption{font-size:13px;color:var(--muted)}
+.video{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:var(--navy-ink);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn:focus-visible,.toc a:focus-visible{outline:3px solid var(--beak);outline-offset:2px}
+.texts{display:flex;flex-direction:column;gap:16px;min-width:0}
+.text{display:flex;flex-direction:column;gap:8px;min-width:0}
+.text-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.count{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
+pre{margin:0;font:inherit;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;max-width:38em}
+.foot{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>ヒーくんSNS投稿まとめ</h1>
+    <p class="lead">投稿ごとに、画像・動画と文章をまとめています。文章は「コピー」を押すと、そのまま貼り付けられます。画像は長押し（パソコンは右クリック）で保存できます。</p>
+  </header>
+  <nav aria-label="目次"><ul class="toc" id="toc"></ul></nav>
+  <main id="list" style="display:flex;flex-direction:column;gap:24px"></main>
+  <p class="foot">最終更新：2026年12月28日。動画のリンクは、URLを知っている人なら誰でも開けます。社外には共有しないでください。</p>
+</div>
+<script>
+const V='https://d2ol7oe51mr4n9.cloudfront.net/user_3IRhoOvKPvxGELS6Dz3ZqphjgPS/';
+const POSTS=[
+{id:'seisakuchu',title:'キャラクター制作中のお知らせ',status:'done',statusText:'投稿済み',
+ memo:'どちらか1枚、または2枚まとめて投稿。右手がグーの1枚目が公式デザインどおりです。',
+ images:[{src:'img/desk1.jpg',cap:'1枚目（横長の紙・右手がグー）'},{src:'img/desk2.jpg',cap:'2枚目（縦長の紙・右手がパー）'}],
+ texts:[{label:'Instagram用',body:`【お知らせ】
+会社のマスコットキャラクターができます！
+
+名前は「ヒーくん」です。
+
+西中洲樋口建設のことを、もっと身近に感じてもらいたい。
+そんな思いから、キャラクターづくりを始めました。
+
+ただいま、デザインを仕上げているところです。
+机の上で、少しずつ形になってきました。
+
+完成したら、建築現場のことや会社のことを
+ヒーくんと一緒にお届けしていきます。
+
+お披露目まで、もう少しお待ちください。
+これからどうぞよろしくお願いします。
+
+#西中洲樋口建設 #福岡 #建設会社 #建設業 #マスコットキャラクター #ヒーくん #制作中 #キャラクターデザイン`},
+ {label:'X用',x:true,body:`【お知らせ】
+会社のマスコットキャラクターができます！
+名前は「ヒーくん」です。
+
+ただいまデザインを仕上げているところです。
+完成したら、建築現場のことや会社のことをヒーくんと一緒にお届けします。
+
+お披露目まで、もう少しお待ちください。
+
+#西中洲樋口建設 #ヒーくん`}]},
+{id:'nenmatsu',title:'年末年始休業のお知らせ',status:'wait',statusText:'これから',
+ memo:'休みは12月29日（火）午後から1月4日（月）まで。「1月5日から営業」は確認が必要です。',
+ images:[{src:'img/nenmatsu.jpg',cap:'お知らせ画像（1080×1350）'}],
+ texts:[{label:'Instagram用',body:`【年末年始休業のお知らせ】
+
+いつも西中洲樋口建設をご覧いただき、ありがとうございます。
+
+誠に勝手ながら、下記の期間を年末年始の休業とさせていただきます。
+
+■ 休業期間
+12月29日（火）午後 〜 1月4日（月）
+
+1月5日（火）から、通常どおり営業いたします。
+
+休業中にいただいたお問い合わせは、1月5日（火）以降に順次お返事いたします。
+ご不便をおかけしますが、どうぞよろしくお願いいたします。
+
+今年も一年、ありがとうございました。
+みなさま、どうぞよいお年をお迎えください。
+
+#西中洲樋口建設 #福岡 #建設会社 #建設業 #年末年始休業 #お知らせ #ヒーくん`},
+ {label:'X用',x:true,body:`【年末年始休業のお知らせ】
+12月29日（火）午後から1月4日（月）まで、お休みをいただきます。
+1月5日（火）から通常どおり営業いたします。
+
+今年も一年、ありがとうございました。
+どうぞよいお年をお迎えください。
+
+#西中洲樋口建設 #年末年始休業`}]},
+{id:'jikoshokai',title:'ヒーくんの自己紹介動画',status:'wait',statusText:'これから',
+ memo:'25秒の動画。豆知識動画の第1回より前に投稿します。',
+ video:{href:V+'c86e3f4d-40c4-414c-9b6c-7333fd123d10.mp4',label:'自己紹介動画を開く',note:'別のタブで開きます。開いた画面から保存できます。'},
+ texts:[{label:'Instagram用',body:`はじめまして！ヒーくんです🦉
+
+このまえ「制作中」ってお知らせしてた、あのふくろうです。
+ついに完成しました！
+
+ふだんは、西中洲樋口建設の現場を見守ってます。
+
+これから、建築現場の豆知識をちょっとずつ紹介していくよ。
+「あの道具、何に使うの？」
+「現場の一日って、どんな感じ？」
+そんな、外からは見えない現場のひみつをお届けします。
+
+よかったらフォローして、いっしょに現場をのぞいてみてね。
+これからよろしくお願いします！
+
+#西中洲樋口建設 #ヒーくん #福岡 #建設会社 #建設業 #施工管理 #建築現場 #現場豆知識 #マスコットキャラクター #福岡採用`},
+ {label:'X用',x:true,body:`はじめまして！ヒーくんです🦉
+このまえ「制作中」ってお知らせしてた、あのふくろうです。ついに完成しました！
+
+これから、建築現場の豆知識をちょっとずつ紹介していくよ。
+まずは動画でごあいさつ。よろしくね！
+
+#西中洲樋口建設 #ヒーくん #建設業`},
+ {label:'YouTubeショートのタイトル',body:`はじめまして！ふくろうのヒーくんです｜西中洲樋口建設`}]},
+{id:'shinnen',title:'新年のあいさつ',status:'wait',statusText:'これから',
+ memo:'年明けに投稿。営業開始日は画像に入れていません。',
+ images:[{src:'img/shinnen.jpg',cap:'あいさつ画像（1080×1350）'}],
+ texts:[{label:'Instagram用',body:`あけましておめでとうございます！ヒーくんです🦉
+
+ふわふわの仲間たちと、新年をむかえました。
+
+今年も、建築現場の豆知識をたくさんお届けしていくよ。
+いっしょに現場をのぞいてみてね。
+
+2027年も、西中洲樋口建設とヒーくんを
+どうぞよろしくお願いします！
+
+#西中洲樋口建設 #ヒーくん #あけましておめでとうございます #謹賀新年 #2027 #福岡 #建設会社 #建設業`},
+ {label:'X用',x:true,body:`あけましておめでとうございます！ヒーくんです🦉
+ふわふわの仲間たちと新年をむかえました。
+
+今年も建築現場の豆知識をお届けしていくよ。
+2027年もどうぞよろしくお願いします！
+
+#西中洲樋口建設 #ヒーくん #謹賀新年`}]},
+{id:'mamechishiki',title:'建築現場の豆知識動画（全24回）',status:'wait',statusText:'文章はまだ',
+ memo:'動画とセリフは「ヒーくん動画チェック表」にまとめています。投稿用の文章は、まだ作っていません。',
+ video:{href:'https://claude.ai/artifact/XvXHNjerFGaQ1Pgx6iXts4',label:'ヒーくん動画チェック表を開く',note:'第1〜12回は確認済みの動画、第13〜24回は作り直し前の動画です。'},
+ texts:[]}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const xlen=s=>[...s].reduce((n,c)=>n+(c.charCodeAt(0)<0x100?0.5:1),0);
+document.getElementById('toc').innerHTML=POSTS.map((p,i)=>`<li><a href="#${p.id}"><span class="no">${i+1}</span>${esc(p.title)}</a></li>`).join('');
+document.getElementById('list').innerHTML=POSTS.map((p,i)=>`
+<section class="post" id="${p.id}" aria-labelledby="h-${p.id}">
+  <div class="post-head"><h2 id="h-${p.id}"><span class="no">${i+1}</span>　${esc(p.title)}</h2><span class="pill ${p.status}">${esc(p.statusText)}</span></div>
+  <p class="memo">${esc(p.memo)}</p>
+  <div class="cols">
+    <div class="media">
+      ${(p.images||[]).map(m=>`<figure><img src="${m.src}" alt="${esc(p.title)}：${esc(m.cap)}" loading="lazy" width="1080" height="1350"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')}
+      ${p.video?`<div class="video"><a class="btn" href="${p.video.href}" target="_blank" rel="noopener">${esc(p.video.label)}</a><p class="memo">${esc(p.video.note)}</p></div>`:''}
+    </div>
+    <div class="texts">
+      ${p.texts.map((t,j)=>`<div class="text"><div class="text-head"><h3>${esc(t.label)}${t.x?`<span class="count">約${Math.ceil(xlen(t.body))}文字／上限140</span>`:''}</h3><button class="btn ghost" type="button" data-copy="${i}-${j}">コピー</button></div><pre id="t-${i}-${j}">${esc(t.body)}</pre></div>`).join('')}
+    </div>
+  </div>
+</section>`).join('');
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]'); if(!b) return;
+  const [i,j]=b.dataset.copy.split('-').map(Number); const pre=document.getElementById(`t-${i}-${j}`);
+  let ok=false;
+  try{ await navigator.clipboard.writeText(POSTS[i].texts[j].body); ok=true }catch(_){
+    const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    try{ ok=document.execCommand('copy') }catch(_){}
+  }
+  b.textContent=ok?'コピーしました':'選択しました。長押しでコピー';
+  setTimeout(()=>{b.textContent='コピー'},2200);
+});
+</script>
+</body>
+</html>
