@@ -63,6 +63,10 @@ p{margin:0}
 .text-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .count{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px;font-variant-numeric:tabular-nums}
 pre{margin:0;font:inherit;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;max-width:38em}
+.eps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.eps li{display:flex;flex-direction:column;gap:8px;min-width:0}
+.eps img{max-width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+.ep-t{font-size:14px;font-weight:700;line-height:1.5;flex:1}
 .foot{color:var(--muted);font-size:14px}
 </style>
 </head>
@@ -141,7 +145,9 @@ const POSTS=[
 #西中洲樋口建設 #年末年始休業`}]},
 {id:'jikoshokai',title:'ヒーくんの自己紹介動画',status:'wait',statusText:'これから',
  memo:'25秒の動画。豆知識動画の第1回より前に投稿します。',
- video:{href:V+'c86e3f4d-40c4-414c-9b6c-7333fd123d10.mp4',label:'自己紹介動画を開く',note:'別のタブで開きます。開いた画面から保存できます。'},
+ images:[{src:'img/cover00.jpg',cap:'表紙の画像（1080×1920）',tall:true}],
+ video:{href:V+'9d3b3367-55e6-44f0-b2f5-77df1415732c.mp4',label:'表紙入りの動画を開く',note:'頭に0.8秒、題名の画面が入った版です。別のタブで開き、そこから保存できます。'},
+ video2:{href:V+'c86e3f4d-40c4-414c-9b6c-7333fd123d10.mp4',label:'表紙なしの動画を開く'},
  texts:[{label:'Instagram用',body:`はじめまして！ヒーくんです🦉
 
 このまえ「制作中」ってお知らせしてた、あのふくろうです。
@@ -190,8 +196,20 @@ const POSTS=[
 
 #西中洲樋口建設 #ヒーくん #謹賀新年`}]},
 {id:'mamechishiki',title:'建築現場の豆知識動画（全24回）',status:'wait',statusText:'文章はまだ',
- memo:'動画とセリフは「ヒーくん動画チェック表」にまとめています。投稿用の文章は、まだ作っていません。',
- video:{href:'https://claude.ai/artifact/XvXHNjerFGaQ1Pgx6iXts4',label:'ヒーくん動画チェック表を開く',note:'第1〜12回は確認済みの動画、第13〜24回は作り直し前の動画です。'},
+ memo:'第1〜12回は、題名の画面が頭に0.8秒入った動画です。セリフは「ヒーくん動画チェック表」にあります。投稿用の文章は、まだ作っていません。',
+ eps:[{no:1,title:'タワークレーンはどうやって高くなる？',img:'img/cover01.jpg',href:V+'bb1a2895-631f-4834-b105-8f43828d8dc9.mp4'},
+ {no:2,title:'現場の「ネコ」ってなんのこと？',img:'img/cover02.jpg',href:V+'c2644f44-25e9-4e24-9ebd-0bea906abe08.mp4'},
+ {no:3,title:'施工管理ってどんな仕事？',img:'img/cover03.jpg',href:V+'d6242fff-e33c-4bd6-9650-359440309b91.mp4'},
+ {no:4,title:'生コン車のドラムはなぜ回り続ける？',img:'img/cover04.jpg',href:V+'9b2a864b-6886-4c56-8ee6-d764ea74c295.mp4'},
+ {no:5,title:'現場の「ウマ」ってなんのこと？',img:'img/cover05.jpg',href:V+'4ab493c2-988e-4a9f-a44c-7c1f8b4d6abf.mp4'},
+ {no:6,title:'現場監督の1日をのぞいてみよう',img:'img/cover06.jpg',href:V+'5be15102-3f47-4320-a33e-1f01cd6949b8.mp4'},
+ {no:7,title:'現場を囲う白い壁はなんのため？',img:'img/cover07.jpg',href:V+'f5279575-61bd-441f-bd03-67ab8b9612bb.mp4'},
+ {no:8,title:'現場の「トンボ」ってなんのこと？',img:'img/cover08.jpg',href:V+'1691ae9a-ebf6-4770-93b3-995334be0257.mp4'},
+ {no:9,title:'ビル1棟に関わる職人は何種類？',img:'img/cover09.jpg',href:V+'09320e8b-6e20-4f54-b9f1-9cafb4ff2eb8.mp4'},
+ {no:10,title:'コンクリートになぜ鉄筋を入れる？',img:'img/cover10.jpg',href:V+'e42cf697-89a0-4b38-ae71-985e07802b73.mp4'},
+ {no:11,title:'現場の「ばか棒」ってなんのこと？',img:'img/cover11.jpg',href:V+'46c4b677-e41f-4bf4-b2f4-b8e794ae7d82.mp4'},
+ {no:12,title:'鳶職はなにがすごい？',img:'img/cover12.jpg',href:V+'bbcfcb76-7b4b-42d1-8314-9fd11820e903.mp4'}],
+ video:{href:'https://claude.ai/artifact/XvXHNjerFGaQ1Pgx6iXts4',label:'ヒーくん動画チェック表を開く',note:'セリフの確認と、第13〜24回（作り直し前）の動画はこちら。'},
  texts:[]}
 ];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -203,13 +221,14 @@ document.getElementById('list').innerHTML=POSTS.map((p,i)=>`
   <p class="memo">${esc(p.memo)}</p>
   <div class="cols">
     <div class="media">
-      ${(p.images||[]).map(m=>`<figure><img src="${m.src}" alt="${esc(p.title)}：${esc(m.cap)}" loading="lazy" width="1080" height="1350"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')}
-      ${p.video?`<div class="video"><a class="btn" href="${p.video.href}" target="_blank" rel="noopener">${esc(p.video.label)}</a><p class="memo">${esc(p.video.note)}</p></div>`:''}
+      ${(p.images||[]).map(m=>`<figure><img src="${m.src}" alt="${esc(p.title)}：${esc(m.cap)}" loading="lazy" width="1080" height="${m.tall?1920:1350}"><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')}
+      ${p.video?`<div class="video"><a class="btn" href="${p.video.href}" target="_blank" rel="noopener">${esc(p.video.label)}</a><p class="memo">${esc(p.video.note)}</p>${p.video2?`<a class="btn ghost" href="${p.video2.href}" target="_blank" rel="noopener">${esc(p.video2.label)}</a>`:''}</div>`:''}
     </div>
     <div class="texts">
       ${p.texts.map((t,j)=>`<div class="text"><div class="text-head"><h3>${esc(t.label)}${t.x?`<span class="count">約${Math.ceil(xlen(t.body))}文字／上限140</span>`:''}</h3><button class="btn ghost" type="button" data-copy="${i}-${j}">コピー</button></div><pre id="t-${i}-${j}">${esc(t.body)}</pre></div>`).join('')}
     </div>
   </div>
+  ${p.eps?`<ul class="eps">${p.eps.map(e=>`<li><img src="${e.img}" alt="第${e.no}回の表紙：${esc(e.title)}" loading="lazy" width="1080" height="1920"><p class="ep-t"><span class="no">#${String(e.no).padStart(2,'0')}</span> ${esc(e.title)}</p><a class="btn" href="${e.href}" target="_blank" rel="noopener">動画を開く</a></li>`).join('')}</ul>`:''}
 </section>`).join('');
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-copy]'); if(!b) return;
