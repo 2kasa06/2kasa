@@ -32,16 +32,21 @@ if ( ! $bp_pages ) {
 				$bp_range   = $bp_range ? $bp_range : get_the_title( $bp_page );
 				$bp_en      = get_post_meta( $bp_page->ID, 'bp_age_en', true );
 				$bp_concept = get_post_meta( $bp_page->ID, 'bp_age_tagline', true );
+				$bp_door    = bp_door_label( $bp_range );
+				$bp_words   = bp_age_keywords( $bp_page );
 				?>
 				<a class="age-card reveal" href="<?php echo esc_url( get_permalink( $bp_page ) ); ?>"
 					style="transition-delay:<?php echo (int) ( $bp_index * 100 ); ?>ms;">
-					<img src="<?php echo esc_url( bp_age_image_url( $bp_page->ID ) ); ?>" alt="<?php echo esc_attr( $bp_range ); ?>" loading="lazy" />
+					<img src="<?php echo esc_url( bp_age_image_url( $bp_page->ID ) ); ?>" alt="<?php echo esc_attr( $bp_door ); ?>" loading="lazy" />
 					<span class="age-card__veil" aria-hidden="true"></span>
 					<span class="age-card__body">
 						<?php if ( $bp_en ) : ?>
 							<span class="age-card__en"><?php echo esc_html( $bp_en ); ?></span>
 						<?php endif; ?>
-						<span class="age-card__range"><?php echo esc_html( $bp_range ); ?></span>
+						<span class="age-card__range"><?php echo esc_html( $bp_door ); ?></span>
+						<?php if ( $bp_words ) : ?>
+							<span class="age-card__scenes"><?php echo esc_html( implode( '・', $bp_words ) ); ?></span>
+						<?php endif; ?>
 						<?php if ( $bp_concept ) : ?>
 							<span class="age-card__concept"><?php echo esc_html( $bp_concept ); ?></span>
 						<?php endif; ?>

@@ -3,7 +3,7 @@ Theme Name: TotalBeautySchool Evea
 Theme URI: https://github.com/2kasa06/2kasa
 Author: TotalBeautySchool Evea
 Description: 「TotalBeautySchool Evea」公式サイトのオリジナルテーマです。トップページ、年代別（ライフステージ別）ページ、サービス、ビフォーアフター、お客様の声、FAQ、予約フォームに対応します。
-Version: 2.1.0
+Version: 2.2.0
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -85,6 +85,8 @@ em { font-style: italic; }
 .bp-grid { display: grid; gap: 1.25rem; }
 .bp-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 768px) { .bp-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .bp-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 60rem; margin-inline: auto; } }
+@media (max-width: 767px) { .bp-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .bp-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 640px) { .bp-grid--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .bp-grid--cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -477,6 +479,13 @@ body.bp-menu-open { overflow: hidden; }
   letter-spacing: .05em;
   color: #fff;
 }
+.age-card__scenes {
+  margin-bottom: .35rem;
+  font-size: .72rem;
+  line-height: 1.7;
+  letter-spacing: .06em;
+  color: rgba(255,255,255,.9);
+}
 .age-card__concept {
   max-height: 0;
   overflow: hidden;
@@ -506,7 +515,14 @@ body.bp-menu-open { overflow: hidden; }
 .age-card:hover .age-card__more { opacity: 1; transform: none; }
 
 /* === Service cards === */
-.bp-service { padding: 1.5rem; text-align: center; }
+.bp-service { display: block; padding: 1.5rem; text-align: center; color: inherit; text-decoration: none; }
+.bp-service__more {
+  display: inline-flex; align-items: center; gap: .3rem; margin-top: .85rem;
+  font-size: .7rem; letter-spacing: .08em; color: var(--rose-beige);
+  transition: gap 300ms var(--ease-out-soft);
+}
+.bp-service:hover .bp-service__more { gap: .55rem; }
+.bp-service:focus-visible { outline: 2px solid var(--rose-beige); outline-offset: 3px; }
 .bp-service__icon {
   width: 3.5rem;
   height: 3.5rem;
@@ -891,3 +907,59 @@ body.bp-menu-open { overflow: hidden; }
 /* WordPress 管理バー表示時の調整 */
 .admin-bar .bp-header { top: 32px; }
 @media screen and (max-width: 782px) { .admin-bar .bp-header { top: 46px; } }
+
+/* === サービス詳細ページ === */
+.bp-sv-hero { position: relative; padding: 9rem 0 4rem; background: var(--bg-base); overflow: hidden; }
+.bp-sv-hero__inner { max-width: 46rem; }
+.bp-sv-hero__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 4rem; height: 4rem; margin-bottom: 1.5rem; border-radius: 1.25rem;
+  background: rgba(190,130,120,.1); font-size: 1.9rem;
+}
+.bp-sv-hero h1 {
+  margin: .75rem 0 1.25rem;
+  font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 300; line-height: 1.3;
+  letter-spacing: .04em; color: var(--warm-brown);
+}
+.bp-sv-hero__lead { font-size: 1rem; line-height: 2.1; letter-spacing: .05em; color: var(--medium-brown); }
+.bp-sv-time {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem; padding: .5rem 1.1rem;
+  border: 1px solid rgba(190,130,120,.35); border-radius: 999px;
+  font-size: .8rem; letter-spacing: .06em; color: var(--medium-brown);
+}
+.bp-sv-time b { font-weight: 500; color: var(--rose-beige); }
+.bp-sv-photo { margin: 0; border-radius: 1.5rem; overflow: hidden; }
+.bp-sv-photo img { display: block; width: 100%; height: auto; }
+.bp-sv-gallery { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 640px) { .bp-sv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .bp-sv-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bp-sv-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1rem; }
+.bp-sv-cols { display: grid; gap: 3rem; }
+@media (min-width: 900px) { .bp-sv-cols { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.bp-sv-block h2 {
+  margin-bottom: 1.5rem; font-size: 1.15rem; font-weight: 500; letter-spacing: .08em; color: var(--warm-brown);
+}
+.bp-sv-block .section-label { display: block; margin-bottom: .5rem; }
+.bp-sv-steps { list-style: none; margin: 0; padding: 0; counter-reset: sv; display: flex; flex-direction: column; gap: .75rem; }
+.bp-sv-steps li {
+  counter-increment: sv; display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1rem 1.25rem; background: #fff; border: 1px solid rgba(200,185,170,.4); border-radius: 1rem;
+  font-size: .875rem; line-height: 1.8; letter-spacing: .04em; color: var(--warm-brown);
+}
+.bp-sv-steps li::before {
+  content: counter(sv, decimal-leading-zero);
+  flex-shrink: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.5; color: var(--rose-beige);
+}
+.bp-sv-body { max-width: 46rem; margin-inline: auto; font-size: .95rem; line-height: 2.1; letter-spacing: .04em; color: var(--medium-brown); }
+.bp-sv-body p { margin-bottom: 1.25em; }
+.bp-sv-body img { max-width: 100%; height: auto; border-radius: 1rem; }
+.bp-sv-cta { text-align: center; }
+.bp-sv-cta .bp-btn-row { justify-content: center; }
+.bp-sv-others { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2.5rem; }
+.bp-sv-others a {
+  padding: .45rem 1rem; border: 1px solid rgba(200,185,170,.6); border-radius: 999px;
+  font-size: .78rem; letter-spacing: .05em; color: var(--medium-brown); text-decoration: none;
+  transition: all 300ms var(--ease-out-soft);
+}
+.bp-sv-others a:hover { border-color: var(--rose-beige); color: var(--rose-beige); }

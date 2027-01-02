@@ -79,7 +79,7 @@ $bp_menu_links = array(
 							<?php $bp_range = get_post_meta( $bp_age_page->ID, 'bp_age_range', true ); ?>
 							<li>
 								<a href="<?php echo esc_url( get_permalink( $bp_age_page ) ); ?>">
-									<?php echo esc_html( $bp_range ? $bp_range : get_the_title( $bp_age_page ) ); ?>
+									<?php echo esc_html( bp_door_label( $bp_range ? $bp_range : get_the_title( $bp_age_page ) ) ); ?>
 								</a>
 							</li>
 						<?php endforeach; ?>

@@ -54,7 +54,7 @@ while ( have_posts() ) :
 					<p class="section-label bp-eyebrow reveal-left" style="transition-delay:80ms;"><?php echo esc_html( $bp_en ); ?></p>
 				<?php endif; ?>
 
-				<h1 class="bp-page-hero__range reveal-left" style="transition-delay:160ms;"><?php echo esc_html( $bp_range ); ?></h1>
+				<h1 class="bp-page-hero__range reveal-left" style="transition-delay:160ms;"><?php echo esc_html( bp_door_label( $bp_range ) ); ?></h1>
 
 				<?php if ( $bp_tagline ) : ?>
 					<p class="bp-page-hero__tagline reveal-left" style="transition-delay:240ms;"><?php echo esc_html( $bp_tagline ); ?></p>

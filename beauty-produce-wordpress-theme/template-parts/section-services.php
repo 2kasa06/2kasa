@@ -49,9 +49,14 @@ if ( ! $bp_services ) {
 			<?php endif; ?>
 		</div>
 
-		<div class="bp-grid bp-grid--<?php echo 'center' === $bp_args['align'] ? '4' : 'cards'; ?>">
+		<?php
+		// 件数が3の倍数（9件など）のときは3列にして、最後の段に1件だけ残らないようにする。
+		$bp_cols = 0 === count( $bp_services ) % 3 && 0 !== count( $bp_services ) % 4 ? '3' : '4';
+		?>
+		<div class="bp-grid bp-grid--<?php echo 'center' === $bp_args['align'] ? esc_attr( $bp_cols ) : 'cards'; ?>">
 			<?php foreach ( $bp_services as $bp_index => $bp_service ) : ?>
-				<article class="card-glow bp-service<?php echo 'center' === $bp_args['align'] ? '' : ' bp-service--left'; ?> reveal"
+				<a class="card-glow bp-service<?php echo 'center' === $bp_args['align'] ? '' : ' bp-service--left'; ?> reveal"
+					href="<?php echo esc_url( get_permalink( $bp_service ) ); ?>"
 					style="transition-delay:<?php echo (int) ( $bp_index * 60 ); ?>ms;">
 					<?php $bp_icon = get_post_meta( $bp_service->ID, 'bp_icon', true ); ?>
 					<?php if ( $bp_icon ) : ?>
@@ -59,7 +64,11 @@ if ( ! $bp_services ) {
 					<?php endif; ?>
 					<h3><?php echo esc_html( get_the_title( $bp_service ) ); ?></h3>
 					<p><?php echo esc_html( wp_strip_all_tags( $bp_service->post_content ) ); ?></p>
-				</article>
+					<span class="bp-service__more">
+						詳しく見る
+						<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+					</span>
+				</a>
 			<?php endforeach; ?>
 		</div>
 	</div>
